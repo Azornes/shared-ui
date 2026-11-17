@@ -25,4 +25,13 @@
    - Każda zmiana w `locales/en.json` musi być równolegle uzupełniona w `pl.json`, `de.json` oraz `ar.json` z zachowaniem identycznych parametrów interpolacji (`{{param}}`).
 
 5. **Obowiązkowa weryfikacja przed każdym commitem:**
-   - Uruchom `npm run verify`, `npm run typecheck` oraz `npm run test:unit` przed wypchnięciem zmian i przed utworzeniem nowego tagu wersji (`v1.x.y`).
+   - Uruchom `npm run verify`, `npm run lint`, `npm run typecheck`, `npm run test:unit` oraz `npm run test:components` przed wypchnięciem zmian i przed utworzeniem nowego tagu wersji (`v1.x.y`).
+
+6. **Wersjonowanie i tagi (`package.json` + `git tag`):**
+   - **Nie twórz nowego tagu przy każdym drobnym commicie roboczym** (np. małej poprawce dokumentacji czy pojedynczym refactorze w toku).
+   - **Podbij `version` w `package.json` i utwórz tag SemVer (`vMAJOR.MINOR.PATCH`)**, gdy zamykasz większą, przetestowaną paczkę zmian gotową do pobrania w innych projektach lub gdy użytkownik prosi o wydanie wersji:
+     - `PATCH` (`v1.2.1`): wyłącznie kompatybilne poprawki błędów lub stylu.
+     - `MINOR` (`v1.3.0`): nowe komponenty, opcjonalne propsy lub nowe możliwości wstecznie kompatybilne.
+     - `MAJOR` (`v2.0.0`): zmiany łamiące API (wymagają świadomego dostosowania w projektach konsumujących).
+   - **Ochrona przed kolizją numerów między projektami:** przed wyborem kolejnego numeru wersji zawsze uruchom `git fetch origin --tags` i sprawdź ostatni tag (`git tag -l --sort=-v:refname`), aby dwa projekty równolegle nie nadały tego samego tagu.
+
