@@ -427,9 +427,9 @@ code, pre, input, textarea {
    ========================================================================== */
 
 .app-sidebar {
-  width: 180px;
-  min-width: 180px;
-  max-width: 180px;
+  width: var(--sidebar-width, 180px);
+  min-width: var(--sidebar-width, 180px);
+  max-width: var(--sidebar-width, 180px);
   height: 100%;
   max-height: 100%;
   background: var(--topbar-bg);
@@ -654,6 +654,15 @@ body.resizing-sidebar .app-global-tooltip {
   margin-inline-start: 0;
   padding-inline-end: 0;
   transition: none;
+}
+
+.sidebar-title {
+  font-size: calc(13px * var(--ui-font-scale, 1));
+  font-weight: 700;
+  color: var(--fg-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sidebar-subtitle {
@@ -1492,6 +1501,18 @@ body.resizing-sidebar .app-global-tooltip {
   opacity: 0.8;
 }
 
+.settings-badge.warn {
+  background: color-mix(in srgb, var(--c-awaiting_permission) 14%, transparent);
+  color: var(--c-awaiting_permission);
+  border-color: color-mix(in srgb, var(--c-awaiting_permission) 35%, transparent);
+}
+
+.settings-badge.danger {
+  background: color-mix(in srgb, var(--c-errored) 14%, transparent);
+  color: var(--c-errored);
+  border-color: color-mix(in srgb, var(--c-errored) 35%, transparent);
+}
+
 /* ==========================================================================
    Cards & Panels
    ========================================================================== */
@@ -1855,8 +1876,9 @@ body.resizing-sidebar .app-global-tooltip {
   gap: 8px;
 }
 
+.settings-card-title h2,
 .settings-card-title h3 {
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--ui-font-scale, 1));
   font-weight: 600;
   color: var(--fg-heading);
   margin: 0;
@@ -2295,21 +2317,21 @@ body.resizing-sidebar .app-global-tooltip {
 }
 
 .floating-toast.error {
-  background: color-mix(in srgb, #f87171 14%, var(--panel));
-  border: 1px solid rgba(248, 113, 113, 0.4);
-  color: #fca5a5;
+  background: color-mix(in srgb, var(--c-errored) 16%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--c-errored) 45%, var(--border));
+  color: var(--fg-heading);
 }
 
 .floating-toast.success {
-  background: color-mix(in srgb, #10b981 12%, var(--panel));
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #6ee7b7;
+  background: color-mix(in srgb, var(--c-awaiting_input) 14%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--c-awaiting_input) 40%, var(--border));
+  color: var(--fg-heading);
 }
 
 .floating-toast.info {
-  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
-  color: var(--fg);
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  color: var(--fg-heading);
 }
 
 /* ==========================================================================

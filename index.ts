@@ -98,6 +98,9 @@ export type { PixelNumberInputProps } from './components/PixelNumberInput.tsx';
 export { ProgressBar } from './components/ProgressBar.tsx';
 export type { ProgressBarProps } from './components/ProgressBar.tsx';
 
+export { QuickJumpModal } from './components/QuickJumpModal.tsx';
+export type { QuickJumpModalProps, QuickJumpItem } from './components/QuickJumpModal.tsx';
+
 export { SearchableSelect } from './components/SearchableSelect.tsx';
 export type {
   SearchableSelectProps,

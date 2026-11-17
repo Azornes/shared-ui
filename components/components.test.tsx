@@ -7,6 +7,7 @@ import {
   sharedLocales,
   createSharedI18n,
   AppErrorBoundary,
+  AppShell,
   CollapsibleCard,
   ColorPresetDropdown,
   CopyButton,
@@ -21,6 +22,7 @@ import {
   PathInput,
   PixelNumberInput,
   ProgressBar,
+  QuickJumpModal,
   SearchableSelect,
   SettingsLayout,
   SettingRow,
@@ -101,6 +103,7 @@ test('shared UI presentational and interactive components render cleanly via SSR
     />
   );
   assert.ok(colorHtml.includes('Blue'));
+  assert.ok(colorHtml.includes('type="color"'));
 
   const firstPreset = THEME_PRESETS[0];
   const themeHtml = renderWithI18n(
@@ -205,4 +208,34 @@ test('shared UI presentational and interactive components render cleanly via SSR
   );
   assert.ok(settingsHtml.includes('Settings'));
   assert.ok(settingsHtml.includes('Basics'));
+
+  const shellHtml = renderWithI18n(
+    <AppShell
+      theme="dark"
+      brandLogo={<span>Logo</span>}
+      brandTitle="Studio"
+      brandSubtitle="Workspace"
+      defaultSidebarWidth={232}
+      navItems={[{ id: 'home', label: 'Home', icon: <DummyIcon />, badge: '1/2' }]}
+      activeNavId="home"
+    >
+      <div>Shell Content</div>
+    </AppShell>
+  );
+  assert.ok(shellHtml.includes('--sidebar-width:232px'));
+  assert.ok(shellHtml.includes('Studio'));
+  assert.ok(shellHtml.includes('Shell Content'));
+
+  const quickJumpHtml = renderWithI18n(
+    <QuickJumpModal
+      isOpen={true}
+      onClose={() => {}}
+      items={[
+        { id: 'cmd-1', title: 'Open Settings', subtitle: 'Preferences', badge: 'View' },
+      ]}
+      onSelect={() => {}}
+    />
+  );
+  assert.ok(quickJumpHtml.includes('Open Settings'));
+  assert.ok(quickJumpHtml.includes('Preferences'));
 });

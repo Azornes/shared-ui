@@ -185,5 +185,13 @@
     "dropActiveDesc": "Loslassen, um ausgewählte Dateien zu verarbeiten",
     "processing": "Verarbeitung...",
     "closeUrl": "Schließen"
+  },
+  "quickJump": {
+    "ariaLabel": "Schnellsprung-Befehlspalette",
+    "placeholder": "Befehle, Ansichten, Einträge suchen...",
+    "empty": "Keine passenden Einträge gefunden.",
+    "hint": "↑↓ Navigation · Enter Öffnen · Esc Schließen",
+    "clear": "Suche löschen",
+    "close": "Schließen"
   }
 }

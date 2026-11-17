@@ -185,5 +185,13 @@
     "dropActiveDesc": "Release to process selected files",
     "processing": "Processing...",
     "closeUrl": "Close"
+  },
+  "quickJump": {
+    "ariaLabel": "Quick jump command palette",
+    "placeholder": "Search commands, views, items...",
+    "empty": "No matching items found.",
+    "hint": "↑↓ Navigate · Enter Open · Esc Close",
+    "clear": "Clear search",
+    "close": "Close"
   }
 }
