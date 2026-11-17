@@ -8,6 +8,7 @@ import {
   createSharedI18n,
   AppErrorBoundary,
   AppShell,
+  AppearanceSettingsSection,
   CollapsibleCard,
   ColorPresetDropdown,
   CopyButton,
@@ -252,4 +253,42 @@ test('shared UI presentational and interactive components render cleanly via SSR
   assert.ok(langSectionHtml.includes('العربية (Arabic)'));
   assert.ok(langSectionHtml.includes('ar-SA'));
   assert.ok(langSectionHtml.includes('RTL'));
+
+  const appearanceUnifiedHtml = renderWithI18n(
+    <AppearanceSettingsSection
+      ui={{
+        theme: 'dark',
+        scaling: '100%',
+        theme_preset: 'visiglot',
+        ui_font_size: 15,
+        code_font_size: 13,
+      }}
+      onChange={() => {}}
+      applyToDom={false}
+      defaultAdvancedOpen={true}
+      extraAdvancedCards={<div>Custom Audio Card</div>}
+    />
+  );
+  assert.ok(appearanceUnifiedHtml.includes('Wygląd'));
+  assert.ok(appearanceUnifiedHtml.includes('Rozmiar czcionki interfejsu użytkownika'));
+  assert.ok(appearanceUnifiedHtml.includes('Przezroczysty panel boczny'));
+  assert.ok(appearanceUnifiedHtml.includes('Kontrast'));
+  assert.ok(appearanceUnifiedHtml.includes('Przywróć ustawienia domyślne'));
+  assert.ok(appearanceUnifiedHtml.includes('Custom Audio Card'));
+
+  const appearanceSeparateHtml = renderWithI18n(
+    <AppearanceSettingsSection
+      ui={{
+        theme: 'system',
+        scaling: '100%',
+        separate_light_dark: true,
+        light_theme_preset: 'visiglot',
+        dark_theme_preset: 'catppuccin',
+      }}
+      onChange={() => {}}
+      applyToDom={false}
+    />
+  );
+  assert.ok(appearanceSeparateHtml.includes('Motyw jasny'));
+  assert.ok(appearanceSeparateHtml.includes('Motyw ciemny'));
 });

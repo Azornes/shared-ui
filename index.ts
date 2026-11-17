@@ -26,6 +26,9 @@ export type {
 export { AppErrorBoundary } from './components/AppErrorBoundary.tsx';
 export type { AppErrorBoundaryProps } from './components/AppErrorBoundary.tsx';
 
+export { AppearanceSettingsSection } from './components/AppearanceSettingsSection.tsx';
+export type { AppearanceSettingsSectionProps } from './components/AppearanceSettingsSection.tsx';
+
 export { CollapsibleCard } from './components/CollapsibleCard.tsx';
 export type { CollapsibleCardProps } from './components/CollapsibleCard.tsx';
 
