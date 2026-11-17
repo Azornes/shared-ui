@@ -1,6 +1,6 @@
 {
   "name": "shared-ui",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Shared dumb-UI components, themes, and i18n primitives for Tauri 2 + React + Tailwind v4 apps",
@@ -8,7 +8,7 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "tsc --noEmit",
     "verify": "node scripts/verify-shared-ui.mjs",
-    "test:unit": "node --experimental-strip-types --no-warnings --test hooks/useDropdownPopover.test.ts utils/clipboard.test.ts utils/shortcutHelper.test.ts utils/pixelInput.test.ts utils/lazyWithRetry.test.ts utils/download.test.ts utils/tabHistory.test.ts utils/themeEngine.test.ts i18n/merge.test.ts",
+    "test:unit": "node --experimental-strip-types --no-warnings --test hooks/useDropdownPopover.test.ts utils/clipboard.test.ts utils/shortcutHelper.test.ts utils/pixelInput.test.ts utils/lazyWithRetry.test.ts utils/download.test.ts utils/tabHistory.test.ts utils/themeEngine.test.ts utils/sidebarDrag.test.ts i18n/merge.test.ts",
     "test:components": "tsx --test components/components.test.tsx",
     "test": "npm run verify && npm run test:unit"
   },

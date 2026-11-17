@@ -3,6 +3,7 @@ import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import {
   DEFAULT_SIDEBAR_DRAG_CONFIG,
   calculateSidebarDragWidth,
+  clampSidebarExpandedWidth,
   shouldCommitSidebarToggle,
   shouldToggleSidebarOnPointerUp,
   normalizeDragDelta,
@@ -64,7 +65,7 @@ export function useSidebarDrag(options: UseSidebarDragOptions = {}) {
     [collapsedKey, controlledCollapsed, isCollapsed, onCollapsedChange]
   );
 
-  const [customSidebarWidth, setCustomSidebarWidth] = useState<number | null>(() => {
+  const [rawCustomSidebarWidth, setRawCustomSidebarWidth] = useState<number | null>(() => {
     if (typeof window === 'undefined') return null;
     try {
       const saved = window.localStorage.getItem(widthKey);
@@ -77,6 +78,15 @@ export function useSidebarDrag(options: UseSidebarDragOptions = {}) {
     }
     return null;
   });
+
+  const customSidebarWidth = useMemo(() => {
+    if (rawCustomSidebarWidth === null) return null;
+    return clampSidebarExpandedWidth(
+      rawCustomSidebarWidth,
+      mergedConfig.minExpandedWidth,
+      mergedConfig.maxExpandedWidth
+    );
+  }, [rawCustomSidebarWidth, mergedConfig.minExpandedWidth, mergedConfig.maxExpandedWidth]);
 
   const [isDragging, setIsDragging] = useState(false);
   const [dragWidth, setDragWidth] = useState<number | null>(null);
@@ -123,8 +133,14 @@ export function useSidebarDrag(options: UseSidebarDragOptions = {}) {
 
         if (hasMoved) {
           const newWidth = startCollapsed
-            ? calculateSidebarDragWidth(dragDistance, startWidth, startCollapsed, mergedConfig)
-            : Math.max(mergedConfig.collapsedWidth, Math.min(420, Math.round(startWidth + dragDistance)));
+            ? calculateSidebarDragWidth(dragDistance, startWidth, startCollapsed, {
+                ...mergedConfig,
+                maxExpandedWidth: mergedConfig.expandedWidth,
+              })
+            : Math.max(
+                mergedConfig.collapsedWidth,
+                Math.min(mergedConfig.maxExpandedWidth, Math.round(startWidth + dragDistance))
+              );
 
           currentWidth = newWidth;
           setDragWidth(newWidth);
@@ -161,9 +177,13 @@ export function useSidebarDrag(options: UseSidebarDragOptions = {}) {
 
         if (shouldToggle) {
           setCollapsed(!startCollapsed);
-        } else if (hasMoved && !startCollapsed && currentWidth >= 140) {
-          const finalW = Math.max(140, Math.min(420, Math.round(currentWidth)));
-          setCustomSidebarWidth(finalW);
+        } else if (hasMoved && !startCollapsed && currentWidth >= mergedConfig.minExpandedWidth) {
+          const finalW = clampSidebarExpandedWidth(
+            currentWidth,
+            mergedConfig.minExpandedWidth,
+            mergedConfig.maxExpandedWidth
+          );
+          setRawCustomSidebarWidth(finalW);
           try {
             window.localStorage.setItem(widthKey, String(finalW));
           } catch {
