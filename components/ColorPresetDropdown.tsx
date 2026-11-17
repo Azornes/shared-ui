@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Check, ChevronDown, Palette } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useDropdownPopover } from '../hooks/useDropdownPopover.ts';
@@ -28,9 +28,26 @@ export const ColorPresetDropdown: React.FC<ColorPresetDropdownProps> = ({
   title,
 }) => {
   const { t } = useTranslation();
+  const colorInputRef = useRef<HTMLInputElement>(null);
   const { isOpen, openUpwards, containerRef, close, toggle } = useDropdownPopover({
     flipThreshold: 320,
   });
+
+  const normalizedPickerValue = /^#[0-9a-fA-F]{6}$/.test(value) ? value : '#000000';
+
+  const triggerCustomPicker = (initialColor?: string) => {
+    if (onCustomClick) {
+      onCustomClick(initialColor);
+      return;
+    }
+    const candidate = initialColor && /^#[0-9a-fA-F]{6}$/.test(initialColor)
+      ? initialColor
+      : normalizedPickerValue;
+    if (colorInputRef.current) {
+      colorInputRef.current.value = candidate;
+      colorInputRef.current.click();
+    }
+  };
 
   const matchedPreset = presets.find(
     (p) => p.value.toLowerCase() === value.toLowerCase()
@@ -47,6 +64,17 @@ export const ColorPresetDropdown: React.FC<ColorPresetDropdownProps> = ({
       ref={containerRef}
       className={`relative inline-block text-left ${isOpen ? 'z-[100]' : ''}`}
     >
+      {!onCustomClick && (
+        <input
+          ref={colorInputRef}
+          type="color"
+          value={normalizedPickerValue}
+          onChange={(e) => onChange(e.target.value)}
+          className="sr-only"
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+      )}
       <button
         type="button"
         onClick={toggle}
@@ -57,10 +85,8 @@ export const ColorPresetDropdown: React.FC<ColorPresetDropdownProps> = ({
       >
         <span
           onClick={(e) => {
-            if (onCustomClick) {
-              e.stopPropagation();
-              onCustomClick(value);
-            }
+            e.stopPropagation();
+            triggerCustomPicker(value);
           }}
           title={t('themePicker.openPaletteTitle', { defaultValue: 'Kliknij, aby otworzyć paletę kolorów' })}
           className="w-3.5 h-3.5 rounded-full shrink-0 border border-black/25 dark:border-white/25 shadow-xs transition-transform hover:scale-125 cursor-pointer"
@@ -110,12 +136,10 @@ export const ColorPresetDropdown: React.FC<ColorPresetDropdownProps> = ({
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span
                     onClick={(e) => {
-                      if (onCustomClick) {
-                        e.stopPropagation();
-                        onChange(preset.value);
-                        close();
-                        onCustomClick(preset.value);
-                      }
+                      e.stopPropagation();
+                      onChange(preset.value);
+                      close();
+                      triggerCustomPicker(preset.value);
                     }}
                     title={t('themePicker.openColorPaletteTooltip', { defaultValue: 'Kliknij, aby otworzyć paletę kolorów dla tego koloru' })}
                     className="w-3.5 h-3.5 rounded-full shrink-0 border border-black/25 dark:border-white/25 shadow-xs transition-transform hover:scale-125 cursor-pointer"
@@ -141,11 +165,9 @@ export const ColorPresetDropdown: React.FC<ColorPresetDropdownProps> = ({
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
                   onClick={(e) => {
-                    if (onCustomClick) {
-                      e.stopPropagation();
-                      close();
-                      onCustomClick(value);
-                    }
+                    e.stopPropagation();
+                    close();
+                    triggerCustomPicker(value);
                   }}
                   title={t('themePicker.openPaletteTitle', { defaultValue: 'Kliknij, aby otworzyć paletę kolorów' })}
                   className="w-3.5 h-3.5 rounded-full shrink-0 border border-black/25 dark:border-white/25 shadow-xs transition-transform hover:scale-125 cursor-pointer"
@@ -163,7 +185,7 @@ export const ColorPresetDropdown: React.FC<ColorPresetDropdownProps> = ({
             type="button"
             onClick={() => {
               close();
-              onCustomClick?.(value);
+              triggerCustomPicker(value);
             }}
             className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--panel-hover)] transition-colors cursor-pointer text-left"
           >

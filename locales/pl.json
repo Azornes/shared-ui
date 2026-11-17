@@ -185,5 +185,13 @@
     "dropActiveDesc": "Zwolnij przycisk myszy, aby przetworzyć wybrane pliki",
     "processing": "Przetwarzanie...",
     "closeUrl": "Zamknij"
+  },
+  "quickJump": {
+    "ariaLabel": "Szybki skok i paleta poleceń",
+    "placeholder": "Szukaj poleceń, widoków, pozycji...",
+    "empty": "Brak pasujących wyników.",
+    "hint": "↑↓ Nawigacja · Enter Otwórz · Esc Zamknij",
+    "clear": "Wyczyść wyszukiwanie",
+    "close": "Zamknij"
   }
 }

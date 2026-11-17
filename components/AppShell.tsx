@@ -20,6 +20,7 @@ export interface SidebarNavItem<TId extends string = string> {
 export interface AppShellProps<TId extends string = string> {
   theme: 'dark' | 'light';
   brandLogo: React.ReactNode;
+  brandTitle?: string;
   brandSubtitle?: string;
   brandTooltip?: string;
   onBrandClick?: () => void;
@@ -29,6 +30,7 @@ export interface AppShellProps<TId extends string = string> {
   topBar?: React.ReactNode;
   footerSlot?: React.ReactNode | ((isEffectiveCollapsed: boolean) => React.ReactNode);
   sidebarStoragePrefix?: string;
+  defaultSidebarWidth?: number;
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
   toast?: ToastMessage | null;
@@ -41,6 +43,7 @@ export interface AppShellProps<TId extends string = string> {
 export function AppShell<TId extends string = string>({
   theme,
   brandLogo,
+  brandTitle,
   brandSubtitle,
   brandTooltip,
   onBrandClick,
@@ -50,6 +53,7 @@ export function AppShell<TId extends string = string>({
   topBar,
   footerSlot,
   sidebarStoragePrefix = 'app_',
+  defaultSidebarWidth,
   collapsed,
   onCollapsedChange,
   toast = null,
@@ -76,6 +80,10 @@ export function AppShell<TId extends string = string>({
     handleKeyDown,
   } = useSidebarDrag({
     storagePrefix: sidebarStoragePrefix,
+    config:
+      defaultSidebarWidth !== undefined
+        ? { expandedWidth: Math.max(240, defaultSidebarWidth) }
+        : undefined,
     collapsed,
     onCollapsedChange,
   });
@@ -112,6 +120,8 @@ export function AppShell<TId extends string = string>({
                   minWidth: `${customSidebarWidth}px`,
                   maxWidth: `${customSidebarWidth}px`,
                 }
+              : defaultSidebarWidth !== undefined
+              ? ({ '--sidebar-width': `${defaultSidebarWidth}px` } as React.CSSProperties)
               : undefined
           }
         >
@@ -122,7 +132,7 @@ export function AppShell<TId extends string = string>({
               title={
                 isEffectiveCollapsed
                   ? t('nav.expandSidebar', { defaultValue: 'Kliknij, aby rozwinąć panel' })
-                  : brandTooltip || brandSubtitle
+                  : brandTooltip || brandTitle || brandSubtitle
               }
             >
               <div className="sidebar-logo">
@@ -131,9 +141,10 @@ export function AppShell<TId extends string = string>({
                   <PanelLeftOpen className="sidebar-logo-hover-icon" size={18} />
                 )}
               </div>
-              {brandSubtitle && (
+              {(brandTitle || brandSubtitle) && (
                 <div className="sidebar-brand-text">
-                  <span className="sidebar-subtitle">{brandSubtitle}</span>
+                  {brandTitle && <span className="sidebar-title">{brandTitle}</span>}
+                  {brandSubtitle && <span className="sidebar-subtitle">{brandSubtitle}</span>}
                 </div>
               )}
             </div>
