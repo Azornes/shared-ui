@@ -193,5 +193,11 @@
     "hint": "↑↓ Nawigacja · Enter Otwórz · Esc Zamknij",
     "clear": "Wyczyść wyszukiwanie",
     "close": "Zamknij"
+  },
+  "languageSelect": {
+    "sectionTitle": "Język i Formatowanie",
+    "placeholder": "Wybierz język...",
+    "searchPlaceholder": "Szukaj (Polski, English, Deutsch, العربية)...",
+    "directionDesc": "Kierunek zapisu tekstu dla aktywnego języka interfejsu"
   }
 }

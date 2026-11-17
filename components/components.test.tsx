@@ -16,6 +16,7 @@ import {
   FontPickerDropdown,
   HelpTip,
   HotkeyRecorder,
+  LanguageSettingsSection,
   LocaleFlagIcon,
   getLocaleFlagIcon,
   Modal,
@@ -31,6 +32,7 @@ import {
   THEME_PRESETS,
   ToastContainer,
   TopNavigation,
+  UiLanguageSelect,
 } from '../index.ts';
 
 const testI18n = createSharedI18n({
@@ -238,4 +240,16 @@ test('shared UI presentational and interactive components render cleanly via SSR
   );
   assert.ok(quickJumpHtml.includes('Open Settings'));
   assert.ok(quickJumpHtml.includes('Preferences'));
+
+  const uiLangHtml = renderWithI18n(<UiLanguageSelect value="pl" onChange={() => {}} />);
+  assert.ok(uiLangHtml.includes('Polski (Polish)'));
+  assert.ok(uiLangHtml.includes('PL'));
+  assert.ok(uiLangHtml.includes('<svg'));
+
+  const langSectionHtml = renderWithI18n(
+    <LanguageSettingsSection value="ar" onChange={() => {}} />
+  );
+  assert.ok(langSectionHtml.includes('العربية (Arabic)'));
+  assert.ok(langSectionHtml.includes('ar-SA'));
+  assert.ok(langSectionHtml.includes('RTL'));
 });

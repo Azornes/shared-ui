@@ -193,5 +193,11 @@
     "hint": "↑↓ تنقل · Enter فتح · Esc إغلاق",
     "clear": "مسح البحث",
     "close": "إغلاق"
+  },
+  "languageSelect": {
+    "sectionTitle": "اللغة والتنسيق",
+    "placeholder": "اختر اللغة...",
+    "searchPlaceholder": "بحث (Polski, English, Deutsch, العربية)...",
+    "directionDesc": "اتجاه الكتابة للغة الواجهة النشطة"
   }
 }
