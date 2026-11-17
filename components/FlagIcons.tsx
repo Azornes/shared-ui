@@ -539,11 +539,3 @@ export const LocaleFlagIcon: React.FC<FlagIconProps & { code?: string }> = ({
 
   return <Globe size={size} className={className} style={style} />;
 };
-
-export const getLocaleFlagIcon = (
-  code: string,
-  size = 18,
-  variant: 'circle' | 'squircle' | 'rectangle' = 'circle'
-): React.ReactElement => {
-  return <LocaleFlagIcon code={code} size={size} variant={variant} />;
-};

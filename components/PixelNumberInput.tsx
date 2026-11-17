@@ -28,15 +28,9 @@ export const PixelNumberInput: React.FC<PixelNumberInputProps> = ({
   const { t } = useTranslation();
   const [localVal, setLocalVal] = useState<string>(String(value));
   const [isDragging, setIsDragging] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const dragCleanupRef = useRef<(() => void) | null>(null);
-  const latestValRef = useRef<number>(value);
-
-  useEffect(() => {
-    if (!isDragging) {
-      setLocalVal(String(value));
-      latestValRef.current = value;
-    }
-  }, [value, isDragging]);
+  const displayVal = isDragging || isFocused ? localVal : String(value);
 
   useEffect(() => {
     return () => {
@@ -47,7 +41,6 @@ export const PixelNumberInput: React.FC<PixelNumberInputProps> = ({
   const commit = (raw: string) => {
     const clamped = parseAndClampPixelValue(raw, min, max, defaultValue);
     setLocalVal(String(clamped));
-    latestValRef.current = clamped;
     onPreviewChange?.(null);
     onChange(clamped);
   };
@@ -60,28 +53,25 @@ export const PixelNumberInput: React.FC<PixelNumberInputProps> = ({
 
     const parsed = parseInt(raw, 10);
     if (!isNaN(parsed) && parsed >= min && parsed <= max) {
-      latestValRef.current = parsed;
       onChange(parsed);
     }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
-      commit(localVal);
+      commit(displayVal);
       (e.target as HTMLInputElement).blur();
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      const current = parseAndClampPixelValue(localVal, min, max, defaultValue);
+      const current = parseAndClampPixelValue(displayVal, min, max, defaultValue);
       const next = Math.min(max, current + 1);
       setLocalVal(String(next));
-      latestValRef.current = next;
       onChange(next);
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      const current = parseAndClampPixelValue(localVal, min, max, defaultValue);
+      const current = parseAndClampPixelValue(displayVal, min, max, defaultValue);
       const next = Math.max(min, current - 1);
       setLocalVal(String(next));
-      latestValRef.current = next;
       onChange(next);
     }
   };
@@ -89,10 +79,9 @@ export const PixelNumberInput: React.FC<PixelNumberInputProps> = ({
   const handleWheel = (e: React.WheelEvent<HTMLInputElement>) => {
     if (document.activeElement !== e.currentTarget) return;
     e.preventDefault();
-    const current = parseAndClampPixelValue(localVal, min, max, defaultValue);
+    const current = parseAndClampPixelValue(displayVal, min, max, defaultValue);
     const next = e.deltaY < 0 ? Math.min(max, current + 1) : Math.max(min, current - 1);
     setLocalVal(String(next));
-    latestValRef.current = next;
     onChange(next);
   };
 
@@ -108,12 +97,12 @@ export const PixelNumberInput: React.FC<PixelNumberInputProps> = ({
     }
 
     const startY = e.clientY;
-    const initialVal = parseAndClampPixelValue(localVal, min, max, defaultValue);
+    const initialVal = parseAndClampPixelValue(displayVal, min, max, defaultValue);
     let latestVal = initialVal;
-    latestValRef.current = initialVal;
     let hasMoved = false;
     let didAutoRepeat = false;
 
+    setLocalVal(String(initialVal));
     setIsDragging(true);
     document.body.style.cursor = 'ns-resize';
     document.body.style.userSelect = 'none';
@@ -127,7 +116,6 @@ export const PixelNumberInput: React.FC<PixelNumberInputProps> = ({
         const next = direction === 'up' ? Math.min(max, current + 1) : Math.max(min, current - 1);
         if (next !== latestVal) {
           latestVal = next;
-          latestValRef.current = next;
           setLocalVal(String(next));
           onPreviewChange?.(next);
         }
@@ -148,7 +136,6 @@ export const PixelNumberInput: React.FC<PixelNumberInputProps> = ({
         const next = Math.max(min, Math.min(max, initialVal + steps));
         if (next !== latestVal) {
           latestVal = next;
-          latestValRef.current = next;
           setLocalVal(String(next));
           onPreviewChange?.(next);
         }
@@ -182,12 +169,10 @@ export const PixelNumberInput: React.FC<PixelNumberInputProps> = ({
       if (!hasMoved && !didAutoRepeat) {
         const singleStep = direction === 'up' ? Math.min(max, initialVal + 1) : Math.max(min, initialVal - 1);
         setLocalVal(String(singleStep));
-        latestValRef.current = singleStep;
         onPreviewChange?.(null);
         onChange(singleStep);
       } else {
         setLocalVal(String(latestVal));
-        latestValRef.current = latestVal;
         onPreviewChange?.(null);
         onChange(latestVal);
       }
@@ -211,10 +196,17 @@ export const PixelNumberInput: React.FC<PixelNumberInputProps> = ({
           inputMode="numeric"
           pattern="[0-9]*"
           aria-label={ariaLabel}
-          value={localVal}
-          onFocus={(e) => e.target.select()}
+          value={displayVal}
+          onFocus={(e) => {
+            setLocalVal(String(value));
+            setIsFocused(true);
+            e.target.select();
+          }}
           onChange={handleInputChange}
-          onBlur={() => commit(localVal)}
+          onBlur={() => {
+            setIsFocused(false);
+            commit(localVal);
+          }}
           onKeyDown={handleKeyDown}
           onWheel={handleWheel}
           className="w-6 bg-transparent text-right font-mono text-xs text-[var(--fg)] outline-none cursor-text px-0.5"

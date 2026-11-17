@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import {
   DEFAULT_SIDEBAR_DRAG_CONFIG,
   calculateSidebarDragWidth,
@@ -24,10 +24,13 @@ export function useSidebarDrag(options: UseSidebarDragOptions = {}) {
     onCollapsedChange,
   } = options;
 
-  const mergedConfig: SidebarDragConfig = {
-    ...DEFAULT_SIDEBAR_DRAG_CONFIG,
-    ...config,
-  };
+  const mergedConfig: SidebarDragConfig = useMemo(
+    () => ({
+      ...DEFAULT_SIDEBAR_DRAG_CONFIG,
+      ...config,
+    }),
+    [config]
+  );
 
   const collapsedKey = `${storagePrefix}sidebar_collapsed`;
   const widthKey = `${storagePrefix}sidebar_width`;

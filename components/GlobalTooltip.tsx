@@ -23,6 +23,8 @@ export const GlobalTooltip: React.FC = () => {
   const currentTriggerRef = useRef<HTMLElement | null>(null);
   const pendingTriggerRef = useRef<HTMLElement | null>(null);
   const mousePosRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const isScrollingRef = useRef<boolean>(false);
+  const scrollDebounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Helper to extract text and strip title attribute to suppress native OS/browser tooltips
   const sanitizeAndExtractText = (el: HTMLElement): string => {
@@ -210,12 +212,8 @@ export const GlobalTooltip: React.FC = () => {
       childList: true,
     });
 
-    // 3. Pointer event delegation with scroll and drag resize suppression
-    let isScrolling = false;
-    let scrollDebounceTimer: ReturnType<typeof setTimeout> | null = null;
-
     const isSuppressed = () =>
-      isScrolling ||
+      isScrollingRef.current ||
       document.body.classList.contains('resizing-row-limit') ||
       document.body.classList.contains('resizing-sidebar');
 
@@ -284,12 +282,12 @@ export const GlobalTooltip: React.FC = () => {
 
     const handleScroll = () => {
       hideTooltip();
-      isScrolling = true;
-      if (scrollDebounceTimer) {
-        clearTimeout(scrollDebounceTimer);
+      isScrollingRef.current = true;
+      if (scrollDebounceTimerRef.current) {
+        clearTimeout(scrollDebounceTimerRef.current);
       }
-      scrollDebounceTimer = setTimeout(() => {
-        isScrolling = false;
+      scrollDebounceTimerRef.current = setTimeout(() => {
+        isScrollingRef.current = false;
       }, 150);
     };
 
@@ -347,7 +345,7 @@ export const GlobalTooltip: React.FC = () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('focusin', handleFocusIn, true);
       document.removeEventListener('focusout', handleFocusOut, true);
-      if (scrollDebounceTimer) clearTimeout(scrollDebounceTimer);
+      if (scrollDebounceTimerRef.current) clearTimeout(scrollDebounceTimerRef.current);
       if (timerRef.current) clearTimeout(timerRef.current);
       if (warmTimerRef.current) clearTimeout(warmTimerRef.current);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);

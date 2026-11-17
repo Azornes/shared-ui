@@ -63,8 +63,8 @@ export {
   HiFlagIcon,
   AutoFlagIcon,
   LocaleFlagIcon,
-  getLocaleFlagIcon,
 } from './components/FlagIcons.tsx';
+export { getLocaleFlagIcon } from './utils/flagHelpers.tsx';
 export type { FlagIconProps } from './components/FlagIcons.tsx';
 
 export { FontPickerDropdown, FontStylePickerDropdown } from './components/FontPickerDropdown.tsx';

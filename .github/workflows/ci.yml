@@ -24,8 +24,14 @@ jobs:
       - name: Verify architectural boundaries and i18n parity
         run: npm run verify
 
+      - name: Run oxlint with strict zero-warnings policy
+        run: npm run lint
+
       - name: Run strict TypeScript check
         run: npm run typecheck
 
       - name: Run unit tests
         run: npm run test:unit
+
+      - name: Run JSX component render smoke tests
+        run: npm run test:components

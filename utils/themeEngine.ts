@@ -3,6 +3,7 @@ import type { UiSettings } from '../types/index.ts';
 export interface ThemeEngineConfig {
   syncWindowTheme?: (bgColor: string, textColor?: string, isDark?: boolean) => void | Promise<void>;
   exportFilePrefix?: string;
+  storagePrefix?: string;
 }
 
 let themeEngineConfig: ThemeEngineConfig = {};
@@ -1644,20 +1645,24 @@ export function applyThemeToDom(ui: Partial<UiSettings> = {}) {
   root.removeAttribute('data-diff-markers');
 
   // Sync to localStorage
+  const storagePrefix = themeEngineConfig.storagePrefix ?? 'ocr_';
   try {
-    localStorage.setItem('ocr_theme', effectiveTheme);
-    localStorage.setItem('ocr_theme_preset', presetId);
-    if (accent) localStorage.setItem('ocr_accent', accent);
-    if (bg) localStorage.setItem('ocr_bg', bg);
-    if (fg) localStorage.setItem('ocr_fg', fg);
-    if (ui.font_family) localStorage.setItem('ocr_font_family', ui.font_family);
-    localStorage.setItem('ocr_ui_font_size', `${uiFontSize}`);
-    localStorage.setItem('ocr_code_font_size', `${codeFontSize}`);
-    localStorage.setItem('ocr_reduce_motion', motion);
-    localStorage.setItem('ocr_translucent_sidebar', ui.translucent_sidebar === true ? 'true' : 'false');
-    localStorage.setItem('ocr_contrast', `${contrast}`);
-    localStorage.removeItem('ocr_use_pointer_cursors');
-    localStorage.removeItem('ocr_diff_markers');
+    localStorage.setItem(`${storagePrefix}theme`, effectiveTheme);
+    localStorage.setItem(`${storagePrefix}theme_preset`, presetId);
+    if (accent) localStorage.setItem(`${storagePrefix}accent`, accent);
+    if (bg) localStorage.setItem(`${storagePrefix}bg`, bg);
+    if (fg) localStorage.setItem(`${storagePrefix}fg`, fg);
+    if (ui.font_family) localStorage.setItem(`${storagePrefix}font_family`, ui.font_family);
+    localStorage.setItem(`${storagePrefix}ui_font_size`, `${uiFontSize}`);
+    localStorage.setItem(`${storagePrefix}code_font_size`, `${codeFontSize}`);
+    localStorage.setItem(`${storagePrefix}reduce_motion`, motion);
+    localStorage.setItem(
+      `${storagePrefix}translucent_sidebar`,
+      ui.translucent_sidebar === true ? 'true' : 'false'
+    );
+    localStorage.setItem(`${storagePrefix}contrast`, `${contrast}`);
+    localStorage.removeItem(`${storagePrefix}use_pointer_cursors`);
+    localStorage.removeItem(`${storagePrefix}diff_markers`);
   } catch {}
 
   // 11. Synchronize native window titlebar (minimize, maximize, close buttons bar) with sidebar background

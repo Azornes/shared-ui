@@ -1,0 +1,208 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { I18nextProvider } from 'react-i18next';
+import {
+  sharedLocales,
+  createSharedI18n,
+  AppErrorBoundary,
+  CollapsibleCard,
+  ColorPresetDropdown,
+  CopyButton,
+  DropzoneCard,
+  type FlagIconProps,
+  FontPickerDropdown,
+  HelpTip,
+  HotkeyRecorder,
+  LocaleFlagIcon,
+  getLocaleFlagIcon,
+  Modal,
+  PathInput,
+  PixelNumberInput,
+  ProgressBar,
+  SearchableSelect,
+  SettingsLayout,
+  SettingRow,
+  SettingSection,
+  ThemePickerDropdown,
+  THEME_PRESETS,
+  ToastContainer,
+  TopNavigation,
+} from '../index.ts';
+
+const testI18n = createSharedI18n({
+  sharedDictionaries: sharedLocales,
+  fallbackLng: 'en',
+});
+
+function renderWithI18n(node: React.ReactElement): string {
+  return renderToStaticMarkup(<I18nextProvider i18n={testI18n}>{node}</I18nextProvider>);
+}
+
+const DummyIcon: React.FC<{ size?: number; className?: string }> = ({ size = 14, className }) => (
+  <span data-size={size} className={className}>
+    *
+  </span>
+);
+
+test('shared UI presentational and interactive components render cleanly via SSR static markup', () => {
+  const flagProps: FlagIconProps = { size: 16, variant: 'circle' };
+  const flagHtml = renderWithI18n(<LocaleFlagIcon code="pl" {...flagProps} />);
+  assert.ok(flagHtml.includes('<svg'));
+
+  const helperEl = getLocaleFlagIcon('en', 18);
+  assert.ok(helperEl !== null);
+  assert.ok(renderWithI18n(helperEl).includes('<svg'));
+
+  const cardHtml = renderWithI18n(
+    <CollapsibleCard title="Sample Card" isCollapsed={false} onToggleCollapse={() => {}}>
+      <span>Card body</span>
+    </CollapsibleCard>
+  );
+  assert.ok(cardHtml.includes('Sample Card'));
+  assert.ok(cardHtml.includes('Card body'));
+
+  const progressHtml = renderWithI18n(
+    <ProgressBar percent={65} label="Downloading" sublabel="Model v1" />
+  );
+  assert.ok(progressHtml.includes('Downloading'));
+  assert.ok(progressHtml.includes('Model v1'));
+  assert.ok(progressHtml.includes('65.0%'));
+
+  const toastHtml = renderWithI18n(
+    <ToastContainer
+      toast={{ type: 'success', message: 'Saved OK' }}
+      onDismiss={() => {}}
+    />
+  );
+  assert.ok(toastHtml.includes('Saved OK'));
+
+  const copyHtml = renderWithI18n(<CopyButton text="hello" label="Copy" />);
+  assert.ok(copyHtml.includes('Copy'));
+
+  const helpHtml = renderWithI18n(<HelpTip text="Helpful hint" />);
+  assert.ok(helpHtml.includes('Helpful hint'));
+
+  const dropzoneHtml = renderWithI18n(
+    <DropzoneCard
+      title="Drop plugin"
+      description="Drag ZIP here"
+      onFilesDrop={() => {}}
+    />
+  );
+  assert.ok(dropzoneHtml.includes('Drop plugin'));
+
+  const colorHtml = renderWithI18n(
+    <ColorPresetDropdown
+      value="#3b82f6"
+      presets={[{ label: 'Blue', value: '#3b82f6' }]}
+      onChange={() => {}}
+    />
+  );
+  assert.ok(colorHtml.includes('Blue'));
+
+  const firstPreset = THEME_PRESETS[0];
+  const themeHtml = renderWithI18n(
+    <ThemePickerDropdown
+      currentPresetId={firstPreset.id}
+      onSelectPreset={() => {}}
+      currentMode="dark"
+    />
+  );
+  assert.ok(themeHtml.includes(firstPreset.name.split(' (')[0]));
+
+  const fontHtml = renderWithI18n(
+    <FontPickerDropdown
+      value="system"
+      systemFonts={['Inter', 'Roboto']}
+      onChange={() => {}}
+    />
+  );
+  assert.ok(fontHtml.includes('System'));
+
+  const pathHtml = renderWithI18n(
+    <PathInput value="/tmp/models" onChange={() => {}} placeholder="Select path" />
+  );
+  assert.ok(pathHtml.includes('/tmp/models'));
+
+  const pixelHtml = renderWithI18n(
+    <PixelNumberInput value={16} min={10} max={32} defaultValue={14} onChange={() => {}} />
+  );
+  assert.ok(pixelHtml.includes('16'));
+
+  const hotkeyHtml = renderWithI18n(
+    <HotkeyRecorder value="Control+Alt+Q" defaultValue="Control+Alt+Q" onChange={() => {}} />
+  );
+  assert.ok(hotkeyHtml.includes('Ctrl') || hotkeyHtml.includes('Control'));
+
+  const selectHtml = renderWithI18n(
+    <SearchableSelect
+      value="en"
+      options={[
+        { value: 'en', label: 'English' },
+        { value: 'pl', label: 'Polish' },
+      ]}
+      onChange={() => {}}
+    />
+  );
+  assert.ok(selectHtml.includes('English'));
+
+  const boundaryHtml = renderWithI18n(
+    <AppErrorBoundary appTitle="DemoApp">
+      <div>Inside Boundary</div>
+    </AppErrorBoundary>
+  );
+  assert.ok(boundaryHtml.includes('Inside Boundary'));
+
+  const closedModalHtml = renderWithI18n(
+    <Modal isOpen={false} onClose={() => {}} title="Hidden">
+      <div>Hidden Body</div>
+    </Modal>
+  );
+  assert.equal(closedModalHtml, '');
+
+  const openModalHtml = renderWithI18n(
+    <Modal isOpen={true} onClose={() => {}} title="Open Modal">
+      <div>Visible Body</div>
+    </Modal>
+  );
+  assert.ok(openModalHtml.includes('Open Modal'));
+  assert.ok(openModalHtml.includes('Visible Body'));
+
+  const topNavHtml = renderWithI18n(
+    <TopNavigation
+      brandTitle="DemoApp"
+      breadcrumbs={[{ label: 'Home' }]}
+      canGoBack={false}
+      canGoForward={false}
+      onGoBack={() => {}}
+      onGoForward={() => {}}
+      onJumpToHistoryIndex={() => {}}
+      backEntries={[]}
+      forwardEntries={[]}
+    />
+  );
+  assert.ok(topNavHtml.includes('DemoApp'));
+  assert.ok(topNavHtml.includes('Home'));
+
+  const settingsHtml = renderWithI18n(
+    <SettingsLayout
+      title="Settings"
+      navGroups={[
+        {
+          group: 'GENERAL',
+          items: [{ id: 'general', label: 'General', icon: DummyIcon }],
+        },
+      ]}
+      activeTab="general"
+      onSelectTab={() => {}}
+    >
+      <SettingSection title="Basics">
+        <SettingRow label="Option" control={<span>On</span>} />
+      </SettingSection>
+    </SettingsLayout>
+  );
+  assert.ok(settingsHtml.includes('Settings'));
+  assert.ok(settingsHtml.includes('Basics'));
+});

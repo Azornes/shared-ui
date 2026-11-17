@@ -74,12 +74,19 @@ test('applyThemeToDom applies CSS variables and calls configured syncWindowTheme
     (globalThis as unknown as { window: unknown }).window = {
       matchMedia: () => ({ matches: false }),
     };
+    const storedKeys: Record<string, string> = {};
     (globalThis as unknown as { localStorage: unknown }).localStorage = {
-      setItem: () => {},
-      getItem: () => null,
+      setItem: (k: string, v: string) => {
+        storedKeys[k] = v;
+      },
+      getItem: (k: string) => storedKeys[k] ?? null,
+      removeItem: (k: string) => {
+        delete storedKeys[k];
+      },
     };
 
     configureThemeEngine({
+      storagePrefix: 'myapp_',
       syncWindowTheme: (bg, fg, isDark) => {
         syncCalls.push({ bg, fg, isDark });
       },
@@ -97,10 +104,13 @@ test('applyThemeToDom applies CSS variables and calls configured syncWindowTheme
     assert.equal(mockAttributes['data-theme'], 'dark');
     assert.equal(mockStyle['--accent'], '#3b82f6');
     assert.equal(mockStyle['--bg'], '#181818');
+    assert.equal(storedKeys['myapp_theme'], 'dark');
+    assert.equal(storedKeys['myapp_accent'], '#3b82f6');
+    assert.equal(storedKeys['ocr_theme'], undefined);
     assert.equal(syncCalls.length, 1);
     assert.equal(syncCalls[0].isDark, true);
   } finally {
-    configureThemeEngine({ syncWindowTheme: undefined });
+    configureThemeEngine({ syncWindowTheme: undefined, storagePrefix: undefined });
     if (originalDoc !== undefined) {
       (globalThis as unknown as { document?: unknown }).document = originalDoc;
     } else {

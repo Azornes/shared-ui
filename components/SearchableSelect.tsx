@@ -89,6 +89,15 @@ export interface SearchableSelectProps<TInfo = unknown> {
 
 type ZoomAwareElement = HTMLButtonElement & { currentCSSZoom?: number };
 
+interface InfoCardSlotProps<TInfo> {
+  renderInfoCard: (ctx: SearchableSelectInfoCardContext<TInfo>) => React.ReactNode;
+  ctx: SearchableSelectInfoCardContext<TInfo>;
+}
+
+function InfoCardSlot<TInfo>({ renderInfoCard, ctx }: InfoCardSlotProps<TInfo>) {
+  return <>{renderInfoCard(ctx)}</>;
+}
+
 export function SearchableSelect<TInfo = unknown>({
   value,
   onChange,
@@ -149,6 +158,8 @@ export function SearchableSelect<TInfo = unknown>({
     placement: 'bottom',
   });
 
+  const [menuRect, setMenuRect] = useState<DOMRect | null>(null);
+
   const [activeInfo, setActiveInfo] = useState<{
     info: TInfo;
     infoId?: string;
@@ -189,12 +200,6 @@ export function SearchableSelect<TInfo = unknown>({
     isInfoCardHoveredRef.current = false;
     handleCloseInfo();
   }, [handleCloseInfo]);
-
-  useEffect(() => {
-    if (!isOpen) {
-      setActiveInfo(null);
-    }
-  }, [isOpen]);
 
   useEffect(() => {
     return () => {
@@ -255,6 +260,7 @@ export function SearchableSelect<TInfo = unknown>({
   useLayoutEffect(() => {
     if (isOpen) {
       updateMenuPosition();
+      setMenuRect(menuRef.current ? menuRef.current.getBoundingClientRect() : null);
       window.addEventListener('resize', updateMenuPosition);
       window.addEventListener('scroll', updateMenuPosition, true);
       return () => {
@@ -262,7 +268,7 @@ export function SearchableSelect<TInfo = unknown>({
         window.removeEventListener('scroll', updateMenuPosition, true);
       };
     }
-  }, [isOpen, updateMenuPosition]);
+  }, [isOpen, updateMenuPosition, activeInfo]);
 
   const isValueMatch = useCallback((optValue: string, targetValue?: string): boolean => {
     if (!targetValue) return false;
@@ -324,23 +330,25 @@ export function SearchableSelect<TInfo = unknown>({
     return filteredGroups.flatMap((g) => g.options.filter((o) => !o.disabled));
   }, [filteredGroups]);
 
-  const valueRef = useRef(value);
-  valueRef.current = value;
-  const hideSearchRef = useRef(hideSearch);
-  hideSearchRef.current = hideSearch;
-  const allOptionsRef = useRef(allOptions);
-  allOptionsRef.current = allOptions;
-  const isValueMatchRef = useRef(isValueMatch);
-  isValueMatchRef.current = isValueMatch;
+  const openMenu = useCallback(() => {
+    updateMenuPosition();
+    setSearchQuery('');
+    const opts = allOptions.filter((o) => !o.disabled);
+    const currentIdx = opts.findIndex((o) => isValueMatch(o.value, value));
+    setHighlightedIndex(currentIdx >= 0 ? currentIdx : 0);
+    setIsOpen(true);
+  }, [allOptions, isValueMatch, updateMenuPosition, value]);
+
+  const closeMenu = useCallback(() => {
+    setIsOpen(false);
+    setActiveInfo(null);
+    setMenuRect(null);
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
-      setSearchQuery('');
-      const opts = allOptionsRef.current.filter((o) => !o.disabled);
-      const currentIdx = opts.findIndex((o) => isValueMatchRef.current(o.value, valueRef.current));
-      setHighlightedIndex(currentIdx >= 0 ? currentIdx : 0);
       const timer = setTimeout(() => {
-        if (!hideSearchRef.current) {
+        if (!hideSearch) {
           searchInputRef.current?.focus();
         } else {
           menuRef.current?.focus();
@@ -354,7 +362,7 @@ export function SearchableSelect<TInfo = unknown>({
       }, 50);
       return () => clearTimeout(timer);
     }
-  }, [isOpen]);
+  }, [isOpen, hideSearch]);
 
   useEffect(() => {
     if (!isOpen || !listRef.current) return;
@@ -373,7 +381,7 @@ export function SearchableSelect<TInfo = unknown>({
         menuRef.current &&
         !menuRef.current.contains(target)
       ) {
-        setIsOpen(false);
+        closeMenu();
       }
     };
 
@@ -383,15 +391,14 @@ export function SearchableSelect<TInfo = unknown>({
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [isOpen]);
+  }, [isOpen, closeMenu]);
 
   const handleToggle = () => {
     if (disabled) return;
     if (!isOpen) {
-      updateMenuPosition();
-      setIsOpen(true);
+      openMenu();
     } else {
-      setIsOpen(false);
+      closeMenu();
     }
   };
 
@@ -399,8 +406,7 @@ export function SearchableSelect<TInfo = unknown>({
     if (!isOpen) {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
         e.preventDefault();
-        updateMenuPosition();
-        setIsOpen(true);
+        openMenu();
       }
       return;
     }
@@ -430,7 +436,7 @@ export function SearchableSelect<TInfo = unknown>({
             onMultiChange?.(updated);
           } else {
             onChange?.(opt.value);
-            setIsOpen(false);
+            closeMenu();
           }
         }
         break;
@@ -439,7 +445,7 @@ export function SearchableSelect<TInfo = unknown>({
         if (activeInfo) {
           setActiveInfo(null);
         } else {
-          setIsOpen(false);
+          closeMenu();
         }
         break;
     }
@@ -808,7 +814,7 @@ export function SearchableSelect<TInfo = unknown>({
                                   onMultiChange?.(updated);
                                 } else {
                                   onChange?.(option.value);
-                                  setIsOpen(false);
+                                  closeMenu();
                                 }
                               }}
                               className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-lg text-left transition-all ${
@@ -937,7 +943,7 @@ export function SearchableSelect<TInfo = unknown>({
                 </span>
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeMenu}
                   className="px-3 py-1 rounded-md bg-[var(--accent)] text-white text-[11px] font-semibold hover:opacity-90 transition-all cursor-pointer shadow-xs"
                 >
                   {effectiveConfirmLabel}
@@ -948,17 +954,20 @@ export function SearchableSelect<TInfo = unknown>({
           document.body
         )}
 
-      {activeInfo &&
-        renderInfoCard &&
-        renderInfoCard({
-          info: activeInfo.info,
-          infoId: activeInfo.infoId,
-          anchorRect: activeInfo.anchorRect,
-          menuRect: menuRef.current ? menuRef.current.getBoundingClientRect() : null,
-          isOpen: Boolean(activeInfo),
-          onMouseEnter: handleInfoCardMouseEnter,
-          onMouseLeave: handleInfoCardMouseLeave,
-        })}
+      {activeInfo && renderInfoCard && (
+        <InfoCardSlot
+          renderInfoCard={renderInfoCard}
+          ctx={{
+            info: activeInfo.info,
+            infoId: activeInfo.infoId,
+            anchorRect: activeInfo.anchorRect,
+            menuRect,
+            isOpen: Boolean(activeInfo),
+            onMouseEnter: handleInfoCardMouseEnter,
+            onMouseLeave: handleInfoCardMouseLeave,
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -69,13 +69,19 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
   const diagnostics = externalDiagnostics ?? internalDiagnostics;
 
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [prevIsOpen, setPrevIsOpen] = useState(false);
+
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
+    if (isOpen) {
+      setFilterLevel(initialFilter);
+      setSearchQuery(initialSearchQuery ?? '');
+      setLogs(logger.getLogs());
+    }
+  }
 
   useEffect(() => {
     if (!isOpen) return;
-
-    setFilterLevel(initialFilter);
-    setSearchQuery(initialSearchQuery ?? '');
-    setLogs(logger.getLogs());
 
     const unsubscribe = logger.subscribe(() => {
       setLogs(logger.getLogs());
@@ -92,7 +98,7 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
     return () => {
       unsubscribe();
     };
-  }, [isOpen, initialFilter, initialSearchQuery, onLoadDiagnostics]);
+  }, [isOpen, onLoadDiagnostics]);
 
   const loadBackendLogs = useCallback(async () => {
     if (!onLoadBackendLogs) {
@@ -113,7 +119,16 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
 
   useEffect(() => {
     if (!isOpen || filterLevel !== 'backend') return;
-    void loadBackendLogs();
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) {
+        return loadBackendLogs();
+      }
+      return undefined;
+    });
+    return () => {
+      active = false;
+    };
   }, [isOpen, filterLevel, loadBackendLogs]);
 
   useEffect(() => {
