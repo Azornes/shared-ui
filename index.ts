@@ -117,6 +117,12 @@ export type { ThemePickerDropdownProps } from './components/ThemePickerDropdown.
 export { ToastContainer } from './components/ToastContainer.tsx';
 export type { ToastContainerProps } from './components/ToastContainer.tsx';
 
+export { UiLanguageSelect, LanguageSettingsSection } from './components/UiLanguageSelect.tsx';
+export type {
+  UiLanguageSelectProps,
+  LanguageSettingsSectionProps,
+} from './components/UiLanguageSelect.tsx';
+
 // Hooks
 export { useClipboard } from './hooks/useClipboard.ts';
 export type { UseClipboardOptions } from './hooks/useClipboard.ts';
