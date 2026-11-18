@@ -1444,6 +1444,115 @@ export function AppearanceSettingsSection<T extends UiSettings = UiSettings>({
                 </div>
               </div>
 
+              {/* Card 6: Sidebar Footer Shortcuts Visibility */}
+              <div className="chatgpt-card">
+                <div className="chatgpt-setting-row">
+                  <div>
+                    <div className="text-sm font-medium text-[var(--fg-heading)]">
+                      {t('appearanceSection.sidebarFooterShortcutsLabel', {
+                        defaultValue: 'Skróty w stopce panelu bocznego',
+                      })}
+                    </div>
+                    <div className="text-xs text-[var(--fg-dim)] mt-0.5">
+                      {t('appearanceSection.sidebarFooterShortcutsDesc', {
+                        defaultValue:
+                          'Pokaż szybki wybór języka, motywu i dziennika nad przyciskiem Ustawienia',
+                      })}
+                    </div>
+                  </div>
+                  <label className="switch">
+                    <input
+                      type="checkbox"
+                      className="switch-input"
+                      aria-label={t('appearanceSection.sidebarFooterShortcutsLabel', {
+                        defaultValue: 'Skróty w stopce panelu bocznego',
+                      })}
+                      checked={
+                        ui.sidebar_show_language !== false ||
+                        ui.sidebar_show_theme_toggle !== false ||
+                        ui.sidebar_show_logs !== false
+                      }
+                      onChange={(e) => {
+                        const enabled = e.target.checked;
+                        commitUi({
+                          ...ui,
+                          sidebar_show_language: enabled,
+                          sidebar_show_theme_toggle: enabled,
+                          sidebar_show_logs: enabled,
+                        });
+                      }}
+                    />
+                    <span className="switch-track" />
+                  </label>
+                </div>
+
+                <div className="chatgpt-setting-row is-compact">
+                  <div className="text-sm font-medium text-[var(--fg-heading)]">
+                    {t('appearanceSection.sidebarShowLanguageLabel', {
+                      defaultValue: 'Przełącznik języka aplikacji',
+                    })}
+                  </div>
+                  <label className="switch">
+                    <input
+                      type="checkbox"
+                      className="switch-input"
+                      aria-label={t('appearanceSection.sidebarShowLanguageLabel', {
+                        defaultValue: 'Przełącznik języka aplikacji',
+                      })}
+                      checked={ui.sidebar_show_language !== false}
+                      onChange={(e) =>
+                        commitUi({ ...ui, sidebar_show_language: e.target.checked })
+                      }
+                    />
+                    <span className="switch-track" />
+                  </label>
+                </div>
+
+                <div className="chatgpt-setting-row is-compact">
+                  <div className="text-sm font-medium text-[var(--fg-heading)]">
+                    {t('appearanceSection.sidebarShowThemeToggleLabel', {
+                      defaultValue: 'Przełącznik trybu jasny / ciemny',
+                    })}
+                  </div>
+                  <label className="switch">
+                    <input
+                      type="checkbox"
+                      className="switch-input"
+                      aria-label={t('appearanceSection.sidebarShowThemeToggleLabel', {
+                        defaultValue: 'Przełącznik trybu jasny / ciemny',
+                      })}
+                      checked={ui.sidebar_show_theme_toggle !== false}
+                      onChange={(e) =>
+                        commitUi({ ...ui, sidebar_show_theme_toggle: e.target.checked })
+                      }
+                    />
+                    <span className="switch-track" />
+                  </label>
+                </div>
+
+                <div className="chatgpt-setting-row is-compact">
+                  <div className="text-sm font-medium text-[var(--fg-heading)]">
+                    {t('appearanceSection.sidebarShowLogsLabel', {
+                      defaultValue: 'Przycisk Dziennika zdarzeń (Logi)',
+                    })}
+                  </div>
+                  <label className="switch">
+                    <input
+                      type="checkbox"
+                      className="switch-input"
+                      aria-label={t('appearanceSection.sidebarShowLogsLabel', {
+                        defaultValue: 'Przycisk Dziennika zdarzeń (Logi)',
+                      })}
+                      checked={ui.sidebar_show_logs !== false}
+                      onChange={(e) =>
+                        commitUi({ ...ui, sidebar_show_logs: e.target.checked })
+                      }
+                    />
+                    <span className="switch-track" />
+                  </label>
+                </div>
+              </div>
+
               {extraAdvancedCards}
             </div>
           )}

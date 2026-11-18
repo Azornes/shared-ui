@@ -257,6 +257,11 @@
     "codeFontLabel": "Code font",
     "codeFontStyleAria": "Code font style",
     "translucentSidebarLabel": "Translucent sidebar",
-    "contrastLabel": "Contrast"
+    "contrastLabel": "Contrast",
+    "sidebarFooterShortcutsLabel": "Sidebar footer shortcuts",
+    "sidebarFooterShortcutsDesc": "Show quick language, theme, and log buttons above Settings",
+    "sidebarShowLanguageLabel": "Interface language switcher",
+    "sidebarShowThemeToggleLabel": "Light / dark mode toggle",
+    "sidebarShowLogsLabel": "Event log viewer button"
   }
 }

@@ -6,6 +6,9 @@
 export { AppShell } from './components/AppShell.tsx';
 export type { AppShellProps, SidebarNavItem } from './components/AppShell.tsx';
 
+export { SidebarFooterActions } from './components/SidebarFooterActions.tsx';
+export type { SidebarFooterActionsProps } from './components/SidebarFooterActions.tsx';
+
 export { TopNavigation } from './components/TopNavigation.tsx';
 export type {
   TopNavigationProps,
@@ -143,6 +146,9 @@ export type {
 
 export { useSidebarDrag } from './hooks/useSidebarDrag.ts';
 export type { UseSidebarDragOptions } from './hooks/useSidebarDrag.ts';
+
+export { useTabHistory } from './hooks/useTabHistory.ts';
+export type { UseTabHistoryOptions, UseTabHistoryResult } from './hooks/useTabHistory.ts';
 
 // Services & Shared Types
 export { logger } from './services/logger.ts';
