@@ -257,6 +257,11 @@
     "codeFontLabel": "خط الكود",
     "codeFontStyleAria": "نمط خط الكود",
     "translucentSidebarLabel": "شريط جانبي شبه شفاف",
-    "contrastLabel": "التباين"
+    "contrastLabel": "التباين",
+    "sidebarFooterShortcutsLabel": "اختصارات أسفل الشريط الجانبي",
+    "sidebarFooterShortcutsDesc": "إظهار أزرار اللغة والسمة وسجل الأحداث فوق الإعدادات",
+    "sidebarShowLanguageLabel": "مبدّل لغة الواجهة",
+    "sidebarShowThemeToggleLabel": "مبدّل الوضع الفاتح / الداكن",
+    "sidebarShowLogsLabel": "زر سجل الأحداث"
   }
 }

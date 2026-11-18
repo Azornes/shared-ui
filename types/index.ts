@@ -32,6 +32,9 @@ export interface UiSettings {
   code_font_style?: string;
   translucent_sidebar?: boolean;
   contrast?: number;
+  sidebar_show_language?: boolean;
+  sidebar_show_theme_toggle?: boolean;
+  sidebar_show_logs?: boolean;
 }
 
 export interface SystemFontStyle {

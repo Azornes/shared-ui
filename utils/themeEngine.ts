@@ -1798,6 +1798,9 @@ export function exportThemeConfig(
       code_font_style: ui.code_font_style || 'normal',
       translucent_sidebar: ui.translucent_sidebar === true,
       contrast: ui.contrast ?? 60,
+      sidebar_show_language: ui.sidebar_show_language !== false,
+      sidebar_show_theme_toggle: ui.sidebar_show_theme_toggle !== false,
+      sidebar_show_logs: ui.sidebar_show_logs !== false,
     };
   }
 
@@ -1828,6 +1831,9 @@ export const DEFAULT_ADVANCED_UI_SETTINGS: Record<string, unknown> = {
   code_font_style: 'normal',
   translucent_sidebar: false,
   contrast: 60,
+  sidebar_show_language: true,
+  sidebar_show_theme_toggle: true,
+  sidebar_show_logs: true,
 };
 
 /**
@@ -1846,6 +1852,9 @@ export function isAdvancedUiCustomized(ui?: Partial<UiSettings>): boolean {
     (ui.code_font != null && ui.code_font !== 'system') ||
     (ui.code_font_style != null && ui.code_font_style !== 'normal') ||
     ui.translucent_sidebar === true ||
-    (ui.contrast != null && ui.contrast !== 60)
+    (ui.contrast != null && ui.contrast !== 60) ||
+    ui.sidebar_show_language === false ||
+    ui.sidebar_show_theme_toggle === false ||
+    ui.sidebar_show_logs === false
   );
 }

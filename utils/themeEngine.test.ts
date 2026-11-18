@@ -40,6 +40,9 @@ test('parseFontStyleAndWeight and isAdvancedUiCustomized work accurately', () =>
   assert.equal(isAdvancedUiCustomized(undefined), false);
   assert.equal(isAdvancedUiCustomized(DEFAULT_ADVANCED_UI_SETTINGS), false);
   assert.equal(isAdvancedUiCustomized({ ui_font_size: 16 }), true);
+  assert.equal(isAdvancedUiCustomized({ sidebar_show_language: false }), true);
+  assert.equal(isAdvancedUiCustomized({ sidebar_show_theme_toggle: false }), true);
+  assert.equal(isAdvancedUiCustomized({ sidebar_show_logs: false }), true);
 });
 
 test('applyThemeToDom applies CSS variables and calls configured syncWindowTheme callback', () => {

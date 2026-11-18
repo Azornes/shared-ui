@@ -257,6 +257,11 @@
     "codeFontLabel": "Czcionka kodu",
     "codeFontStyleAria": "Styl czcionki kodu",
     "translucentSidebarLabel": "Przezroczysty panel boczny",
-    "contrastLabel": "Kontrast"
+    "contrastLabel": "Kontrast",
+    "sidebarFooterShortcutsLabel": "Skróty w stopce panelu bocznego",
+    "sidebarFooterShortcutsDesc": "Pokaż szybki wybór języka, motywu i dziennika nad przyciskiem Ustawienia",
+    "sidebarShowLanguageLabel": "Przełącznik języka aplikacji",
+    "sidebarShowThemeToggleLabel": "Przełącznik trybu jasny / ciemny",
+    "sidebarShowLogsLabel": "Przycisk Dziennika zdarzeń (Logi)"
   }
 }

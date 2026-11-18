@@ -257,6 +257,11 @@
     "codeFontLabel": "Code-Schriftart",
     "codeFontStyleAria": "Code-Schriftstil",
     "translucentSidebarLabel": "Transparente Seitenleiste",
-    "contrastLabel": "Kontrast"
+    "contrastLabel": "Kontrast",
+    "sidebarFooterShortcutsLabel": "Verknüpfungen in der Seitenleisten-Fußzeile",
+    "sidebarFooterShortcutsDesc": "Schnellwahl für Sprache, Design und Protokoll über den Einstellungen anzeigen",
+    "sidebarShowLanguageLabel": "Sprachumschalter der Oberfläche",
+    "sidebarShowThemeToggleLabel": "Umschalter für Hell- / Dunkelmodus",
+    "sidebarShowLogsLabel": "Schaltfläche für das Ereignisprotokoll"
   }
 }

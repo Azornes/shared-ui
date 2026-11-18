@@ -29,6 +29,7 @@ import {
   SettingsLayout,
   SettingRow,
   SettingSection,
+  SidebarFooterActions,
   ThemePickerDropdown,
   THEME_PRESETS,
   ToastContainer,
@@ -273,6 +274,10 @@ test('shared UI presentational and interactive components render cleanly via SSR
   assert.ok(appearanceUnifiedHtml.includes('Rozmiar czcionki interfejsu użytkownika'));
   assert.ok(appearanceUnifiedHtml.includes('Przezroczysty panel boczny'));
   assert.ok(appearanceUnifiedHtml.includes('Kontrast'));
+  assert.ok(appearanceUnifiedHtml.includes('Skróty w stopce panelu bocznego'));
+  assert.ok(appearanceUnifiedHtml.includes('Przełącznik języka aplikacji'));
+  assert.ok(appearanceUnifiedHtml.includes('Przełącznik trybu jasny / ciemny'));
+  assert.ok(appearanceUnifiedHtml.includes('Przycisk Dziennika zdarzeń (Logi)'));
   assert.ok(appearanceUnifiedHtml.includes('Przywróć ustawienia domyślne'));
   assert.ok(appearanceUnifiedHtml.includes('Custom Audio Card'));
 
@@ -291,4 +296,38 @@ test('shared UI presentational and interactive components render cleanly via SSR
   );
   assert.ok(appearanceSeparateHtml.includes('Motyw jasny'));
   assert.ok(appearanceSeparateHtml.includes('Motyw ciemny'));
+
+  const footerAllVisibleHtml = renderWithI18n(
+    <SidebarFooterActions
+      theme="dark"
+      onToggleTheme={() => {}}
+      onOpenLogs={() => {}}
+      errorCount={3}
+      onOpenSettings={() => {}}
+      isSettingsActive={true}
+    />
+  );
+  assert.ok(footerAllVisibleHtml.includes('Polski'));
+  assert.ok(footerAllVisibleHtml.includes('Tryb jasny'));
+  assert.ok(footerAllVisibleHtml.includes('Dziennik'));
+  assert.ok(footerAllVisibleHtml.includes('>3<'));
+  assert.ok(footerAllVisibleHtml.includes('Ustawienia'));
+
+  const footerHiddenShortcutsHtml = renderWithI18n(
+    <SidebarFooterActions
+      theme="dark"
+      ui={{
+        sidebar_show_language: false,
+        sidebar_show_theme_toggle: false,
+        sidebar_show_logs: false,
+      }}
+      onToggleTheme={() => {}}
+      onOpenLogs={() => {}}
+      onOpenSettings={() => {}}
+    />
+  );
+  assert.ok(!footerHiddenShortcutsHtml.includes('Polski'));
+  assert.ok(!footerHiddenShortcutsHtml.includes('Tryb jasny'));
+  assert.ok(!footerHiddenShortcutsHtml.includes('Dziennik'));
+  assert.ok(footerHiddenShortcutsHtml.includes('Ustawienia'));
 });

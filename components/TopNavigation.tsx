@@ -21,16 +21,17 @@ export interface TopNavigationProps {
   brandSubtitle?: string;
   onBrandClick?: () => void;
   activeIcon?: React.ReactNode;
-  breadcrumbs: TopNavigationBreadcrumb[];
-  canGoBack: boolean;
-  canGoForward: boolean;
-  onGoBack: () => void;
-  onGoForward: () => void;
-  onJumpToHistoryIndex: (index: number) => void;
-  backEntries: TopNavigationHistoryEntry[];
-  forwardEntries: TopNavigationHistoryEntry[];
+  breadcrumbs?: TopNavigationBreadcrumb[];
+  canGoBack?: boolean;
+  canGoForward?: boolean;
+  onGoBack?: () => void;
+  onGoForward?: () => void;
+  onJumpToHistoryIndex?: (index: number) => void;
+  backEntries?: TopNavigationHistoryEntry[];
+  forwardEntries?: TopNavigationHistoryEntry[];
   leftActions?: React.ReactNode;
   rightActions?: React.ReactNode;
+  showHistoryControls?: boolean;
   showWindowControls?: boolean;
 }
 
@@ -54,16 +55,17 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
   brandSubtitle,
   onBrandClick,
   activeIcon,
-  breadcrumbs,
-  canGoBack,
-  canGoForward,
-  onGoBack,
-  onGoForward,
-  onJumpToHistoryIndex,
-  backEntries,
-  forwardEntries,
+  breadcrumbs = [],
+  canGoBack = false,
+  canGoForward = false,
+  onGoBack = () => {},
+  onGoForward = () => {},
+  onJumpToHistoryIndex = () => {},
+  backEntries = [],
+  forwardEntries = [],
   leftActions,
   rightActions,
+  showHistoryControls = true,
   showWindowControls = true,
 }) => {
   const { t } = useTranslation();
@@ -347,73 +349,75 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
           </div>
         )}
 
-        <div data-tauri-drag-region="false" className="flex items-center gap-0.5 pr-1.5">
-          <div className="relative">
-            <button
-              type="button"
-              data-testid="nav-back-button"
-              className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer select-none ${
-                canGoBack
-                  ? 'text-[var(--fg)] hover:bg-[var(--panel-hover)] active:bg-[var(--panel)]'
-                  : 'text-[var(--fg-dim)] opacity-30 cursor-not-allowed pointer-events-none'
-              }`}
-              disabled={!canGoBack}
-              title={t('nav.backTooltip', { defaultValue: 'Wstecz (Alt+←)' })}
-              aria-label={t('nav.back', { defaultValue: 'Wstecz' })}
-              aria-haspopup="menu"
-              aria-expanded={historyMenu === 'back'}
-              aria-controls={historyMenu === 'back' ? backMenuId : undefined}
-              onClick={() => handleNavClick('back')}
-              onPointerDown={(e) => handleNavPointerDown('back', e)}
-              onPointerUp={handleNavPointerUp}
-              onPointerLeave={handleNavPointerLeave}
-              onContextMenu={(e) => handleNavContextMenu('back', e)}
-            >
-              <ArrowLeft size={15} />
-            </button>
+        {showHistoryControls && (
+          <div data-tauri-drag-region="false" className="flex items-center gap-0.5 pr-1.5">
+            <div className="relative">
+              <button
+                type="button"
+                data-testid="nav-back-button"
+                className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer select-none ${
+                  canGoBack
+                    ? 'text-[var(--fg)] hover:bg-[var(--panel-hover)] active:bg-[var(--panel)]'
+                    : 'text-[var(--fg-dim)] opacity-30 cursor-not-allowed pointer-events-none'
+                }`}
+                disabled={!canGoBack}
+                title={t('nav.backTooltip', { defaultValue: 'Wstecz (Alt+←)' })}
+                aria-label={t('nav.back', { defaultValue: 'Wstecz' })}
+                aria-haspopup="menu"
+                aria-expanded={historyMenu === 'back'}
+                aria-controls={historyMenu === 'back' ? backMenuId : undefined}
+                onClick={() => handleNavClick('back')}
+                onPointerDown={(e) => handleNavPointerDown('back', e)}
+                onPointerUp={handleNavPointerUp}
+                onPointerLeave={handleNavPointerLeave}
+                onContextMenu={(e) => handleNavContextMenu('back', e)}
+              >
+                <ArrowLeft size={15} />
+              </button>
 
-            {historyMenu === 'back' &&
-              backEntries.length > 0 &&
-              renderHistoryDropdown(
-                backMenuId,
-                t('nav.backHistoryTitle', { defaultValue: 'Historia wstecz' }),
-                backEntries
-              )}
+              {historyMenu === 'back' &&
+                backEntries.length > 0 &&
+                renderHistoryDropdown(
+                  backMenuId,
+                  t('nav.backHistoryTitle', { defaultValue: 'Historia wstecz' }),
+                  backEntries
+                )}
+            </div>
+
+            <div className="relative">
+              <button
+                type="button"
+                data-testid="nav-forward-button"
+                className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer select-none ${
+                  canGoForward
+                    ? 'text-[var(--fg)] hover:bg-[var(--panel-hover)] active:bg-[var(--panel)]'
+                    : 'text-[var(--fg-dim)] opacity-30 cursor-not-allowed pointer-events-none'
+                }`}
+                disabled={!canGoForward}
+                title={t('nav.forwardTooltip', { defaultValue: 'Dalej (Alt+→)' })}
+                aria-label={t('nav.forward', { defaultValue: 'Dalej' })}
+                aria-haspopup="menu"
+                aria-expanded={historyMenu === 'forward'}
+                aria-controls={historyMenu === 'forward' ? forwardMenuId : undefined}
+                onClick={() => handleNavClick('forward')}
+                onPointerDown={(e) => handleNavPointerDown('forward', e)}
+                onPointerUp={handleNavPointerUp}
+                onPointerLeave={handleNavPointerLeave}
+                onContextMenu={(e) => handleNavContextMenu('forward', e)}
+              >
+                <ArrowRight size={15} />
+              </button>
+
+              {historyMenu === 'forward' &&
+                forwardEntries.length > 0 &&
+                renderHistoryDropdown(
+                  forwardMenuId,
+                  t('nav.forwardHistoryTitle', { defaultValue: 'Historia do przodu' }),
+                  forwardEntries
+                )}
+            </div>
           </div>
-
-          <div className="relative">
-            <button
-              type="button"
-              data-testid="nav-forward-button"
-              className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer select-none ${
-                canGoForward
-                  ? 'text-[var(--fg)] hover:bg-[var(--panel-hover)] active:bg-[var(--panel)]'
-                  : 'text-[var(--fg-dim)] opacity-30 cursor-not-allowed pointer-events-none'
-              }`}
-              disabled={!canGoForward}
-              title={t('nav.forwardTooltip', { defaultValue: 'Dalej (Alt+→)' })}
-              aria-label={t('nav.forward', { defaultValue: 'Dalej' })}
-              aria-haspopup="menu"
-              aria-expanded={historyMenu === 'forward'}
-              aria-controls={historyMenu === 'forward' ? forwardMenuId : undefined}
-              onClick={() => handleNavClick('forward')}
-              onPointerDown={(e) => handleNavPointerDown('forward', e)}
-              onPointerUp={handleNavPointerUp}
-              onPointerLeave={handleNavPointerLeave}
-              onContextMenu={(e) => handleNavContextMenu('forward', e)}
-            >
-              <ArrowRight size={15} />
-            </button>
-
-            {historyMenu === 'forward' &&
-              forwardEntries.length > 0 &&
-              renderHistoryDropdown(
-                forwardMenuId,
-                t('nav.forwardHistoryTitle', { defaultValue: 'Historia do przodu' }),
-                forwardEntries
-              )}
-          </div>
-        </div>
+        )}
 
         {showWindowControls && (
           <div className="flex items-stretch h-full self-stretch shrink-0" data-tauri-drag-region="false">
