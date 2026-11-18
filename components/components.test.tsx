@@ -20,6 +20,7 @@ import {
   LanguageSettingsSection,
   LocaleFlagIcon,
   getLocaleFlagIcon,
+  LogViewerModal,
   Modal,
   PathInput,
   PixelNumberInput,
@@ -174,8 +175,21 @@ test('shared UI presentational and interactive components render cleanly via SSR
       <div>Visible Body</div>
     </Modal>
   );
+  assert.ok(openModalHtml.includes('role="dialog"'));
+  assert.ok(openModalHtml.includes('aria-modal="true"'));
   assert.ok(openModalHtml.includes('Open Modal'));
   assert.ok(openModalHtml.includes('Visible Body'));
+
+  const logViewerHtml = renderWithI18n(
+    <LogViewerModal
+      isOpen={true}
+      onClose={() => {}}
+      appVersion="1.2.3"
+      diagnostics={{ app_version: '1.2.3', os: 'linux', arch: 'x64', log_dir: '/tmp/logs' }}
+    />
+  );
+  assert.ok(logViewerHtml.includes('v1.2.3'));
+  assert.ok(logViewerHtml.includes('/tmp/logs'));
 
   const topNavHtml = renderWithI18n(
     <TopNavigation
