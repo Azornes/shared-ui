@@ -559,7 +559,7 @@ body.resizing-sidebar .app-global-tooltip {
 }
 
 .sidebar-header {
-  height: 44px;
+  min-height: 52px;
   padding: 8px 12px;
   display: flex;
   align-items: center;
@@ -651,6 +651,7 @@ body.resizing-sidebar .app-global-tooltip {
   opacity: 0;
   pointer-events: none;
   width: 0;
+  height: 0;
   margin-inline-start: 0;
   padding-inline-end: 0;
   transition: none;

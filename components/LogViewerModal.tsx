@@ -267,12 +267,12 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
               onClick={() => setFilterLevel('all')}
               className={`px-2.5 py-1 rounded-md font-medium transition-colors flex items-center gap-1.5 ${
                 filterLevel === 'all'
-                  ? 'bg-[var(--panel)] border border-[var(--border-focus)] text-[var(--fg-heading)] shadow-sm'
+                  ? 'bg-[var(--panel)] border border-[var(--border-strong)] text-[var(--fg-heading)] shadow-sm'
                   : 'text-[var(--fg-dim)] hover:text-[var(--fg)]'
               }`}
             >
               <span>{t('logViewer.all', { defaultValue: 'Wszystkie' })}</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[var(--card-bg)] text-[var(--fg-dim)]">
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[var(--control-bg)] text-[var(--fg-dim)] border border-[var(--border)]">
                 {stats.total}
               </span>
             </button>
@@ -280,15 +280,15 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
             <button
               type="button"
               onClick={() => setFilterLevel('error')}
-              className={`px-2.5 py-1 rounded-md font-medium transition-colors flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 rounded-md font-medium transition-colors flex items-center gap-1.5 border ${
                 filterLevel === 'error'
-                  ? 'bg-red-500/15 border border-red-500/40 text-red-400 shadow-sm'
-                  : 'text-red-400/80 hover:text-red-400'
+                  ? 'bg-[color-mix(in_srgb,var(--c-errored)_15%,transparent)] border-[color-mix(in_srgb,var(--c-errored)_45%,transparent)] text-[var(--c-errored)] shadow-sm'
+                  : 'border-transparent text-[var(--c-errored)] opacity-85 hover:opacity-100 hover:bg-[color-mix(in_srgb,var(--c-errored)_8%,transparent)]'
               }`}
             >
               <AlertCircle size={13} />
               <span>{t('logViewer.errors', { defaultValue: 'Błędy' })}</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-red-950/60 text-red-300 font-bold">
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[color-mix(in_srgb,var(--c-errored)_16%,transparent)] text-[var(--c-errored)] border border-[color-mix(in_srgb,var(--c-errored)_30%,transparent)] font-bold">
                 {stats.error}
               </span>
             </button>
@@ -296,15 +296,15 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
             <button
               type="button"
               onClick={() => setFilterLevel('warn')}
-              className={`px-2.5 py-1 rounded-md font-medium transition-colors flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 rounded-md font-medium transition-colors flex items-center gap-1.5 border ${
                 filterLevel === 'warn'
-                  ? 'bg-amber-500/15 border border-amber-500/40 text-amber-400 shadow-sm'
-                  : 'text-amber-400/80 hover:text-amber-400'
+                  ? 'bg-[color-mix(in_srgb,var(--c-awaiting_permission)_15%,transparent)] border-[color-mix(in_srgb,var(--c-awaiting_permission)_45%,transparent)] text-[var(--c-awaiting_permission)] shadow-sm'
+                  : 'border-transparent text-[var(--c-awaiting_permission)] opacity-85 hover:opacity-100 hover:bg-[color-mix(in_srgb,var(--c-awaiting_permission)_8%,transparent)]'
               }`}
             >
               <AlertTriangle size={13} />
               <span>{t('logViewer.warnings', { defaultValue: 'Ostrzeżenia' })}</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-950/60 text-amber-300 font-bold">
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[color-mix(in_srgb,var(--c-awaiting_permission)_16%,transparent)] text-[var(--c-awaiting_permission)] border border-[color-mix(in_srgb,var(--c-awaiting_permission)_30%,transparent)] font-bold">
                 {stats.warn}
               </span>
             </button>
@@ -312,15 +312,15 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
             <button
               type="button"
               onClick={() => setFilterLevel('info')}
-              className={`px-2.5 py-1 rounded-md font-medium transition-colors flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 rounded-md font-medium transition-colors flex items-center gap-1.5 border ${
                 filterLevel === 'info'
-                  ? 'bg-sky-500/15 border border-sky-500/40 text-sky-400 shadow-sm'
-                  : 'text-sky-400/80 hover:text-sky-400'
+                  ? 'bg-[color-mix(in_srgb,var(--c-working)_15%,transparent)] border-[color-mix(in_srgb,var(--c-working)_45%,transparent)] text-[var(--c-working)] shadow-sm'
+                  : 'border-transparent text-[var(--c-working)] opacity-85 hover:opacity-100 hover:bg-[color-mix(in_srgb,var(--c-working)_8%,transparent)]'
               }`}
             >
               <Info size={13} />
               <span>{t('logViewer.info', { defaultValue: 'Informacje' })}</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-sky-950/60 text-sky-300">
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[color-mix(in_srgb,var(--c-working)_16%,transparent)] text-[var(--c-working)] border border-[color-mix(in_srgb,var(--c-working)_30%,transparent)]">
                 {stats.info}
               </span>
             </button>
@@ -329,17 +329,17 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
               <button
                 type="button"
                 onClick={() => setFilterLevel('backend')}
-                className={`px-2.5 py-1 rounded-md font-medium transition-colors flex items-center gap-1.5 ml-1 ${
+                className={`px-2.5 py-1 rounded-md font-medium transition-colors flex items-center gap-1.5 ml-1 border ${
                   filterLevel === 'backend'
-                    ? 'bg-purple-500/15 border border-purple-500/40 text-purple-400 shadow-sm'
-                    : 'text-purple-400/80 hover:text-purple-400'
+                    ? 'bg-[color-mix(in_srgb,var(--c-processing)_15%,transparent)] border-[color-mix(in_srgb,var(--c-processing)_45%,transparent)] text-[var(--c-processing)] shadow-sm'
+                    : 'border-transparent text-[var(--c-processing)] opacity-85 hover:opacity-100 hover:bg-[color-mix(in_srgb,var(--c-processing)_8%,transparent)]'
                 }`}
                 title={t('logViewer.backendTabTitle', { file: backendFileName, defaultValue: `Plik logu backendu (${backendFileName})` })}
               >
                 <Server size={13} />
                 <span>{backendTabLabel || t('logViewer.backendTab', { defaultValue: 'Plik Rust (Backend)' })}</span>
                 {backendLogs.length > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-purple-950/60 text-purple-300">
+                  <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[color-mix(in_srgb,var(--c-processing)_16%,transparent)] text-[var(--c-processing)] border border-[color-mix(in_srgb,var(--c-processing)_30%,transparent)]">
                     {backendLogs.length}
                   </span>
                 )}
@@ -406,7 +406,7 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
 
         <div
           ref={scrollRef}
-          className="flex-1 p-3 overflow-y-auto code-font bg-[var(--card-bg)] space-y-1 select-text"
+          className="flex-1 p-3 overflow-y-auto code-font bg-[var(--bg-card)] space-y-1 select-text"
         >
           {filterLevel === 'backend' ? (
             isLoadingBackend ? (
@@ -415,7 +415,7 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
                 <p>{t('logViewer.loadingBackend', { file: backendFileName, defaultValue: `Ładowanie pliku ${backendFileName}...` })}</p>
               </div>
             ) : backendError ? (
-              <div className="p-4 rounded-lg bg-red-950/30 border border-red-500/30 text-red-400 text-xs">
+              <div className="p-4 rounded-lg bg-[color-mix(in_srgb,var(--c-errored)_12%,transparent)] border border-[color-mix(in_srgb,var(--c-errored)_35%,transparent)] text-[var(--c-errored)] text-xs">
                 <p className="font-semibold mb-1">{t('logViewer.backendError', { defaultValue: 'Błąd odczytu pliku logów backendu:' })}</p>
                 <p>{backendError}</p>
               </div>
@@ -435,9 +435,9 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
                       key={`backend_${idx}`}
                       className={`px-2 py-0.5 rounded leading-relaxed whitespace-pre-wrap break-all hover:bg-[var(--bg)] transition-colors ${
                         isErr
-                          ? 'text-red-400 bg-red-950/20'
+                          ? 'text-[var(--c-errored)] bg-[color-mix(in_srgb,var(--c-errored)_10%,transparent)]'
                           : isWarn
-                          ? 'text-amber-300 bg-amber-950/15'
+                          ? 'text-[var(--c-awaiting_permission)] bg-[color-mix(in_srgb,var(--c-awaiting_permission)_10%,transparent)]'
                           : isInfo
                           ? 'text-[var(--fg)]'
                           : 'text-[var(--fg-dim)]'
@@ -467,12 +467,12 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
               return (
                 <div
                   key={log.id}
-                  className={`group px-2.5 py-1 rounded-md border border-transparent hover:border-[var(--border)] hover:bg-[var(--bg)] transition-colors flex flex-col gap-1 ${
+                  className={`group px-2.5 py-1 rounded-md border transition-colors flex flex-col gap-1 text-[var(--fg)] hover:border-[var(--border)] hover:bg-[var(--bg)] ${
                     log.level === 'error'
-                      ? 'bg-red-950/20 text-red-200 border-red-500/20'
+                      ? 'bg-[color-mix(in_srgb,var(--c-errored)_10%,transparent)] border-[color-mix(in_srgb,var(--c-errored)_28%,transparent)]'
                       : log.level === 'warn'
-                      ? 'bg-amber-950/15 text-amber-200 border-amber-500/20'
-                      : 'text-[var(--fg)]'
+                      ? 'bg-[color-mix(in_srgb,var(--c-awaiting_permission)_10%,transparent)] border-[color-mix(in_srgb,var(--c-awaiting_permission)_28%,transparent)]'
+                      : 'border-transparent'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -490,14 +490,14 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
                       )}
 
                       <span
-                        className={`text-[9.5px] px-1.5 py-0.2 rounded font-bold uppercase tracking-wider shrink-0 mt-0.5 ${
+                        className={`text-[9.5px] px-1.5 py-0.2 rounded font-bold uppercase tracking-wider shrink-0 mt-0.5 border ${
                           log.level === 'error'
-                            ? 'bg-red-500/20 text-red-400 border border-red-500/30'
+                            ? 'bg-[color-mix(in_srgb,var(--c-errored)_16%,transparent)] text-[var(--c-errored)] border-[color-mix(in_srgb,var(--c-errored)_35%,transparent)]'
                             : log.level === 'warn'
-                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                            ? 'bg-[color-mix(in_srgb,var(--c-awaiting_permission)_16%,transparent)] text-[var(--c-awaiting_permission)] border-[color-mix(in_srgb,var(--c-awaiting_permission)_35%,transparent)]'
                             : log.level === 'info'
-                            ? 'bg-sky-500/20 text-sky-400 border border-sky-500/30'
-                            : 'bg-zinc-500/20 text-zinc-400 border border-zinc-500/30'
+                            ? 'bg-[color-mix(in_srgb,var(--c-working)_16%,transparent)] text-[var(--c-working)] border-[color-mix(in_srgb,var(--c-working)_35%,transparent)]'
+                            : 'bg-[var(--control-bg)] text-[var(--fg-dim)] border-[var(--border)]'
                         }`}
                       >
                         {log.level === 'error' ? 'ERR' : log.level.toUpperCase()}
@@ -525,7 +525,7 @@ export const LogViewerModal: React.FC<LogViewerModalProps> = ({
                   </div>
 
                   {hasDetails && isExpanded && (
-                    <div className="ml-6 p-2 rounded bg-black/40 border border-[var(--border)] text-[10.5px] text-[var(--fg-dim)] whitespace-pre-wrap break-all overflow-x-auto">
+                    <div className="ml-6 p-2 rounded bg-[var(--control-bg)] border border-[var(--border)] text-[10.5px] text-[var(--fg)] whitespace-pre-wrap break-all overflow-x-auto">
                       {typeof log.details === 'string'
                         ? log.details
                         : JSON.stringify(log.details, null, 2)}

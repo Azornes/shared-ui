@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useId } from 'react';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -38,6 +38,7 @@ export const Modal: React.FC<ModalProps> = ({
   closeOnEscape = true,
 }) => {
   const { t } = useTranslation();
+  const titleId = useId();
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -64,18 +65,24 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div className={`modal-overlay ${className}`.trim()}>
-      <div className={`modal-card ${cardClassName}`.trim()} style={cardStyle}>
+      <div
+        className={`modal-card ${cardClassName}`.trim()}
+        style={cardStyle}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+      >
         <div className="modal-header">
           {subtitle ? (
             <div>
-              <h3>
+              <h3 id={titleId}>
                 {icon}
                 {title}
               </h3>
               <p className="text-xs text-[var(--fg-dim)] mt-0.5">{subtitle}</p>
             </div>
           ) : (
-            <h3>
+            <h3 id={titleId}>
               {icon}
               {title}
             </h3>

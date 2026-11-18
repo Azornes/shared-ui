@@ -424,7 +424,7 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
             <button
               type="button"
               data-testid="window-minimize"
-              className="w-[46px] h-full flex items-center justify-center text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-white/10 active:bg-white/20 transition-colors cursor-pointer select-none"
+              className="w-[46px] h-full flex items-center justify-center text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--panel-hover)] active:bg-[var(--active-bg)] transition-colors cursor-pointer select-none"
               title={t('nav.minimize', { defaultValue: 'Minimalizuj' })}
               aria-label={t('nav.minimize', { defaultValue: 'Minimalizuj' })}
               onClick={handleMinimize}
@@ -437,7 +437,7 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
             <button
               type="button"
               data-testid="window-maximize"
-              className="w-[46px] h-full flex items-center justify-center text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-white/10 active:bg-white/20 transition-colors cursor-pointer select-none"
+              className="w-[46px] h-full flex items-center justify-center text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--panel-hover)] active:bg-[var(--active-bg)] transition-colors cursor-pointer select-none"
               title={
                 isMaximized
                   ? t('nav.restore', { defaultValue: 'Przywróć' })
