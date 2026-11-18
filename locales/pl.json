@@ -263,5 +263,25 @@
     "sidebarShowLanguageLabel": "Przełącznik języka aplikacji",
     "sidebarShowThemeToggleLabel": "Przełącznik trybu jasny / ciemny",
     "sidebarShowLogsLabel": "Przycisk Dziennika zdarzeń (Logi)"
+  },
+  "diagnosticsSection": {
+    "title": "Diagnostyka i Logi",
+    "subtitle": "Dziennik zdarzeń w czasie rzeczywistym, diagnostyka systemu oraz narzędzia konserwacji.",
+    "logsSectionTitle": "Dziennik zdarzeń i Logi",
+    "logViewerLabel": "Podgląd Dziennika Zdarzeń (Log Viewer)",
+    "logViewerDesc": "Przeglądaj szczegółowe logi operacji aplikacji, błędów i połączeń API",
+    "openLogViewer": "Otwórz Log Viewer",
+    "logsFolderLabel": "Katalog plików logów",
+    "logsFolderDesc": "Otwórz folder na dysku z trwałymi plikami dziennika aplikacji",
+    "openFolder": "Otwórz Folder",
+    "maintenanceSectionTitle": "Konserwacja aplikacji",
+    "resetFactoryLabel": "Przywróć ustawienia fabryczne",
+    "resetFactoryDesc": "Resetuje konfigurację programu do wartości początkowych",
+    "resetDefaultsBtn": "Przywróć domyślne",
+    "environmentLabel": "Środowisko i Wersja",
+    "environmentDesc": "Środowisko uruchomieniowe aplikacji desktopowej",
+    "environmentDescWithApp": "Architektura aplikacji {{appName}}",
+    "resetModalTitle": "Przywrócić ustawienia domyślne?",
+    "resetModalBody": "Czy na pewno chcesz przywrócić wszystkie ustawienia aplikacji do wartości początkowych?"
   }
 }

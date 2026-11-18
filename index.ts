@@ -44,6 +44,9 @@ export type {
 export { CopyButton } from './components/CopyButton.tsx';
 export type { CopyButtonProps } from './components/CopyButton.tsx';
 
+export { DiagnosticsSettingsSection } from './components/DiagnosticsSettingsSection.tsx';
+export type { DiagnosticsSettingsSectionProps } from './components/DiagnosticsSettingsSection.tsx';
+
 export { DropzoneCard } from './components/DropzoneCard.tsx';
 export type { DropzoneCardProps, DropzoneStatusMessage } from './components/DropzoneCard.tsx';
 
