@@ -263,5 +263,25 @@
     "sidebarShowLanguageLabel": "Sprachumschalter der Oberfläche",
     "sidebarShowThemeToggleLabel": "Umschalter für Hell- / Dunkelmodus",
     "sidebarShowLogsLabel": "Schaltfläche für das Ereignisprotokoll"
+  },
+  "diagnosticsSection": {
+    "title": "Diagnose & Protokolle",
+    "subtitle": "Echtzeit-Ereignisprotokoll, Systemdiagnose und Wartungswerkzeuge.",
+    "logsSectionTitle": "Ereignisprotokoll & Dateien",
+    "logViewerLabel": "Ereignisprotokoll-Viewer (Log Viewer)",
+    "logViewerDesc": "Detaillierte Protokolle zu App-Vorgängen, Fehlern und API-Anfragen anzeigen",
+    "openLogViewer": "Log Viewer öffnen",
+    "logsFolderLabel": "Protokollverzeichnis",
+    "logsFolderDesc": "Ordner mit den dauerhaften Anwendungsprotokollen auf der Festplatte öffnen",
+    "openFolder": "Ordner öffnen",
+    "maintenanceSectionTitle": "Anwendungswartung",
+    "resetFactoryLabel": "Werkseinstellungen wiederherstellen",
+    "resetFactoryDesc": "Setzt die Programmkonfiguration auf die Standardwerte zurück",
+    "resetDefaultsBtn": "Standard wiederherstellen",
+    "environmentLabel": "Umgebung & Version",
+    "environmentDesc": "Laufzeitarchitektur der Desktop-Anwendung",
+    "environmentDescWithApp": "Anwendungsarchitektur von {{appName}}",
+    "resetModalTitle": "Standardeinstellungen wiederherstellen?",
+    "resetModalBody": "Möchten Sie wirklich alle Anwendungseinstellungen auf die Standardwerte zurücksetzen?"
   }
 }

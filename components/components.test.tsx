@@ -12,6 +12,7 @@ import {
   CollapsibleCard,
   ColorPresetDropdown,
   CopyButton,
+  DiagnosticsSettingsSection,
   DropzoneCard,
   type FlagIconProps,
   FontPickerDropdown,
@@ -344,4 +345,32 @@ test('shared UI presentational and interactive components render cleanly via SSR
   assert.ok(!footerHiddenShortcutsHtml.includes('Tryb jasny'));
   assert.ok(!footerHiddenShortcutsHtml.includes('Dziennik'));
   assert.ok(footerHiddenShortcutsHtml.includes('Ustawienia'));
+
+  const diagnosticsFullHtml = renderWithI18n(
+    <DiagnosticsSettingsSection
+      onOpenLogViewer={() => {}}
+      onOpenLogsFolder={() => {}}
+      onResetToDefaults={() => {}}
+      logsTooltipText="Podpowiedź diagnostyczna"
+      appName="StudioApp"
+      environmentLabel="StudioApp (Tauri 2 + Rust)"
+      extraLogRows={<SettingRow label="Własny wiersz logów" control={<span>OK</span>} />}
+      extraMaintenanceRows={<SettingRow label="Własny wiersz konserwacji" control={<span>v1</span>} />}
+      extraSections={<SettingSection title="Dodatkowa sekcja" ><SettingRow label="Test" control={<span>1</span>} /></SettingSection>}
+    />
+  );
+  assert.ok(diagnosticsFullHtml.includes('Diagnostyka i Logi'));
+  assert.ok(diagnosticsFullHtml.includes('Otwórz Log Viewer'));
+  assert.ok(diagnosticsFullHtml.includes('Otwórz Folder'));
+  assert.ok(diagnosticsFullHtml.includes('Przywróć domyślne'));
+  assert.ok(diagnosticsFullHtml.includes('StudioApp (Tauri 2 + Rust)'));
+  assert.ok(diagnosticsFullHtml.includes('Podpowiedź diagnostyczna'));
+  assert.ok(diagnosticsFullHtml.includes('Własny wiersz logów'));
+  assert.ok(diagnosticsFullHtml.includes('Własny wiersz konserwacji'));
+  assert.ok(diagnosticsFullHtml.includes('Dodatkowa sekcja'));
+
+  const diagnosticsMinimalHtml = renderWithI18n(<DiagnosticsSettingsSection />);
+  assert.ok(diagnosticsMinimalHtml.includes('Diagnostyka i Logi'));
+  assert.ok(!diagnosticsMinimalHtml.includes('Otwórz Log Viewer'));
+  assert.ok(!diagnosticsMinimalHtml.includes('Przywróć domyślne'));
 });

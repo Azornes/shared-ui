@@ -263,5 +263,25 @@
     "sidebarShowLanguageLabel": "مبدّل لغة الواجهة",
     "sidebarShowThemeToggleLabel": "مبدّل الوضع الفاتح / الداكن",
     "sidebarShowLogsLabel": "زر سجل الأحداث"
+  },
+  "diagnosticsSection": {
+    "title": "التشخيص والسجلات",
+    "subtitle": "سجل الأحداث المباشر وتشخيص النظام وأدوات الصيانة.",
+    "logsSectionTitle": "سجل الأحداث والملفات",
+    "logViewerLabel": "عارض سجل الأحداث (Log Viewer)",
+    "logViewerDesc": "استعرض السجلات التفصيلية لعمليات التطبيق والأخطاء وطلبات API",
+    "openLogViewer": "فتح عارض السجلات",
+    "logsFolderLabel": "مجلد ملفات السجلات",
+    "logsFolderDesc": "افتح المجلد المحلي الذي يحتوي على ملفات سجل التطبيق الدائمة",
+    "openFolder": "فتح المجلد",
+    "maintenanceSectionTitle": "صيانة التطبيق",
+    "resetFactoryLabel": "استعادة إعدادات المصنع",
+    "resetFactoryDesc": "إعادة تعيين إعدادات البرنامج إلى القيم الافتراضية الأولية",
+    "resetDefaultsBtn": "استعادة الافتراضي",
+    "environmentLabel": "البيئة والإصدار",
+    "environmentDesc": "بنية تشغيل تطبيق سطح المكتب",
+    "environmentDescWithApp": "بنية تطبيق {{appName}}",
+    "resetModalTitle": "استعادة الإعدادات الافتراضية؟",
+    "resetModalBody": "هل أنت متأكد من أنك تريد إعادة تعيين جميع إعدادات التطبيق إلى قيمها الافتراضية؟"
   }
 }

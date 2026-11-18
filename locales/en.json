@@ -263,5 +263,25 @@
     "sidebarShowLanguageLabel": "Interface language switcher",
     "sidebarShowThemeToggleLabel": "Light / dark mode toggle",
     "sidebarShowLogsLabel": "Event log viewer button"
+  },
+  "diagnosticsSection": {
+    "title": "Diagnostics & Logs",
+    "subtitle": "Real-time event log, system diagnostics, and maintenance tools.",
+    "logsSectionTitle": "Event Log & Files",
+    "logViewerLabel": "Event Log Viewer",
+    "logViewerDesc": "Inspect detailed application operation logs, errors, and API requests",
+    "openLogViewer": "Open Log Viewer",
+    "logsFolderLabel": "Log files directory",
+    "logsFolderDesc": "Open the local folder containing persistent application log files",
+    "openFolder": "Open Folder",
+    "maintenanceSectionTitle": "Application Maintenance",
+    "resetFactoryLabel": "Restore factory defaults",
+    "resetFactoryDesc": "Reset application configuration back to initial default values",
+    "resetDefaultsBtn": "Restore defaults",
+    "environmentLabel": "Environment & Architecture",
+    "environmentDesc": "Desktop application runtime architecture",
+    "environmentDescWithApp": "{{appName}} application architecture",
+    "resetModalTitle": "Restore default settings?",
+    "resetModalBody": "Are you sure you want to restore all settings back to their default values?"
   }
 }
