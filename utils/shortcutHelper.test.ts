@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   canonicalizeShortcut,
+  findDuplicateShortcuts,
   formatShortcutForDisplay,
   getPolishDiacriticConflict,
   isModifierKey,
@@ -98,4 +99,24 @@ test('recordShortcutFromEvent handles modifiers, conflicts, function keys, and p
   });
   assert.equal(rejected.shortcut, null);
   assert.ok(rejected.error);
+});
+
+test('findDuplicateShortcuts detects canonicalized collisions and ignores blanks', () => {
+  const clean = findDuplicateShortcuts([
+    { id: 'ocr', shortcut: 'Control+Alt+Q' },
+    { id: 'sel', shortcut: 'Control+Alt+T' },
+    { id: 'empty1', shortcut: '' },
+    { id: 'empty2', shortcut: '   ' },
+  ]);
+  assert.deepEqual(clean, {});
+
+  const colliding = findDuplicateShortcuts([
+    { id: 'ocr', shortcut: 'Alt+Ctrl+q' },
+    { id: 'sel', shortcut: 'Control+Alt+Q' },
+    { id: 'rep', shortcut: 'Control+Alt+R' },
+  ]);
+  assert.deepEqual(colliding, {
+    ocr: ['sel'],
+    sel: ['ocr'],
+  });
 });

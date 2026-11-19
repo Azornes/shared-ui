@@ -282,6 +282,43 @@
     "environmentDesc": "Desktop application runtime architecture",
     "environmentDescWithApp": "{{appName}} application architecture",
     "resetModalTitle": "Restore default settings?",
-    "resetModalBody": "Are you sure you want to restore all settings back to their default values?"
+    "resetModalBody": "Are you sure you want to restore all settings back to their default values?",
+    "copyReportLabel": "Diagnostic report",
+    "copyReportDesc": "Copy app version, system info, and recent errors to clipboard for bug reports",
+    "copyReportBtn": "Copy report",
+    "reportCopied": "Report copied!"
+  },
+  "secretInput": {
+    "ariaLabel": "API key or password",
+    "placeholder": "Paste API key...",
+    "show": "Show value",
+    "hide": "Hide value",
+    "clear": "Clear value",
+    "configured": "Configured",
+    "notSet": "Not set"
+  },
+  "hotkeysSection": {
+    "title": "Keyboard Shortcuts",
+    "subtitle": "Configure key combinations to trigger application actions.",
+    "defaultGroupTitle": "Global Keyboard Shortcuts",
+    "tipTitle": "Interactive shortcut recording:",
+    "tipBody": "Click any shortcut below to start listening and press your desired key combination (e.g. Ctrl+Alt+Q or function key F2). Esc cancels recording and Backspace clears the shortcut.",
+    "duplicateBanner": "Duplicate keyboard shortcuts detected. Assign unique combinations to avoid action conflicts.",
+    "duplicateRowWarning": "Conflicts with: {{other}}",
+    "resetAllBtn": "Restore all default shortcuts"
+  },
+  "aboutSection": {
+    "subtitle": "Application details, version, and license information.",
+    "infoSectionTitle": "Application Information",
+    "versionLabel": "Version",
+    "versionDesc": "Currently installed application version",
+    "updatesLabel": "Updates",
+    "updatesDesc": "Check whether a newer version is available",
+    "checkUpdatesBtn": "Check for updates",
+    "checkingUpdates": "Checking...",
+    "authorLabel": "Author",
+    "licenseLabel": "License",
+    "linksSectionTitle": "Resources & Links",
+    "openLink": "Open"
   }
 }
