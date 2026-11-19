@@ -282,6 +282,43 @@
     "environmentDesc": "Laufzeitarchitektur der Desktop-Anwendung",
     "environmentDescWithApp": "Anwendungsarchitektur von {{appName}}",
     "resetModalTitle": "Standardeinstellungen wiederherstellen?",
-    "resetModalBody": "Möchten Sie wirklich alle Anwendungseinstellungen auf die Standardwerte zurücksetzen?"
+    "resetModalBody": "Möchten Sie wirklich alle Anwendungseinstellungen auf die Standardwerte zurücksetzen?",
+    "copyReportLabel": "Diagnosebericht",
+    "copyReportDesc": "App-Version, Systemdaten und letzte Fehler für Fehlerberichte in die Zwischenablage kopieren",
+    "copyReportBtn": "Bericht kopieren",
+    "reportCopied": "Bericht kopiert!"
+  },
+  "secretInput": {
+    "ariaLabel": "API-Schlüssel oder Passwort",
+    "placeholder": "API-Schlüssel einfügen...",
+    "show": "Wert anzeigen",
+    "hide": "Wert verbergen",
+    "clear": "Wert löschen",
+    "configured": "Konfiguriert",
+    "notSet": "Nicht festgelegt"
+  },
+  "hotkeysSection": {
+    "title": "Tastenkürzel",
+    "subtitle": "Konfigurieren Sie Tastenkombinationen zur Steuerung von Anwendungsfunktionen.",
+    "defaultGroupTitle": "Globale Tastenkürzel",
+    "tipTitle": "Interaktive Kürzelaufnahme:",
+    "tipBody": "Klicken Sie unten auf ein beliebiges Kürzel, um die Aufnahme zu starten, und drücken Sie die gewünschte Kombination (z. B. Strg+Alt+Q oder F2). Esc bricht ab und Rücktaste löscht das Kürzel.",
+    "duplicateBanner": "Doppelte Tastenkürzel erkannt. Weisen Sie eindeutige Kombinationen zu, um Konflikte zu vermeiden.",
+    "duplicateRowWarning": "Konflikt mit: {{other}}",
+    "resetAllBtn": "Alle Standardkürzel wiederherstellen"
+  },
+  "aboutSection": {
+    "subtitle": "Informationen zu Anwendung, Version und Lizenz.",
+    "infoSectionTitle": "Anwendungsinformationen",
+    "versionLabel": "Version",
+    "versionDesc": "Aktuell installierte Anwendungsversion",
+    "updatesLabel": "Updates",
+    "updatesDesc": "Prüfen, ob eine neuere Version verfügbar ist",
+    "checkUpdatesBtn": "Nach Updates suchen",
+    "checkingUpdates": "Wird geprüft...",
+    "authorLabel": "Autor",
+    "licenseLabel": "Lizenz",
+    "linksSectionTitle": "Ressourcen & Links",
+    "openLink": "Öffnen"
   }
 }

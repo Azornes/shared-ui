@@ -104,11 +104,16 @@ export function getForwardGenericEntries<TLoc>(
 }
 
 export function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
+  if (!target || typeof target !== 'object') return false;
+  if (typeof HTMLElement !== 'undefined' && !(target instanceof HTMLElement)) {
+    return false;
+  }
+  const el = target as { isContentEditable?: boolean; tagName?: string };
+  const tag = typeof el.tagName === 'string' ? el.tagName.toUpperCase() : '';
   return (
-    target.isContentEditable ||
-    target.tagName === 'INPUT' ||
-    target.tagName === 'TEXTAREA' ||
-    target.tagName === 'SELECT'
+    Boolean(el.isContentEditable) ||
+    tag === 'INPUT' ||
+    tag === 'TEXTAREA' ||
+    tag === 'SELECT'
   );
 }

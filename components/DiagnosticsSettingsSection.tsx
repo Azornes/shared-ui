@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
-import { AlertTriangle, FolderOpen, RotateCcw, ScrollText } from 'lucide-react';
+import { Check, ClipboardCopy, FolderOpen, RotateCcw, ScrollText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Modal } from './Modal.tsx';
+import { ConfirmModal } from './ConfirmModal.tsx';
 import { SettingRow, SettingSection } from './SettingsLayout.tsx';
+import { logger } from '../services/logger.ts';
+import type { SystemDiagnostics } from '../types/index.ts';
+import { writeTextToClipboard } from '../utils/clipboard.ts';
+import { formatDiagnosticReport } from '../utils/diagnosticsReport.ts';
 
 export interface DiagnosticsSettingsSectionProps {
   /** Callback to open the real-time event log viewer modal */
@@ -11,6 +15,14 @@ export interface DiagnosticsSettingsSectionProps {
   onOpenLogsFolder?: () => unknown | Promise<unknown>;
   /** Callback invoked when the user resets application settings */
   onResetToDefaults?: () => unknown | Promise<unknown>;
+  /** Optional loader for system diagnostics used when copying the diagnostic report */
+  onLoadDiagnostics?: () => SystemDiagnostics | null | Promise<SystemDiagnostics | null>;
+  /** Optional static system diagnostics snapshot */
+  diagnostics?: SystemDiagnostics | null;
+  /** Optional application version included in copied diagnostic reports */
+  appVersion?: string;
+  /** Show the "Copy diagnostic report" row inside the Logs section (default: true when any logs/diagnostics handler is provided) */
+  showCopyReport?: boolean;
   /** Optional tooltip shown next to the Log Viewer row label */
   logsTooltipText?: string;
   /** Optional custom description for the Log Viewer row */
@@ -41,6 +53,10 @@ export const DiagnosticsSettingsSection: React.FC<DiagnosticsSettingsSectionProp
   onOpenLogViewer,
   onOpenLogsFolder,
   onResetToDefaults,
+  onLoadDiagnostics,
+  diagnostics,
+  appVersion,
+  showCopyReport,
   logsTooltipText,
   logsDescription,
   appName,
@@ -54,10 +70,11 @@ export const DiagnosticsSettingsSection: React.FC<DiagnosticsSettingsSectionProp
   extraSections,
   className = '',
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isResetModalOpen, setIsResetModalOpen] = useState(false);
-  const [isResetting, setIsResetting] = useState(false);
   const [isOpeningFolder, setIsOpeningFolder] = useState(false);
+  const [isCopyingReport, setIsCopyingReport] = useState(false);
+  const [reportCopied, setReportCopied] = useState(false);
 
   const resolvedTitle =
     title ?? t('diagnosticsSection.title', { defaultValue: 'Diagnostyka i Logi' });
@@ -99,14 +116,34 @@ export const DiagnosticsSettingsSection: React.FC<DiagnosticsSettingsSectionProp
     }
   };
 
-  const executeReset = async () => {
-    if (!onResetToDefaults || isResetting) return;
-    setIsResetting(true);
+  const handleCopyReport = async () => {
+    if (isCopyingReport) return;
+    setIsCopyingReport(true);
     try {
-      await onResetToDefaults();
-      setIsResetModalOpen(false);
+      let resolvedDiag = diagnostics ?? null;
+      if (!resolvedDiag && onLoadDiagnostics) {
+        try {
+          resolvedDiag = await onLoadDiagnostics();
+        } catch {
+          resolvedDiag = null;
+        }
+      }
+      const reportText = formatDiagnosticReport({
+        appName: appName ?? 'Application',
+        appVersion,
+        environmentLabel: resolvedEnvironmentBadge,
+        diagnostics: resolvedDiag,
+        logs: logger.getLogs(),
+        locale: i18n.language,
+        userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : undefined,
+      });
+      const ok = await writeTextToClipboard(reportText);
+      if (ok) {
+        setReportCopied(true);
+        setTimeout(() => setReportCopied(false), 2500);
+      }
     } finally {
-      setIsResetting(false);
+      setIsCopyingReport(false);
     }
   };
 
@@ -116,10 +153,14 @@ export const DiagnosticsSettingsSection: React.FC<DiagnosticsSettingsSectionProp
       setIsResetModalOpen(true);
       return;
     }
-    void executeReset();
+    void onResetToDefaults();
   };
 
-  const hasLogsSection = Boolean(onOpenLogViewer || onOpenLogsFolder || extraLogRows);
+  const shouldRenderCopyReport =
+    showCopyReport ?? Boolean(onOpenLogViewer || onOpenLogsFolder || onLoadDiagnostics || diagnostics);
+  const hasLogsSection = Boolean(
+    onOpenLogViewer || onOpenLogsFolder || shouldRenderCopyReport || extraLogRows
+  );
   const hasMaintenanceSection = Boolean(
     onResetToDefaults || environmentLabel || appName || extraMaintenanceRows
   );
@@ -189,6 +230,41 @@ export const DiagnosticsSettingsSection: React.FC<DiagnosticsSettingsSectionProp
             />
           )}
 
+          {shouldRenderCopyReport && (
+            <SettingRow
+              label={t('diagnosticsSection.copyReportLabel', {
+                defaultValue: 'Raport diagnostyczny',
+              })}
+              description={t('diagnosticsSection.copyReportDesc', {
+                defaultValue:
+                  'Skopiuj wersję aplikacji, dane systemu i ostatnie błędy do schowka (do zgłoszeń błędów)',
+              })}
+              control={
+                <button
+                  type="button"
+                  disabled={isCopyingReport}
+                  onClick={() => void handleCopyReport()}
+                  className="btn-secondary flex items-center gap-1.5 text-xs py-1.5 px-3"
+                >
+                  {reportCopied ? (
+                    <Check size={14} className="text-emerald-400" />
+                  ) : (
+                    <ClipboardCopy size={14} />
+                  )}
+                  <span>
+                    {reportCopied
+                      ? t('diagnosticsSection.reportCopied', {
+                          defaultValue: 'Skopiowano raport!',
+                        })
+                      : t('diagnosticsSection.copyReportBtn', {
+                          defaultValue: 'Kopiuj raport',
+                        })}
+                  </span>
+                </button>
+              }
+            />
+          )}
+
           {extraLogRows}
         </SettingSection>
       )}
@@ -244,49 +320,23 @@ export const DiagnosticsSettingsSection: React.FC<DiagnosticsSettingsSectionProp
 
       {extraSections}
 
-      <Modal
+      <ConfirmModal
         isOpen={isResetModalOpen}
-        onClose={() => {
-          if (!isResetting) setIsResetModalOpen(false);
-        }}
+        onClose={() => setIsResetModalOpen(false)}
+        onConfirm={() => onResetToDefaults?.()}
+        variant="danger"
         title={t('diagnosticsSection.resetModalTitle', {
           defaultValue: 'Przywrócić ustawienia domyślne?',
         })}
-        icon={<AlertTriangle size={18} className="text-red-400" />}
-        maxWidth="max-w-md"
-        footer={
-          <div className="flex items-center justify-end gap-2">
-            <button
-              type="button"
-              disabled={isResetting}
-              onClick={() => setIsResetModalOpen(false)}
-              className="btn-secondary text-xs py-1.5 px-3"
-            >
-              {t('common.cancel', { defaultValue: 'Anuluj' })}
-            </button>
-            <button
-              type="button"
-              disabled={isResetting}
-              onClick={() => void executeReset()}
-              className="btn-primary !bg-red-600 hover:!bg-red-500 text-xs py-1.5 px-3 flex items-center gap-1.5"
-            >
-              <RotateCcw size={13} />
-              <span>
-                {t('diagnosticsSection.resetDefaultsBtn', {
-                  defaultValue: 'Przywróć domyślne',
-                })}
-              </span>
-            </button>
-          </div>
-        }
-      >
-        <p className="text-xs text-[var(--fg-dim)] leading-relaxed">
-          {t('diagnosticsSection.resetModalBody', {
-            defaultValue:
-              'Czy na pewno chcesz przywrócić wszystkie niezapisane lub domyślne ustawienia aplikacji do wartości początkowych?',
-          })}
-        </p>
-      </Modal>
+        description={t('diagnosticsSection.resetModalBody', {
+          defaultValue:
+            'Czy na pewno chcesz przywrócić wszystkie ustawienia aplikacji do wartości początkowych?',
+        })}
+        confirmLabel={t('diagnosticsSection.resetDefaultsBtn', {
+          defaultValue: 'Przywróć domyślne',
+        })}
+        confirmIcon={<RotateCcw size={13} />}
+      />
     </div>
   );
 };

@@ -26,6 +26,12 @@ export type {
 } from './components/SettingsLayout.tsx';
 
 // Core Reusable UI Components
+export { AboutSettingsSection } from './components/AboutSettingsSection.tsx';
+export type {
+  AboutSettingsSectionProps,
+  AboutLinkItem,
+} from './components/AboutSettingsSection.tsx';
+
 export { AppErrorBoundary } from './components/AppErrorBoundary.tsx';
 export type { AppErrorBoundaryProps } from './components/AppErrorBoundary.tsx';
 
@@ -41,6 +47,9 @@ export type {
   ColorPresetOption,
 } from './components/ColorPresetDropdown.tsx';
 
+export { ConfirmModal } from './components/ConfirmModal.tsx';
+export type { ConfirmModalProps, ConfirmModalVariant } from './components/ConfirmModal.tsx';
+
 export { CopyButton } from './components/CopyButton.tsx';
 export type { CopyButtonProps } from './components/CopyButton.tsx';
 
@@ -49,6 +58,9 @@ export type { DiagnosticsSettingsSectionProps } from './components/DiagnosticsSe
 
 export { DropzoneCard } from './components/DropzoneCard.tsx';
 export type { DropzoneCardProps, DropzoneStatusMessage } from './components/DropzoneCard.tsx';
+
+export { EmptyState } from './components/EmptyState.tsx';
+export type { EmptyStateProps } from './components/EmptyState.tsx';
 
 export {
   PlFlagIcon,
@@ -92,6 +104,13 @@ export type { HelpTipProps } from './components/HelpTip.tsx';
 export { HotkeyRecorder } from './components/HotkeyRecorder.tsx';
 export type { HotkeyRecorderProps } from './components/HotkeyRecorder.tsx';
 
+export { HotkeysSettingsSection } from './components/HotkeysSettingsSection.tsx';
+export type {
+  HotkeysSettingsSectionProps,
+  HotkeyBindingItem,
+  HotkeyBindingGroup,
+} from './components/HotkeysSettingsSection.tsx';
+
 export { LogViewerModal } from './components/LogViewerModal.tsx';
 export type { LogViewerModalProps } from './components/LogViewerModal.tsx';
 
@@ -120,6 +139,12 @@ export type {
   SearchableSelectInfoCardContext,
 } from './components/SearchableSelect.tsx';
 
+export { SecretInput } from './components/SecretInput.tsx';
+export type { SecretInputProps } from './components/SecretInput.tsx';
+
+export { Switch } from './components/Switch.tsx';
+export type { SwitchProps } from './components/Switch.tsx';
+
 export { ThemePickerDropdown } from './components/ThemePickerDropdown.tsx';
 export type { ThemePickerDropdownProps } from './components/ThemePickerDropdown.tsx';
 
@@ -133,6 +158,9 @@ export type {
 } from './components/UiLanguageSelect.tsx';
 
 // Hooks
+export { useAppTheme } from './hooks/useAppTheme.ts';
+export type { UseAppThemeOptions, UseAppThemeResult } from './hooks/useAppTheme.ts';
+
 export { useClipboard } from './hooks/useClipboard.ts';
 export type { UseClipboardOptions } from './hooks/useClipboard.ts';
 
@@ -147,11 +175,17 @@ export type {
   ComputeDropdownPositionOptions,
 } from './hooks/useDropdownPopover.ts';
 
+export { useGlobalShortcuts } from './hooks/useGlobalShortcuts.ts';
+export type { UseGlobalShortcutsOptions } from './hooks/useGlobalShortcuts.ts';
+
 export { useSidebarDrag } from './hooks/useSidebarDrag.ts';
 export type { UseSidebarDragOptions } from './hooks/useSidebarDrag.ts';
 
 export { useTabHistory } from './hooks/useTabHistory.ts';
 export type { UseTabHistoryOptions, UseTabHistoryResult } from './hooks/useTabHistory.ts';
+
+export { useToast } from './hooks/useToast.ts';
+export type { UseToastOptions, UseToastResult } from './hooks/useToast.ts';
 
 // Services & Shared Types
 export { logger } from './services/logger.ts';
@@ -176,7 +210,21 @@ export {
   resolveCopyLabel,
 } from './utils/clipboard.ts';
 
+export { formatDiagnosticReport } from './utils/diagnosticsReport.ts';
+export type { DiagnosticReportOptions } from './utils/diagnosticsReport.ts';
+
 export { downloadTextFile } from './utils/download.ts';
+
+export {
+  parseGlobalShortcut,
+  matchesGlobalShortcutEvent,
+  shouldIgnoreShortcutEvent,
+} from './utils/globalShortcuts.ts';
+export type {
+  ParsedGlobalShortcut,
+  KeyboardEventLike,
+  GlobalShortcutDefinition,
+} from './utils/globalShortcuts.ts';
 
 export {
   CHUNK_RELOAD_STORAGE_KEY,
@@ -197,8 +245,9 @@ export {
   isModifierKey,
   normalizeKeyFromCode,
   recordShortcutFromEvent,
+  findDuplicateShortcuts,
 } from './utils/shortcutHelper.ts';
-export type { ShortcutRecordResult } from './utils/shortcutHelper.ts';
+export type { ShortcutRecordResult, HotkeyBindingLike } from './utils/shortcutHelper.ts';
 
 export {
   DEFAULT_SIDEBAR_DRAG_CONFIG,

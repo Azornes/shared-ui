@@ -299,3 +299,42 @@ export function recordShortcutFromEvent(e: {
     conflictChar: conflict.char,
   };
 }
+
+export interface HotkeyBindingLike {
+  id: string;
+  shortcut?: string | null;
+}
+
+/**
+ * Finds duplicate shortcut assignments across a list of bindings.
+ * Returns a map from binding id to the list of other binding ids sharing the same canonical shortcut.
+ */
+export function findDuplicateShortcuts(
+  bindings: readonly HotkeyBindingLike[]
+): Record<string, string[]> {
+  const byCanonical = new Map<string, string[]>();
+
+  for (const binding of bindings) {
+    const raw = binding.shortcut?.trim();
+    if (!raw) continue;
+    const normalized = canonicalizeShortcut(raw).toLowerCase();
+    if (!normalized) continue;
+    const list = byCanonical.get(normalized);
+    if (list) {
+      list.push(binding.id);
+    } else {
+      byCanonical.set(normalized, [binding.id]);
+    }
+  }
+
+  const conflicts: Record<string, string[]> = {};
+  for (const ids of byCanonical.values()) {
+    if (ids.length < 2) continue;
+    for (const id of ids) {
+      conflicts[id] = ids.filter((other) => other !== id);
+    }
+  }
+
+  return conflicts;
+}
+

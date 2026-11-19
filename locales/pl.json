@@ -282,6 +282,43 @@
     "environmentDesc": "Środowisko uruchomieniowe aplikacji desktopowej",
     "environmentDescWithApp": "Architektura aplikacji {{appName}}",
     "resetModalTitle": "Przywrócić ustawienia domyślne?",
-    "resetModalBody": "Czy na pewno chcesz przywrócić wszystkie ustawienia aplikacji do wartości początkowych?"
+    "resetModalBody": "Czy na pewno chcesz przywrócić wszystkie ustawienia aplikacji do wartości początkowych?",
+    "copyReportLabel": "Raport diagnostyczny",
+    "copyReportDesc": "Skopiuj wersję aplikacji, dane systemu i ostatnie błędy do schowka (do zgłoszeń błędów)",
+    "copyReportBtn": "Kopiuj raport",
+    "reportCopied": "Skopiowano raport!"
+  },
+  "secretInput": {
+    "ariaLabel": "Klucz API lub hasło",
+    "placeholder": "Wklej klucz API...",
+    "show": "Pokaż wartość",
+    "hide": "Ukryj wartość",
+    "clear": "Wyczyść wartość",
+    "configured": "Skonfigurowano",
+    "notSet": "Nie ustawiono"
+  },
+  "hotkeysSection": {
+    "title": "Skróty klawiszowe",
+    "subtitle": "Konfiguruj kombinacje klawiszy sterujące funkcjami aplikacji.",
+    "defaultGroupTitle": "Globalne skróty klawiszowe",
+    "tipTitle": "Interaktywne nagrywanie skrótu:",
+    "tipBody": "Kliknij dowolny skrót poniżej, aby włączyć nasłuchiwanie i wcisnąć wybraną kombinację (np. Ctrl+Alt+Q lub klawisz funkcyjny F2). Esc anuluje nasłuchiwanie, a Backspace czyści skrót.",
+    "duplicateBanner": "Wykryto zduplikowane skróty klawiszowe. Przypisz unikalne kombinacje, aby uniknąć konfliktów akcji.",
+    "duplicateRowWarning": "Konflikt ze skrótem: {{other}}",
+    "resetAllBtn": "Przywróć wszystkie domyślne skróty"
+  },
+  "aboutSection": {
+    "subtitle": "Informacje o aplikacji, wersji oraz licencji.",
+    "infoSectionTitle": "Informacje o aplikacji",
+    "versionLabel": "Wersja",
+    "versionDesc": "Aktualnie zainstalowana wersja aplikacji",
+    "updatesLabel": "Aktualizacje",
+    "updatesDesc": "Sprawdź, czy dostępna jest nowsza wersja programu",
+    "checkUpdatesBtn": "Sprawdź aktualizacje",
+    "checkingUpdates": "Sprawdzanie...",
+    "authorLabel": "Autor",
+    "licenseLabel": "Licencja",
+    "linksSectionTitle": "Zasoby i linki",
+    "openLink": "Otwórz"
   }
 }

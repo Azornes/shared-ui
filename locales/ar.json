@@ -282,6 +282,43 @@
     "environmentDesc": "بنية تشغيل تطبيق سطح المكتب",
     "environmentDescWithApp": "بنية تطبيق {{appName}}",
     "resetModalTitle": "استعادة الإعدادات الافتراضية؟",
-    "resetModalBody": "هل أنت متأكد من أنك تريد إعادة تعيين جميع إعدادات التطبيق إلى قيمها الافتراضية؟"
+    "resetModalBody": "هل أنت متأكد من أنك تريد إعادة تعيين جميع إعدادات التطبيق إلى قيمها الافتراضية؟",
+    "copyReportLabel": "تقرير التشخيص",
+    "copyReportDesc": "نسخ إصدار التطبيق وبيانات النظام وآخر الأخطاء إلى الحافظة لتقارير المشكلات",
+    "copyReportBtn": "نسخ التقرير",
+    "reportCopied": "تم نسخ التقرير!"
+  },
+  "secretInput": {
+    "ariaLabel": "مفتاح API أو كلمة المرور",
+    "placeholder": "الصق مفتاح API...",
+    "show": "إظهار القيمة",
+    "hide": "إخفاء القيمة",
+    "clear": "مسح القيمة",
+    "configured": "تم الإعداد",
+    "notSet": "غير محدد"
+  },
+  "hotkeysSection": {
+    "title": "اختصارات لوحة المفاتيح",
+    "subtitle": "اضبط مجموعات المفاتيح لتشغيل إجراءات التطبيق.",
+    "defaultGroupTitle": "اختصارات لوحة المفاتيح العامة",
+    "tipTitle": "تسجيل الاختصارات التفاعلي:",
+    "tipBody": "انقر على أي اختصار أدناه لبدء الاستماع واضغط على المجموعة المطلوبة (مثل Ctrl+Alt+Q أو مفتاح الوظيفة F2). يلغي Esc التسجيل ويمسح Backspace الاختصار.",
+    "duplicateBanner": "تم اكتشاف اختصارات مكررة. عيّن مجموعات فريدة لتجنب تعارض الإجراءات.",
+    "duplicateRowWarning": "تعارض مع: {{other}}",
+    "resetAllBtn": "استعادة جميع الاختصارات الافتراضية"
+  },
+  "aboutSection": {
+    "subtitle": "معلومات التطبيق والإصدار والترخيص.",
+    "infoSectionTitle": "معلومات التطبيق",
+    "versionLabel": "الإصدار",
+    "versionDesc": "إصدار التطبيق المثبّت حالياً",
+    "updatesLabel": "التحديثات",
+    "updatesDesc": "تحقق من توفر إصدار أحدث للبرنامج",
+    "checkUpdatesBtn": "التحقق من التحديثات",
+    "checkingUpdates": "جارٍ التحقق...",
+    "authorLabel": "المؤلف",
+    "licenseLabel": "الترخيص",
+    "linksSectionTitle": "الموارد والروابط",
+    "openLink": "فتح"
   }
 }

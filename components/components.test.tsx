@@ -6,18 +6,22 @@ import { I18nextProvider } from 'react-i18next';
 import {
   sharedLocales,
   createSharedI18n,
+  AboutSettingsSection,
   AppErrorBoundary,
   AppShell,
   AppearanceSettingsSection,
   CollapsibleCard,
   ColorPresetDropdown,
+  ConfirmModal,
   CopyButton,
   DiagnosticsSettingsSection,
   DropzoneCard,
+  EmptyState,
   type FlagIconProps,
   FontPickerDropdown,
   HelpTip,
   HotkeyRecorder,
+  HotkeysSettingsSection,
   LanguageSettingsSection,
   LocaleFlagIcon,
   getLocaleFlagIcon,
@@ -28,10 +32,12 @@ import {
   ProgressBar,
   QuickJumpModal,
   SearchableSelect,
+  SecretInput,
   SettingsLayout,
   SettingRow,
   SettingSection,
   SidebarFooterActions,
+  Switch,
   ThemePickerDropdown,
   THEME_PRESETS,
   ToastContainer,
@@ -362,6 +368,7 @@ test('shared UI presentational and interactive components render cleanly via SSR
   assert.ok(diagnosticsFullHtml.includes('Diagnostyka i Logi'));
   assert.ok(diagnosticsFullHtml.includes('Otwórz Log Viewer'));
   assert.ok(diagnosticsFullHtml.includes('Otwórz Folder'));
+  assert.ok(diagnosticsFullHtml.includes('Kopiuj raport'));
   assert.ok(diagnosticsFullHtml.includes('Przywróć domyślne'));
   assert.ok(diagnosticsFullHtml.includes('StudioApp (Tauri 2 + Rust)'));
   assert.ok(diagnosticsFullHtml.includes('Podpowiedź diagnostyczna'));
@@ -373,4 +380,93 @@ test('shared UI presentational and interactive components render cleanly via SSR
   assert.ok(diagnosticsMinimalHtml.includes('Diagnostyka i Logi'));
   assert.ok(!diagnosticsMinimalHtml.includes('Otwórz Log Viewer'));
   assert.ok(!diagnosticsMinimalHtml.includes('Przywróć domyślne'));
+
+  const confirmHtml = renderWithI18n(
+    <ConfirmModal
+      isOpen={true}
+      onClose={() => {}}
+      onConfirm={() => {}}
+      title="Usuń element?"
+      description="Operacji nie można cofnąć."
+      variant="danger"
+      confirmLabel="Usuń teraz"
+    />
+  );
+  assert.ok(confirmHtml.includes('role="dialog"'));
+  assert.ok(confirmHtml.includes('Usuń element?'));
+  assert.ok(confirmHtml.includes('Usuń teraz'));
+  assert.ok(confirmHtml.includes('Anuluj'));
+
+  const switchHtml = renderWithI18n(
+    <Switch checked={true} onChange={() => {}} label="Tryb automatyczny" description="Włącz auto" />
+  );
+  assert.ok(switchHtml.includes('role="switch"'));
+  assert.ok(switchHtml.includes('aria-checked="true"'));
+  assert.ok(switchHtml.includes('Tryb automatyczny'));
+
+  const emptyHtml = renderWithI18n(
+    <EmptyState
+      icon={<DummyIcon />}
+      title="Brak wyników"
+      description="Spróbuj innej frazy"
+      action={<button type="button">Resetuj</button>}
+    />
+  );
+  assert.ok(emptyHtml.includes('Brak wyników'));
+  assert.ok(emptyHtml.includes('Spróbuj innej frazy'));
+  assert.ok(emptyHtml.includes('Resetuj'));
+
+  const secretHtml = renderWithI18n(
+    <SecretInput
+      value="sk-demo-123"
+      onChange={() => {}}
+      showStatus={true}
+      onTest={() => {}}
+    />
+  );
+  assert.ok(secretHtml.includes('type="password"'));
+  assert.ok(secretHtml.includes('Skonfigurowano'));
+  assert.ok(secretHtml.includes('Testuj'));
+
+  const hotkeysCollisionHtml = renderWithI18n(
+    <HotkeysSettingsSection
+      bindings={[
+        {
+          id: 'ocr',
+          label: 'Zrzut OCR',
+          value: 'Control+Alt+Q',
+          defaultValue: 'Control+Alt+Q',
+          onChange: () => {},
+        },
+        {
+          id: 'sel',
+          label: 'Zaznaczenie',
+          value: 'Control+Alt+Q',
+          defaultValue: 'Control+Alt+T',
+          onChange: () => {},
+        },
+      ]}
+    />
+  );
+  assert.ok(hotkeysCollisionHtml.includes('Skróty klawiszowe'));
+  assert.ok(hotkeysCollisionHtml.includes('Wykryto zduplikowane skróty'));
+  assert.ok(hotkeysCollisionHtml.includes('Konflikt ze skrótem: Zaznaczenie'));
+  assert.ok(hotkeysCollisionHtml.includes('Przywróć wszystkie domyślne skróty'));
+
+  const aboutHtml = renderWithI18n(
+    <AboutSettingsSection
+      appName="Visiglot Desktop"
+      appVersion="1.7.0"
+      author="Azornes"
+      license="MIT"
+      onCheckUpdates={() => {}}
+      links={[{ label: 'GitHub', href: 'https://github.com/Azornes/shared-ui' }]}
+    />
+  );
+  assert.ok(aboutHtml.includes('Visiglot Desktop'));
+  assert.ok(aboutHtml.includes('v1.7.0'));
+  assert.ok(aboutHtml.includes('Sprawdź aktualizacje'));
+  assert.ok(aboutHtml.includes('Azornes'));
+  assert.ok(aboutHtml.includes('MIT'));
+  assert.ok(aboutHtml.includes('GitHub'));
 });
