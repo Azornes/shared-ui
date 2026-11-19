@@ -1195,33 +1195,33 @@ export const THEME_PRESETS: ThemePreset[] = [
 ];
 
 export const ACCENT_PRESETS = [
-  { label: 'Koralowy (Visiglot)', value: '#d97757' },
-  { label: 'Błękitny (ChatGPT)', value: '#3b82f6' },
-  { label: 'Szmaragdowy', value: '#10b981' },
-  { label: 'Fioletowy', value: '#8b5cf6' },
-  { label: 'Bursztynowy', value: '#f59e0b' },
-  { label: 'Karminowy', value: '#ef4444' },
-  { label: 'Różowy', value: '#ec4899' },
-  { label: 'Cyjan', value: '#06b6d4' },
+  { label: 'Koralowy (Visiglot)', labelKey: 'themePicker.presets.accentCoral', value: '#d97757' },
+  { label: 'Błękitny (ChatGPT)', labelKey: 'themePicker.presets.accentBlue', value: '#3b82f6' },
+  { label: 'Szmaragdowy', labelKey: 'themePicker.presets.accentEmerald', value: '#10b981' },
+  { label: 'Fioletowy', labelKey: 'themePicker.presets.accentViolet', value: '#8b5cf6' },
+  { label: 'Bursztynowy', labelKey: 'themePicker.presets.accentAmber', value: '#f59e0b' },
+  { label: 'Karminowy', labelKey: 'themePicker.presets.accentCrimson', value: '#ef4444' },
+  { label: 'Różowy', labelKey: 'themePicker.presets.accentPink', value: '#ec4899' },
+  { label: 'Cyjan', labelKey: 'themePicker.presets.accentCyan', value: '#06b6d4' },
 ];
 
 export const BG_PRESETS = [
-  { label: 'Ciepły węgiel (Visiglot)', value: '#191918' },
-  { label: 'Ciemny grafit', value: '#181818' },
-  { label: 'Węgiel (ChatGPT)', value: '#212121' },
-  { label: 'Czysty węgiel', value: '#111111' },
-  { label: 'OLED Czerń', value: '#000000' },
-  { label: 'Nocny granat', value: '#0b1120' },
-  { label: 'Nord', value: '#242933' },
-  { label: 'Papier jasny', value: '#faf9f5' },
-  { label: 'Czysta biel', value: '#ffffff' },
+  { label: 'Ciepły węgiel (Visiglot)', labelKey: 'themePicker.presets.bgWarmCharcoal', value: '#191918' },
+  { label: 'Ciemny grafit', labelKey: 'themePicker.presets.bgDarkGraphite', value: '#181818' },
+  { label: 'Węgiel (ChatGPT)', labelKey: 'themePicker.presets.bgCharcoal', value: '#212121' },
+  { label: 'Czysty węgiel', labelKey: 'themePicker.presets.bgPureCharcoal', value: '#111111' },
+  { label: 'OLED Czerń', labelKey: 'themePicker.presets.bgOledBlack', value: '#000000' },
+  { label: 'Nocny granat', labelKey: 'themePicker.presets.bgMidnightNavy', value: '#0b1120' },
+  { label: 'Nord', labelKey: 'themePicker.presets.bgNord', value: '#242933' },
+  { label: 'Papier jasny', labelKey: 'themePicker.presets.bgLightPaper', value: '#faf9f5' },
+  { label: 'Czysta biel', labelKey: 'themePicker.presets.bgPureWhite', value: '#ffffff' },
 ];
 
 export const FG_PRESETS = [
-  { label: 'Kość słoniowa (Visiglot)', value: '#faf9f5' },
-  { label: 'Czysta biel', value: '#ffffff' },
-  { label: 'Chłodna biel', value: '#e2e8f0' },
-  { label: 'Ciemny grafit', value: '#1f1e1b' },
+  { label: 'Kość słoniowa (Visiglot)', labelKey: 'themePicker.presets.fgIvory', value: '#faf9f5' },
+  { label: 'Czysta biel', labelKey: 'themePicker.presets.fgPureWhite', value: '#ffffff' },
+  { label: 'Chłodna biel', labelKey: 'themePicker.presets.fgCoolWhite', value: '#e2e8f0' },
+  { label: 'Ciemny grafit', labelKey: 'themePicker.presets.fgDarkGraphite', value: '#1f1e1b' },
 ];
 
 export const UI_FONTS = [
@@ -1235,15 +1235,15 @@ export const UI_FONTS = [
 ];
 
 export const FONT_STYLES = [
-  { label: 'Lekki', value: 'light', weight: 300 },
-  { label: 'Normalny', value: 'normal', weight: 400 },
-  { label: 'Średni', value: 'medium', weight: 500 },
-  { label: 'Półgruby', value: 'semibold', weight: 600 },
-  { label: 'Pogrubiony', value: 'bold', weight: 700 },
+  { label: 'Lekki', labelKey: 'themePicker.presets.fontLight', value: 'light', weight: 300 },
+  { label: 'Normalny', labelKey: 'themePicker.presets.fontNormal', value: 'normal', weight: 400 },
+  { label: 'Średni', labelKey: 'themePicker.presets.fontMedium', value: 'medium', weight: 500 },
+  { label: 'Półgruby', labelKey: 'themePicker.presets.fontSemibold', value: 'semibold', weight: 600 },
+  { label: 'Pogrubiony', labelKey: 'themePicker.presets.fontBold', value: 'bold', weight: 700 },
 ];
 
 export const CONTENT_FONTS = [
-  { label: 'Taka sama jak czcionka interfejsu', value: 'same_as_ui' },
+  { label: 'Taka sama jak czcionka interfejsu', labelKey: 'appearanceSection.sameAsUiFont', value: 'same_as_ui' },
   { label: 'System', value: 'system' },
   { label: 'Inter', value: 'inter' },
   { label: 'Roboto', value: 'roboto' },

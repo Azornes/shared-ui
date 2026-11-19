@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertTriangle, RotateCw, RefreshCw, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 import { isChunkLoadError } from '../utils/lazyWithRetry.ts';
 import { CopyButton } from './CopyButton.tsx';
 import { logger } from '../services/logger.ts';
@@ -32,9 +33,7 @@ function closeTauriWindowSafely() {
     __TAURI_INTERNALS__?: { metadata?: { currentWindow?: { label?: string } } };
   }).__TAURI_INTERNALS__;
   if (!internals?.metadata?.currentWindow?.label) return;
-  void import('@tauri-apps/api/window')
-    .then(({ getCurrentWindow }) => getCurrentWindow().close())
-    .catch(() => {});
+  void getCurrentWindow().close().catch(() => {});
 }
 
 function ErrorFallbackView({
