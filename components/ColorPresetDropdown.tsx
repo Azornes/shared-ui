@@ -5,6 +5,7 @@ import { useDropdownPopover } from '../hooks/useDropdownPopover.ts';
 
 export interface ColorPresetOption {
   label: string;
+  labelKey?: string;
   value: string;
 }
 
@@ -53,10 +54,13 @@ export const ColorPresetDropdown: React.FC<ColorPresetDropdownProps> = ({
     (p) => p.value.toLowerCase() === value.toLowerCase()
   );
 
+  const resolvePresetLabel = (preset: ColorPresetOption) =>
+    preset.labelKey ? t(preset.labelKey, { defaultValue: preset.label }) : preset.label;
+
   const effectiveAriaLabel =
     ariaLabel || t('themePicker.chooseColorAria', { defaultValue: 'Wybierz kolor' });
   const displayLabel = matchedPreset
-    ? matchedPreset.label
+    ? resolvePresetLabel(matchedPreset)
     : customOptionLabel || t('themePicker.custom', { defaultValue: 'Własny' });
 
   return (
@@ -145,7 +149,7 @@ export const ColorPresetDropdown: React.FC<ColorPresetDropdownProps> = ({
                     className="w-3.5 h-3.5 rounded-full shrink-0 border border-black/25 dark:border-white/25 shadow-xs transition-transform hover:scale-125 cursor-pointer"
                     style={{ backgroundColor: preset.value }}
                   />
-                  <span className="truncate">{preset.label}</span>
+                  <span className="truncate">{resolvePresetLabel(preset)}</span>
                 </div>
                 {isSelected && (
                   <Check size={14} className="text-[var(--accent)] shrink-0" />

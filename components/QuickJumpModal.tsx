@@ -28,6 +28,9 @@ export interface QuickJumpModalProps {
   closeLabel?: string;
   maxResults?: number;
   maxHeightClassName?: string;
+  modalTestId?: string;
+  inputTestId?: string;
+  itemTestIdPrefix?: string;
 }
 
 function normalizeSearchValue(text: string): string {
@@ -55,6 +58,9 @@ const QuickJumpDialogContent: React.FC<Omit<QuickJumpModalProps, 'isOpen'>> = ({
   closeLabel,
   maxResults = 24,
   maxHeightClassName = 'max-h-[55vh]',
+  modalTestId,
+  inputTestId,
+  itemTestIdPrefix,
 }) => {
   const { t } = useTranslation();
   const [internalQuery, setInternalQuery] = useState('');
@@ -155,6 +161,7 @@ const QuickJumpDialogContent: React.FC<Omit<QuickJumpModalProps, 'isOpen'>> = ({
   return (
     <div
       className="fixed inset-0 z-[900] flex items-start justify-center pt-[10vh] px-4 bg-black/55 backdrop-blur-xs"
+      data-testid={modalTestId}
       role="dialog"
       aria-modal="true"
       aria-label={effectiveAriaLabel}
@@ -168,6 +175,7 @@ const QuickJumpDialogContent: React.FC<Omit<QuickJumpModalProps, 'isOpen'>> = ({
           <Search size={16} className="text-[var(--accent)] shrink-0" />
           <input
             ref={inputRef}
+            data-testid={inputTestId}
             type="text"
             value={activeQuery}
             onChange={(e) => setQueryValue(e.target.value)}
@@ -212,12 +220,13 @@ const QuickJumpDialogContent: React.FC<Omit<QuickJumpModalProps, 'isOpen'>> = ({
                 <button
                   key={item.id}
                   type="button"
+                  data-testid={itemTestIdPrefix ? `${itemTestIdPrefix}-${item.id}` : undefined}
                   onMouseEnter={() => setSelectionState({ query: activeQuery, index: idx })}
                   onClick={() => {
                     onSelect(item);
                     onClose();
                   }}
-                  className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                  className={`w-full text-start px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors cursor-pointer ${
                     active ? 'bg-[var(--active-bg)]' : 'hover:bg-[var(--panel-hover)]'
                   }`}
                 >
