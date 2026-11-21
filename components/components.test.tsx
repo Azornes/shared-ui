@@ -498,7 +498,7 @@ test('shared UI presentational and interactive components render cleanly via SSR
   const aboutHtml = renderWithI18n(
     <AboutSettingsSection
       appName="Visiglot Desktop"
-      appVersion="1.7.0"
+      appVersion="1.8.0"
       author="Azornes"
       license="MIT"
       onCheckUpdates={() => {}}
@@ -506,7 +506,7 @@ test('shared UI presentational and interactive components render cleanly via SSR
     />
   );
   assert.ok(aboutHtml.includes('Visiglot Desktop'));
-  assert.ok(aboutHtml.includes('v1.7.0'));
+  assert.ok(aboutHtml.includes('v1.8.0'));
   assert.ok(aboutHtml.includes('Sprawdź aktualizacje'));
   assert.ok(aboutHtml.includes('Azornes'));
   assert.ok(aboutHtml.includes('MIT'));
