@@ -1,6 +1,7 @@
 {
   "name": "shared-ui",
-  "version": "1.8.0",
+  "version": "1.8.1",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Shared dumb-UI components, themes, and i18n primitives for Tauri 2 + React + Tailwind v4 apps",

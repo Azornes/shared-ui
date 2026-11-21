@@ -498,17 +498,31 @@ test('shared UI presentational and interactive components render cleanly via SSR
   const aboutHtml = renderWithI18n(
     <AboutSettingsSection
       appName="Visiglot Desktop"
-      appVersion="1.8.0"
+      appVersion="3.1.0"
       author="Azornes"
       license="MIT"
       onCheckUpdates={() => {}}
-      links={[{ label: 'GitHub', href: 'https://github.com/Azornes/shared-ui' }]}
+      links={[
+        {
+          label: 'Visiglot',
+          href: 'https://github.com/Azornes/visiglot',
+          version: '3.1.0',
+          license: 'MIT',
+        },
+        {
+          label: 'shared-ui',
+          href: 'https://github.com/Azornes/shared-ui',
+          version: '1.8.1',
+          license: 'MIT',
+        },
+      ]}
     />
   );
   assert.ok(aboutHtml.includes('Visiglot Desktop'));
-  assert.ok(aboutHtml.includes('v1.8.0'));
+  assert.ok(aboutHtml.includes('v3.1.0'));
+  assert.ok(aboutHtml.includes('v1.8.1'));
   assert.ok(aboutHtml.includes('Sprawdź aktualizacje'));
   assert.ok(aboutHtml.includes('Azornes'));
   assert.ok(aboutHtml.includes('MIT'));
-  assert.ok(aboutHtml.includes('GitHub'));
+  assert.ok(aboutHtml.includes('shared-ui'));
 });

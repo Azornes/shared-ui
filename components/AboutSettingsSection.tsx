@@ -8,6 +8,10 @@ export interface AboutLinkItem {
   href: string;
   description?: string;
   icon?: React.ReactNode;
+  /** Optional semantic version badge for this linked project/resource (e.g. "1.8.1") */
+  version?: string;
+  /** Optional license badge for this linked project/resource (e.g. "MIT") */
+  license?: string;
 }
 
 export interface AboutSettingsSectionProps {
@@ -25,8 +29,10 @@ export interface AboutSettingsSectionProps {
   license?: string;
   /** Optional author / publisher string */
   author?: string;
-  /** Optional external links (docs, repository, issue tracker) */
+  /** Optional external links (docs, repository, issue tracker, shared libraries) */
   links?: AboutLinkItem[];
+  /** Optional custom link opener (e.g. Tauri shell open) */
+  onOpenLink?: (href: string, link: AboutLinkItem) => void;
   /** Optional callback to check for updates (e.g. Tauri updater) */
   onCheckUpdates?: () => unknown | Promise<unknown>;
   /** Optional status message shown next to/below update check */
@@ -48,6 +54,7 @@ export const AboutSettingsSection: React.FC<AboutSettingsSectionProps> = ({
   license,
   author,
   links,
+  onOpenLink,
   onCheckUpdates,
   updateStatus,
   extraRows,
@@ -185,12 +192,42 @@ export const AboutSettingsSection: React.FC<AboutSettingsSectionProps> = ({
             <SettingRow
               key={link.href}
               label={link.label}
+              badge={
+                link.version || link.license ? (
+                  <span className="inline-flex items-center gap-1.5 flex-wrap">
+                    {link.version && (
+                      <span
+                        title={t('aboutSection.versionLabel', { defaultValue: 'Wersja' })}
+                        className="pill calm text-[10.5px] px-1.5 py-0.5 rounded font-mono font-medium"
+                      >
+                        v{link.version.replace(/^v/i, '')}
+                      </span>
+                    )}
+                    {link.license && (
+                      <span
+                        title={t('aboutSection.licenseLabel', { defaultValue: 'Licencja' })}
+                        className="pill calm text-[10.5px] px-1.5 py-0.5 rounded font-mono font-medium"
+                      >
+                        {link.license}
+                      </span>
+                    )}
+                  </span>
+                ) : undefined
+              }
               description={link.description}
               control={
                 <a
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={
+                    onOpenLink
+                      ? (e) => {
+                          e.preventDefault();
+                          onOpenLink(link.href, link);
+                        }
+                      : undefined
+                  }
                   className="btn-secondary inline-flex items-center gap-1.5 text-xs py-1.5 px-3 no-underline"
                 >
                   {link.icon}
