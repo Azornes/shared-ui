@@ -18,14 +18,18 @@ export interface QuickSearchMatch<TItem extends QuickSearchItem<string>> {
 
 /**
  * Normalizes text for diacritic-insensitive, case-insensitive token search
- * (e.g. Polish "skróty" -> "skroty", German "Übersetzung" -> "ubersetzung").
+ * (e.g. Polish "skróty" -> "skroty", "Tłumaczenie" -> "tlumaczenie", German "Übersetzung" -> "ubersetzung").
+ * Explicitly folds Polish ł/Ł since Unicode NFD does not decompose them, and collapses internal whitespace.
  */
 export function normalizeSearchText(input: string): string {
   return input
-    .trim()
-    .toLowerCase()
+    .replace(/ł/g, 'l')
+    .replace(/Ł/g, 'l')
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /**
