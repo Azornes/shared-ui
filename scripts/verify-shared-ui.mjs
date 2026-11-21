@@ -168,6 +168,28 @@ if (!fs.existsSync(sourceJsonPath)) {
   }
 }
 
+// 4. Verify version.ts matches package.json (no runtime package.json HTTP fetches in browser bundles)
+const versionFilePath = path.join(ROOT_DIR, 'version.ts');
+if (!fs.existsSync(versionFilePath)) {
+  reportError('Missing version.ts in shared-ui root');
+} else {
+  const versionSrc = fs.readFileSync(versionFilePath, 'utf8');
+  const verMatch = versionSrc.match(/SHARED_UI_VERSION\s*=\s*['"]([^'"]+)['"]/);
+  if (!verMatch || verMatch[1] !== pkg.version) {
+    reportError(
+      `version.ts SHARED_UI_VERSION (${verMatch?.[1] ?? 'missing'}) does not match package.json version (${pkg.version})`
+    );
+  }
+  if (pkg.license) {
+    const licMatch = versionSrc.match(/license:\s*['"]([^'"]+)['"]/);
+    if (!licMatch || licMatch[1] !== pkg.license) {
+      reportError(
+        `version.ts license (${licMatch?.[1] ?? 'missing'}) does not match package.json license (${pkg.license})`
+      );
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`\nshared-ui verification FAILED (${errors.length} error(s)).`);
   process.exit(1);
