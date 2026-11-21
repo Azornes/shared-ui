@@ -126,20 +126,24 @@ export function useResourceVersionChecks({
   );
 
   const scheduleRetryIfNeeded = useCallback(
-    function scheduleRetry(results: readonly ResourceVersionCheckResult[]) {
-      const hasUnavailable = results.some((r) => r.status === 'unavailable');
+    function scheduleRetry(failedKeys: readonly string[]) {
+      const uniqueFailed = Array.from(new Set(failedKeys));
       clearRetryTimer();
-      if (!hasUnavailable || !mountedRef.current || failureRetryMs <= 0) return;
+      if (uniqueFailed.length === 0 || !mountedRef.current || failureRetryMs <= 0) return;
 
       retryTimerRef.current = setTimeout(() => {
         retryTimerRef.current = null;
         if (!mountedRef.current) return;
-        const currentTargets = targetsRef.current;
-        if (currentTargets.length === 0) return;
+        const failedSet = new Set(uniqueFailed);
+        const retryTargets = targetsRef.current.filter((target) => failedSet.has(target.key));
+        if (retryTargets.length === 0) return;
         void Promise.all(
-          currentTargets.map((target) => checkTargetInternal(target, false))
+          retryTargets.map((target) => checkTargetInternal(target, true))
         ).then((nextResults) => {
-          scheduleRetry(nextResults);
+          const stillFailed = nextResults
+            .filter((r) => r.status === 'unavailable')
+            .map((r) => r.key);
+          scheduleRetry(stillFailed);
         });
       }, failureRetryMs);
     },
@@ -154,7 +158,8 @@ export function useResourceVersionChecks({
       const results = await Promise.all(
         currentTargets.map((target) => checkTargetInternal(target, force))
       );
-      scheduleRetryIfNeeded(results);
+      const failedKeys = results.filter((r) => r.status === 'unavailable').map((r) => r.key);
+      scheduleRetryIfNeeded(failedKeys);
       return results;
     },
     [checkTargetInternal, clearRetryTimer, scheduleRetryIfNeeded]
@@ -166,7 +171,7 @@ export function useResourceVersionChecks({
       if (!target) return null;
       const result = await checkTargetInternal(target, force);
       if (result.status === 'unavailable') {
-        scheduleRetryIfNeeded([result]);
+        scheduleRetryIfNeeded([result.key]);
       }
       return result;
     },

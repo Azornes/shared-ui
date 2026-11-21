@@ -533,4 +533,21 @@ test('shared UI presentational and interactive components render cleanly via SSR
   assert.ok(aboutHtml.includes('Azornes'));
   assert.ok(aboutHtml.includes('MIT'));
   assert.ok(aboutHtml.includes('shared-ui'));
+
+  const aboutDefaultHtml = renderWithI18n(
+    <AboutSettingsSection
+      appName="Legacy App"
+      appVersion="1.0.0"
+      links={[
+        {
+          label: 'Repo',
+          href: 'https://github.com/Azornes/visiglot',
+          version: '1.0.0',
+        },
+      ]}
+    />
+  );
+  assert.ok(aboutDefaultHtml.includes('Legacy App'));
+  assert.ok(!aboutDefaultHtml.includes('about-check-updates-btn'));
+  assert.ok(!aboutDefaultHtml.includes('about-check-single-btn'));
 });
