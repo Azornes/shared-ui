@@ -28,6 +28,8 @@ export interface HotkeyRecorderProps {
   label?: string;
   /** Whether the control is disabled */
   disabled?: boolean;
+  /** Optional width utility classes for vertical column alignment (default: 'w-[16.5rem] max-w-full') */
+  widthClassName?: string;
   /** Custom extra styling classes */
   className?: string;
 }
@@ -38,6 +40,7 @@ export const HotkeyRecorder: React.FC<HotkeyRecorderProps> = ({
   defaultValue,
   label,
   disabled = false,
+  widthClassName = 'w-[16.5rem] max-w-full',
   className = '',
 }) => {
   const { t } = useTranslation();
@@ -188,9 +191,9 @@ export const HotkeyRecorder: React.FC<HotkeyRecorderProps> = ({
   const heldDisplayParts = formatShortcutForDisplay(heldModifiers.join('+'));
 
   return (
-    <div className={`relative flex flex-col gap-1.5 ${className}`}>
+    <div className={`relative flex flex-col gap-1.5 ${widthClassName} ${className}`.trim()}>
       {isManualEdit ? (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 w-full">
           <input
             ref={manualInputRef}
             type="text"
@@ -201,7 +204,7 @@ export const HotkeyRecorder: React.FC<HotkeyRecorderProps> = ({
               if (e.key === 'Escape') setIsManualEdit(false);
             }}
             placeholder={t('hotkey.manualPlaceholder', { defaultValue: 'np. Control+Alt+Q' })}
-            className="form-input font-mono text-xs w-52 text-center py-1.5 px-2 bg-[var(--control-bg)] border border-[var(--border)] rounded-md text-[var(--fg)] focus:border-[var(--accent)] outline-none"
+            className="form-input font-mono text-xs flex-1 min-w-0 text-center py-1.5 px-2 bg-[var(--control-bg)] border border-[var(--border)] rounded-md text-[var(--fg)] focus:border-[var(--accent)] outline-none"
           />
           <button
             type="button"
@@ -239,7 +242,7 @@ export const HotkeyRecorder: React.FC<HotkeyRecorderProps> = ({
               stopListening();
             }
           }}
-          className={`group relative flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border text-xs select-none transition-all outline-none min-w-[210px] ${
+          className={`group relative flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border text-xs select-none transition-all outline-none w-full ${
             disabled
               ? 'opacity-50 cursor-not-allowed bg-[var(--control-bg)]/40 border-[var(--border)]'
               : isListening
@@ -249,63 +252,67 @@ export const HotkeyRecorder: React.FC<HotkeyRecorderProps> = ({
               : 'bg-[var(--control-bg)] border-[var(--border)] hover:border-[var(--accent)]/70 hover:bg-[var(--panel-hover)] cursor-pointer'
           }`}
         >
-          <div className="flex items-center gap-2 min-h-[24px] overflow-hidden">
+          <div className="flex items-center gap-2 min-h-[24px] min-w-0 flex-1 overflow-hidden">
             {isListening ? (
-              <div className="flex items-center gap-1.5 text-[var(--accent)] font-medium animate-pulse">
-                <span className="relative flex h-2 w-2">
+              <div className="flex items-center gap-1.5 min-w-0 text-[var(--accent)] font-medium animate-pulse">
+                <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent)]" />
                 </span>
                 <Radio size={13} className="shrink-0" />
                 {heldDisplayParts.length > 0 ? (
-                  <div className="flex items-center gap-1">
+                  <div dir="ltr" className="flex items-center gap-1 min-w-0 overflow-hidden">
                     {heldDisplayParts.map((mod, idx) => (
                       <React.Fragment key={idx}>
-                        <kbd className="px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-[var(--accent)]/20 text-[var(--accent)] border border-[var(--accent)]/40 rounded shadow-2xs">
+                        <kbd className="px-1.5 py-0.5 text-[10px] font-mono font-semibold whitespace-nowrap shrink-0 bg-[var(--accent)]/20 text-[var(--accent)] border border-[var(--accent)]/40 rounded shadow-2xs">
                           {mod}
                         </kbd>
-                        <span className="text-[10px] text-[var(--accent)]/60">+</span>
+                        <span className="text-[10px] text-[var(--accent)]/60 shrink-0">+</span>
                       </React.Fragment>
                     ))}
-                    <span className="text-[10px] text-[var(--accent)] font-semibold tracking-wider">
+                    <span className="text-[10px] text-[var(--accent)] font-semibold tracking-wider shrink-0">
                       ...
                     </span>
                   </div>
                 ) : (
-                  <span className="text-[11px] text-[var(--accent)] font-medium">
+                  <span className="text-[11px] text-[var(--accent)] font-medium truncate">
                     {t('hotkey.recordPrompt', { defaultValue: 'Wciśnij kombinację klawiszy...' })}
                   </span>
                 )}
               </div>
             ) : displayParts.length > 0 ? (
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 min-w-0">
                 <Keyboard
                   size={14}
-                  className="text-[var(--fg-dim)] group-hover:text-[var(--accent)] transition-colors shrink-0 mr-1"
+                  className="text-[var(--fg-dim)] group-hover:text-[var(--accent)] transition-colors shrink-0 me-1"
                 />
-                {displayParts.map((keyLabel, idx) => (
-                  <React.Fragment key={idx}>
-                    <kbd className="px-1.5 py-0.5 text-[11px] font-mono font-semibold bg-[var(--bg)] text-[var(--fg-heading)] border border-[var(--border)] rounded shadow-2xs group-hover:border-[var(--accent)]/40 transition-colors">
-                      {keyLabel}
-                    </kbd>
-                    {idx < displayParts.length - 1 && (
-                      <span className="text-[10px] text-[var(--fg-dim)] font-bold">
-                        +
-                      </span>
-                    )}
-                  </React.Fragment>
-                ))}
+                <div dir="ltr" className="flex items-center gap-1 min-w-0 overflow-hidden">
+                  {displayParts.map((keyLabel, idx) => (
+                    <React.Fragment key={idx}>
+                      <kbd className="px-1.5 py-0.5 text-[11px] font-mono font-semibold whitespace-nowrap shrink-0 bg-[var(--bg)] text-[var(--fg-heading)] border border-[var(--border)] rounded shadow-2xs group-hover:border-[var(--accent)]/40 transition-colors">
+                        {keyLabel}
+                      </kbd>
+                      {idx < displayParts.length - 1 && (
+                        <span className="text-[10px] text-[var(--fg-dim)] font-bold shrink-0">
+                          +
+                        </span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 text-[var(--fg-dim)] italic text-[11px]">
+              <div className="flex items-center gap-1.5 min-w-0 text-[var(--fg-dim)] italic text-[11px]">
                 <Keyboard size={13} className="shrink-0 opacity-70" />
-                <span>{t('hotkey.noShortcut', { defaultValue: 'Brak skrótu (kliknij, aby ustawić)' })}</span>
+                <span className="truncate">
+                  {t('hotkey.noShortcut', { defaultValue: 'Brak skrótu (kliknij, aby ustawić)' })}
+                </span>
               </div>
             )}
           </div>
 
           {!disabled && (
-            <div className="flex items-center gap-1 shrink-0 ml-1">
+            <div className="flex items-center gap-1 shrink-0 ms-1">
               {isListening ? (
                 <button
                   type="button"

@@ -58,6 +58,8 @@ export interface HotkeysSettingsSectionProps {
   resetAllLabel?: string;
   /** Extra SettingSection cards rendered below the hotkey sections */
   extraSections?: React.ReactNode;
+  /** Optional width classes applied to all HotkeyRecorder controls for vertical alignment */
+  recorderWidthClassName?: string;
   /** Optional extra className */
   className?: string;
 }
@@ -75,6 +77,7 @@ export const HotkeysSettingsSection: React.FC<HotkeysSettingsSectionProps> = ({
   onResetAll,
   resetAllLabel,
   extraSections,
+  recorderWidthClassName = 'w-[16.5rem] max-w-full',
   className = '',
 }) => {
   const { t } = useTranslation();
@@ -214,10 +217,11 @@ export const HotkeysSettingsSection: React.FC<HotkeysSettingsSectionProps> = ({
                         defaultValue={item.defaultValue}
                         label={item.label}
                         disabled={item.disabled}
+                        widthClassName={recorderWidthClassName}
                         onChange={item.onChange}
                       />
                       {collidingIds.length > 0 && (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-amber-400">
+                        <span className="inline-flex items-center justify-end gap-1 text-[11px] text-amber-400 max-w-[16.5rem] text-end">
                           <AlertTriangle size={12} className="shrink-0" />
                           <span>
                             {t('hotkeysSection.duplicateRowWarning', {
@@ -238,9 +242,9 @@ export const HotkeysSettingsSection: React.FC<HotkeysSettingsSectionProps> = ({
                 <button
                   type="button"
                   onClick={handleResetAll}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--fg-dim)] hover:text-[var(--accent)] hover:border-[var(--accent)] bg-[var(--control-bg)]/40 hover:bg-[var(--accent)]/10 transition-colors cursor-pointer"
+                  className="flex items-center justify-center gap-1.5 min-w-[16.5rem] px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--fg-dim)] hover:text-[var(--accent)] hover:border-[var(--accent)] bg-[var(--control-bg)]/40 hover:bg-[var(--accent)]/10 transition-colors cursor-pointer"
                 >
-                  <RotateCcw size={13} />
+                  <RotateCcw size={13} className="shrink-0" />
                   <span>
                     {resetAllLabel ??
                       t('hotkeysSection.resetAllBtn', {

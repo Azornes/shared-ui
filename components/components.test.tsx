@@ -152,6 +152,12 @@ test('shared UI presentational and interactive components render cleanly via SSR
     <HotkeyRecorder value="Control+Alt+Q" defaultValue="Control+Alt+Q" onChange={() => {}} />
   );
   assert.ok(hotkeyHtml.includes('Ctrl') || hotkeyHtml.includes('Control'));
+  assert.ok(hotkeyHtml.includes('w-[16.5rem]'));
+
+  const customWidthHotkeyHtml = renderWithI18n(
+    <HotkeyRecorder value="Alt+D" widthClassName="w-[18rem]" onChange={() => {}} />
+  );
+  assert.ok(customWidthHotkeyHtml.includes('w-[18rem]'));
 
   const selectHtml = renderWithI18n(
     <SearchableSelect
