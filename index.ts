@@ -111,6 +111,9 @@ export type {
   HotkeyBindingGroup,
 } from './components/HotkeysSettingsSection.tsx';
 
+export { KeepAliveTabPanel } from './components/KeepAliveTabPanel.tsx';
+export type { KeepAliveTabPanelProps } from './components/KeepAliveTabPanel.tsx';
+
 export { LogViewerModal } from './components/LogViewerModal.tsx';
 export type { LogViewerModalProps } from './components/LogViewerModal.tsx';
 
@@ -141,6 +144,9 @@ export type {
 
 export { SecretInput } from './components/SecretInput.tsx';
 export type { SecretInputProps } from './components/SecretInput.tsx';
+
+export { SettingsQuickSearch } from './components/SettingsQuickSearch.tsx';
+export type { SettingsQuickSearchProps } from './components/SettingsQuickSearch.tsx';
 
 export { Switch } from './components/Switch.tsx';
 export type { SwitchProps } from './components/Switch.tsx';
@@ -201,6 +207,9 @@ export type { UseTabHistoryOptions, UseTabHistoryResult } from './hooks/useTabHi
 export { useToast } from './hooks/useToast.ts';
 export type { UseToastOptions, UseToastResult } from './hooks/useToast.ts';
 
+export { useVirtualList } from './hooks/useVirtualList.ts';
+export type { UseVirtualListOptions, UseVirtualListResult } from './hooks/useVirtualList.ts';
+
 // Services & Shared Types
 export { logger } from './services/logger.ts';
 export type { LogLevel, LogEntry, LoggerStats, LoggerConfigureOptions } from './services/logger.ts';
@@ -223,6 +232,8 @@ export {
   resolveCopyTitle,
   resolveCopyLabel,
 } from './utils/clipboard.ts';
+
+export { deepEqualJson } from './utils/deepEqual.ts';
 
 export { formatDiagnosticReport } from './utils/diagnosticsReport.ts';
 export type { DiagnosticReportOptions } from './utils/diagnosticsReport.ts';
@@ -259,6 +270,12 @@ export type {
   PointerActivationEventLike,
   PointerClickGuard,
 } from './utils/pointerActivation.ts';
+
+export {
+  normalizeSearchText,
+  rankQuickSearchItems,
+} from './utils/quickSearch.ts';
+export type { QuickSearchItem, QuickSearchMatch } from './utils/quickSearch.ts';
 
 export {
   POLISH_DIACRITICS_MAP,
@@ -328,6 +345,9 @@ export type {
   ThemeColorPalette,
   ThemePreset,
 } from './utils/themeEngine.ts';
+
+export { calculateVirtualRange } from './utils/virtualListMath.ts';
+export type { VirtualListRangeInput, VirtualListRange } from './utils/virtualListMath.ts';
 
 // i18n Shared Resources & Utilities
 export {

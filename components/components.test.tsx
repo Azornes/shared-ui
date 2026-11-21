@@ -22,6 +22,7 @@ import {
   HelpTip,
   HotkeyRecorder,
   HotkeysSettingsSection,
+  KeepAliveTabPanel,
   LanguageSettingsSection,
   LocaleFlagIcon,
   getLocaleFlagIcon,
@@ -34,6 +35,7 @@ import {
   SearchableSelect,
   SecretInput,
   SettingsLayout,
+  SettingsQuickSearch,
   SettingRow,
   SettingSection,
   SidebarFooterActions,
@@ -201,7 +203,9 @@ test('shared UI presentational and interactive components render cleanly via SSR
   const topNavHtml = renderWithI18n(
     <TopNavigation
       brandTitle="DemoApp"
-      breadcrumbs={[{ label: 'Home' }]}
+      onBrandClick={() => {}}
+      breadcrumbs={[{ label: 'Settings', onClick: () => {} }, { label: 'Home' }]}
+      activateBreadcrumbsOnPointerDown={true}
       canGoBack={false}
       canGoForward={false}
       onGoBack={() => {}}
@@ -212,6 +216,7 @@ test('shared UI presentational and interactive components render cleanly via SSR
     />
   );
   assert.ok(topNavHtml.includes('DemoApp'));
+  assert.ok(topNavHtml.includes('Settings'));
   assert.ok(topNavHtml.includes('Home'));
 
   const settingsHtml = renderWithI18n(
@@ -227,14 +232,39 @@ test('shared UI presentational and interactive components render cleanly via SSR
       onSelectTab={() => {}}
       onPrefetchTab={() => {}}
       activateOnPointerDown={true}
+      contentHeaderSlot={
+        <SettingsQuickSearch
+          items={[
+            {
+              id: 'general-lang',
+              targetId: 'general',
+              title: 'Language',
+              description: 'Display language',
+            },
+          ]}
+          onSelect={() => {}}
+        />
+      }
     >
-      <SettingSection title="Basics">
-        <SettingRow label="Option" control={<span>On</span>} />
-      </SettingSection>
+      <KeepAliveTabPanel mounted={true} active={true} useSuspense={false}>
+        <SettingSection title="Basics">
+          <SettingRow label="Option" control={<span>On</span>} />
+        </SettingSection>
+      </KeepAliveTabPanel>
+      <KeepAliveTabPanel mounted={true} active={false} useSuspense={false}>
+        <div>Hidden Tab Body</div>
+      </KeepAliveTabPanel>
+      <KeepAliveTabPanel mounted={false} active={false} useSuspense={false}>
+        <div>Unmounted Tab Body</div>
+      </KeepAliveTabPanel>
     </SettingsLayout>
   );
   assert.ok(settingsHtml.includes('Settings'));
   assert.ok(settingsHtml.includes('Basics'));
+  assert.ok(settingsHtml.includes('settings-quick-search-input'));
+  assert.ok(settingsHtml.includes('Ctrl+K'));
+  assert.ok(settingsHtml.includes('Hidden Tab Body'));
+  assert.ok(!settingsHtml.includes('Unmounted Tab Body'));
 
   const shellHtml = renderWithI18n(
     <AppShell

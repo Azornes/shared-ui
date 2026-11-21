@@ -348,5 +348,10 @@
     "licenseLabel": "Lizenz",
     "linksSectionTitle": "Ressourcen & Links",
     "openLink": "Öffnen"
+  },
+  "sharedQuickSearch": {
+    "placeholder": "Einstellungen durchsuchen...",
+    "ariaLabel": "Einstellungen durchsuchen",
+    "noResults": "Keine passenden Einstellungen gefunden."
   }
 }

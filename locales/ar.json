@@ -348,5 +348,10 @@
     "licenseLabel": "الترخيص",
     "linksSectionTitle": "الموارد والروابط",
     "openLink": "فتح"
+  },
+  "sharedQuickSearch": {
+    "placeholder": "البحث في الإعدادات...",
+    "ariaLabel": "البحث في الإعدادات",
+    "noResults": "لم يتم العثور على إعدادات مطابقة."
   }
 }

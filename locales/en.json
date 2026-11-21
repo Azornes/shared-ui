@@ -348,5 +348,10 @@
     "licenseLabel": "License",
     "linksSectionTitle": "Resources & Links",
     "openLink": "Open"
+  },
+  "sharedQuickSearch": {
+    "placeholder": "Search settings...",
+    "ariaLabel": "Search settings",
+    "noResults": "No matching settings found."
   }
 }
