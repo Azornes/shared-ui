@@ -234,3 +234,64 @@ test('aborted check does not poison failure backoff or block immediate remount c
   assert.equal(fetchCount, 2);
 });
 
+test('compareVersionStrings handles prerelease precedence and github-tags prefers stable over prerelease', () => {
+  assert.equal(compareVersionStrings('1.9.0-rc.1', '1.9.0'), -1);
+  assert.equal(compareVersionStrings('1.9.0', '1.9.0-rc.1'), 1);
+  assert.equal(compareVersionStrings('1.9.0-beta.2', '1.9.0-beta.10'), -1);
+  assert.equal(compareVersionStrings('1.9.0-alpha.1', '1.9.0-beta.1'), -1);
+  assert.equal(resolveVersionStatus('1.9.0', '1.9.0-rc.1'), 'current');
+  assert.equal(resolveVersionStatus('1.9.0-rc.1', '1.9.0'), 'update_available');
+
+  assert.equal(
+    extractVersionFromManifest(
+      JSON.stringify([{ name: 'v1.9.0-rc.2' }, { name: 'v1.9.0' }, { name: 'v1.8.1' }]),
+      'github-tags'
+    ),
+    '1.9.0'
+  );
+});
+
+test('extractVersionFromManifest supports nested JSON manifests (Tauri v1, crates.io, PyPI, npm)', () => {
+  assert.equal(extractVersionFromManifest('{"package":{"version":"2.0.1"}}', 'json'), '2.0.1');
+  assert.equal(
+    extractVersionFromManifest('{"crate":{"max_stable_version":"2.5.0","newest_version":"2.6.0-rc.1"}}', 'json'),
+    '2.5.0'
+  );
+  assert.equal(extractVersionFromManifest('{"info":{"version":"1.4.2"}}', 'json'), '1.4.2');
+  assert.equal(extractVersionFromManifest('{"dist-tags":{"latest":"4.3.4"}}', 'json'), '4.3.4');
+});
+
+test('createResourceVersionChecker deduplicates concurrent requests for the same resource key', async () => {
+  let fetchCount = 0;
+  let releaseFetch!: () => void;
+
+  const mockFetch: VersionFetchLike = async () => {
+    fetchCount += 1;
+    await new Promise<void>((resolve) => {
+      releaseFetch = resolve;
+    });
+    return { ok: true, status: 200, text: async () => '{"version":"1.9.0"}' };
+  };
+
+  const checker = createResourceVersionChecker({ fetchImpl: mockFetch });
+  const target = {
+    key: 'shared-ui',
+    label: 'shared-ui',
+    href: 'https://github.com/Azornes/shared-ui',
+    currentVersion: '1.8.1',
+    config: {
+      rawManifestUrls: ['https://raw.githubusercontent.com/Azornes/shared-ui/main/package.json'],
+    },
+  };
+
+  const p1 = checker.check(target);
+  const p2 = checker.check(target);
+  releaseFetch();
+  const [r1, r2] = await Promise.all([p1, p2]);
+
+  assert.equal(fetchCount, 1);
+  assert.equal(r1.latestVersion, '1.9.0');
+  assert.equal(r2.latestVersion, '1.9.0');
+});
+
+

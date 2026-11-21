@@ -137,19 +137,70 @@ export function parseVersionTuple(version?: string | null): number[] {
   return matches.map((part) => Number.parseInt(part, 10));
 }
 
+function splitVersionParts(version?: string | null): { core: number[]; prerelease: string[] } {
+  const cleaned = String(version ?? '')
+    .trim()
+    .replace(/^v+/i, '')
+    .split('+')[0];
+  if (!cleaned) return { core: [], prerelease: [] };
+
+  const dashIdx = cleaned.indexOf('-');
+  const coreRaw = dashIdx >= 0 ? cleaned.slice(0, dashIdx) : cleaned;
+  const preRaw = dashIdx >= 0 ? cleaned.slice(dashIdx + 1).trim() : '';
+
+  const core = parseVersionTuple(coreRaw);
+  const prerelease = preRaw
+    ? preRaw
+        .split('.')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+  return { core, prerelease };
+}
+
 /**
- * Compares two version strings numerically.
+ * Compares two version strings numerically with SemVer prerelease precedence.
+ * Stable releases sort higher than prereleases of the same core version
+ * (e.g. "1.9.0" > "1.9.0-rc.1" > "1.9.0-beta.10" > "1.9.0-beta.2").
  * Returns -1 if a < b, 0 if equal, 1 if a > b.
  */
 export function compareVersionStrings(a?: string | null, b?: string | null): number {
-  const tupleA = parseVersionTuple(a);
-  const tupleB = parseVersionTuple(b);
-  const len = Math.max(tupleA.length, tupleB.length);
+  const parsedA = splitVersionParts(a);
+  const parsedB = splitVersionParts(b);
+  const len = Math.max(parsedA.core.length, parsedB.core.length);
   for (let i = 0; i < len; i++) {
-    const partA = tupleA[i] ?? 0;
-    const partB = tupleB[i] ?? 0;
+    const partA = parsedA.core[i] ?? 0;
+    const partB = parsedB.core[i] ?? 0;
     if (partA < partB) return -1;
     if (partA > partB) return 1;
+  }
+
+  const preA = parsedA.prerelease;
+  const preB = parsedB.prerelease;
+  if (preA.length === 0 && preB.length === 0) return 0;
+  if (preA.length === 0) return 1;
+  if (preB.length === 0) return -1;
+
+  const preLen = Math.max(preA.length, preB.length);
+  for (let i = 0; i < preLen; i++) {
+    const segA = preA[i];
+    const segB = preB[i];
+    if (segA === undefined) return -1;
+    if (segB === undefined) return 1;
+    const numA = /^\d+$/.test(segA) ? Number.parseInt(segA, 10) : null;
+    const numB = /^\d+$/.test(segB) ? Number.parseInt(segB, 10) : null;
+    if (numA !== null && numB !== null) {
+      if (numA < numB) return -1;
+      if (numA > numB) return 1;
+    } else if (numA !== null) {
+      return -1;
+    } else if (numB !== null) {
+      return 1;
+    } else {
+      const cmp = segA.localeCompare(segB, undefined, { sensitivity: 'base' });
+      if (cmp < 0) return -1;
+      if (cmp > 0) return 1;
+    }
   }
   return 0;
 }
@@ -242,17 +293,42 @@ export function extractVersionFromManifest(
     try {
       const parsed = JSON.parse(text) as Record<string, unknown>;
       if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-        const rawVer =
-          typeof parsed.version === 'string'
-            ? parsed.version
-            : typeof parsed.tag_name === 'string'
-              ? parsed.tag_name
-              : typeof parsed.name === 'string' && parseVersionTuple(parsed.name).length > 0
-                ? parsed.name
-                : '';
-        const cleaned = rawVer.trim().replace(/^v+/i, '');
-        if (cleaned && parseVersionTuple(cleaned).length > 0) {
-          return cleaned;
+        const pkgObj =
+          parsed.package && typeof parsed.package === 'object'
+            ? (parsed.package as Record<string, unknown>)
+            : null;
+        const infoObj =
+          parsed.info && typeof parsed.info === 'object'
+            ? (parsed.info as Record<string, unknown>)
+            : null;
+        const crateObj =
+          parsed.crate && typeof parsed.crate === 'object'
+            ? (parsed.crate as Record<string, unknown>)
+            : null;
+        const distTagsObj =
+          parsed['dist-tags'] && typeof parsed['dist-tags'] === 'object'
+            ? (parsed['dist-tags'] as Record<string, unknown>)
+            : null;
+
+        const candidates: unknown[] = [
+          parsed.version,
+          parsed.tag_name,
+          pkgObj?.version,
+          crateObj?.max_stable_version,
+          crateObj?.newest_version,
+          infoObj?.version,
+          distTagsObj?.latest,
+          typeof parsed.name === 'string' && parseVersionTuple(parsed.name).length > 0
+            ? parsed.name
+            : '',
+        ];
+
+        for (const candidate of candidates) {
+          if (typeof candidate !== 'string') continue;
+          const cleaned = candidate.trim().replace(/^v+/i, '');
+          if (cleaned && parseVersionTuple(cleaned).length > 0) {
+            return cleaned;
+          }
         }
       }
     } catch {

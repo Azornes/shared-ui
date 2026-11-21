@@ -276,6 +276,7 @@ export const AboutSettingsSection: React.FC<AboutSettingsSectionProps> = ({
           target="_blank"
           rel="noopener noreferrer"
           title={tooltip}
+          aria-label={link ? `${link.label}: ${tooltip}` : tooltip}
           onClick={
             onOpenLink && link
               ? (e) => {
@@ -384,7 +385,11 @@ export const AboutSettingsSection: React.FC<AboutSettingsSectionProps> = ({
         {(onCheckUpdates || hasResourceChecks) && (
           <SettingRow
             label={t('aboutSection.updatesLabel', { defaultValue: 'Aktualizacje' })}
-            description={resolvedUpdateStatus}
+            description={
+              <span data-testid="about-updates-summary" aria-live="polite">
+                {resolvedUpdateStatus}
+              </span>
+            }
             control={
               <button
                 type="button"
