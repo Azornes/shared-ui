@@ -103,6 +103,8 @@ export interface SettingsLayoutProps<TTab extends string = string> {
   minSidebarWidth?: number;
   maxSidebarWidth?: number;
   sidebarFooterSlot?: React.ReactNode;
+  /** Optional header slot rendered above main content (e.g. SettingsQuickSearch) */
+  contentHeaderSlot?: React.ReactNode;
   contentMaxWidthClassName?: string;
   children: React.ReactNode;
 }
@@ -129,6 +131,7 @@ export function SettingsLayout<TTab extends string = string>({
   minSidebarWidth = 230,
   maxSidebarWidth = 450,
   sidebarFooterSlot,
+  contentHeaderSlot,
   contentMaxWidthClassName = 'max-w-3xl',
   children,
 }: SettingsLayoutProps<TTab>) {
@@ -421,7 +424,10 @@ export function SettingsLayout<TTab extends string = string>({
       </div>
 
       <div className="flex-1 h-full overflow-y-auto px-8 py-7 bg-[var(--bg)]">
-        <div className={`${contentMaxWidthClassName} mx-auto space-y-7`}>{children}</div>
+        <div className={`${contentMaxWidthClassName} mx-auto space-y-7`}>
+          {contentHeaderSlot}
+          {children}
+        </div>
       </div>
     </div>
   );

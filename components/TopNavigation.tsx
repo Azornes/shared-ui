@@ -3,6 +3,10 @@ import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { useTranslation } from 'react-i18next';
 import { LONG_PRESS_MS, isEditableTarget } from '../utils/tabHistory.ts';
+import {
+  createPointerClickGuard,
+  isPrimaryPointerActivation,
+} from '../utils/pointerActivation.ts';
 
 export interface TopNavigationBreadcrumb {
   label: string;
@@ -33,6 +37,8 @@ export interface TopNavigationProps {
   rightActions?: React.ReactNode;
   showHistoryControls?: boolean;
   showWindowControls?: boolean;
+  /** Activate clickable breadcrumbs and brand button immediately on primary mouse/pen pointerdown (default: true) */
+  activateBreadcrumbsOnPointerDown?: boolean;
 }
 
 function getTauriWindow(): ReturnType<typeof getCurrentWindow> | null {
@@ -67,6 +73,7 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
   rightActions,
   showHistoryControls = true,
   showWindowControls = true,
+  activateBreadcrumbsOnPointerDown = true,
 }) => {
   const { t } = useTranslation();
   const [historyMenu, setHistoryMenu] = useState<'back' | 'forward' | null>(null);
@@ -74,6 +81,7 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isLongPressRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const breadcrumbPointerGuardRef = useRef(createPointerClickGuard());
   const backMenuId = useId();
   const forwardMenuId = useId();
 
@@ -282,7 +290,23 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
         <button
           type="button"
           className="flex items-center cursor-pointer select-none bg-transparent border-none p-0 text-left hover:opacity-85 transition-opacity shrink-0"
-          onClick={onBrandClick}
+          onPointerDown={(e) => {
+            if (!onBrandClick || !activateBreadcrumbsOnPointerDown || !isPrimaryPointerActivation(e)) {
+              return;
+            }
+            breadcrumbPointerGuardRef.current.markActivated('__brand__');
+            onBrandClick();
+          }}
+          onClick={(e) => {
+            if (!onBrandClick) return;
+            if (
+              activateBreadcrumbsOnPointerDown &&
+              breadcrumbPointerGuardRef.current.shouldIgnoreClick('__brand__', e.detail)
+            ) {
+              return;
+            }
+            onBrandClick();
+          }}
           title={brandSubtitle ? `${brandTitle} - ${brandSubtitle}` : brandTitle}
         >
           <span className="font-bold text-sm tracking-tight text-[var(--fg-heading)]">
@@ -298,6 +322,7 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
 
               {breadcrumbs.map((crumb, idx) => {
                 const isLast = idx === breadcrumbs.length - 1;
+                const crumbKey = `crumb-${idx}`;
                 return (
                   <React.Fragment key={`${crumb.label}-${idx}`}>
                     {idx > 0 && (
@@ -306,7 +331,22 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
                     {crumb.onClick && !isLast ? (
                       <button
                         type="button"
-                        onClick={crumb.onClick}
+                        onPointerDown={(e) => {
+                          if (!activateBreadcrumbsOnPointerDown || !isPrimaryPointerActivation(e)) {
+                            return;
+                          }
+                          breadcrumbPointerGuardRef.current.markActivated(crumbKey);
+                          crumb.onClick?.();
+                        }}
+                        onClick={(e) => {
+                          if (
+                            activateBreadcrumbsOnPointerDown &&
+                            breadcrumbPointerGuardRef.current.shouldIgnoreClick(crumbKey, e.detail)
+                          ) {
+                            return;
+                          }
+                          crumb.onClick?.();
+                        }}
                         className="inline-flex items-center gap-1 font-medium text-[var(--fg-dim)] hover:text-[var(--fg)] transition-colors cursor-pointer bg-transparent border-none p-0 truncate shrink-0"
                       >
                         {crumb.icon && (
