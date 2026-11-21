@@ -2,16 +2,7 @@
 // shared-ui public barrel exports
 // ============================================================================
 
-import sharedUiPackage from './package.json' with { type: 'json' };
-
-export const SHARED_UI_VERSION: string = sharedUiPackage.version;
-
-export const SHARED_UI_METADATA = {
-  name: sharedUiPackage.name,
-  version: sharedUiPackage.version,
-  license: sharedUiPackage.license ?? 'MIT',
-  repositoryUrl: 'https://github.com/Azornes/shared-ui',
-} as const;
+export { SHARED_UI_VERSION, SHARED_UI_METADATA } from './version.ts';
 
 // Layout & Shell Components
 export { AppShell } from './components/AppShell.tsx';

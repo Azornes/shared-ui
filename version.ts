@@ -1,0 +1,8 @@
+export const SHARED_UI_VERSION = '1.8.1';
+
+export const SHARED_UI_METADATA = {
+  name: 'shared-ui',
+  version: SHARED_UI_VERSION,
+  license: 'MIT',
+  repositoryUrl: 'https://github.com/Azornes/shared-ui',
+} as const;
