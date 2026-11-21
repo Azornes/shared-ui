@@ -37,9 +37,10 @@ const SAMPLE_ITEMS: readonly QuickSearchItem<'general' | 'appearance' | 'hotkeys
   },
 ];
 
-test('normalizeSearchText strips accents, trims whitespace, and lowercases', () => {
+test('normalizeSearchText strips accents, folds Polish ł/Ł, collapses whitespace, and lowercases', () => {
   assert.equal(normalizeSearchText('  Skróty  '), 'skroty');
-  assert.equal(normalizeSearchText('Übersetzung'), 'ubersetzung');
+  assert.equal(normalizeSearchText('  Tłumaczenie   Słownik ŁÓDŹ '), 'tlumaczenie slownik lodz');
+  assert.equal(normalizeSearchText('Übersetzung Straße'), 'ubersetzung straße');
   assert.equal(normalizeSearchText('   '), '');
 });
 
@@ -55,6 +56,10 @@ test('rankQuickSearchItems ranks exact/title matches highest and matches diacrit
   const diacriticFree = rankQuickSearchItems('skroty', SAMPLE_ITEMS);
   assert.equal(diacriticFree[0]?.item.id, 'hotkeys-global');
   assert.equal(diacriticFree[0]?.item.targetId, 'hotkeys');
+
+  const polishStrokeFree = rankQuickSearchItems('wyglad', SAMPLE_ITEMS);
+  assert.equal(polishStrokeFree[0]?.item.id, 'appearance-theme');
+  assert.equal(polishStrokeFree[0]?.item.targetId, 'appearance');
 
   const multiToken = rankQuickSearchItems('dark font', SAMPLE_ITEMS);
   assert.equal(multiToken.length, 1);
