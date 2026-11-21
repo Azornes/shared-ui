@@ -347,7 +347,19 @@
     "authorLabel": "Author",
     "licenseLabel": "License",
     "linksSectionTitle": "Resources & Links",
-    "openLink": "Open"
+    "openLink": "Open",
+    "versionChecking": "(latest: checking…)",
+    "versionUpToDate": "(latest: {{version}})",
+    "versionUpdateAvailable": "(update: {{version}})",
+    "versionUnavailable": "(latest: unavailable)",
+    "versionUpToDateTooltip": "Up to date (latest: {{version}})",
+    "versionUpdateTooltip": "A newer version ({{version}}) is available on GitHub",
+    "versionUnavailableTooltip": "Latest version unavailable (offline, rate-limited, or private repository)",
+    "checkSingleResourceBtn": "Check version",
+    "checkingResourcesSummary": "Checking versions for {{count}} resource(s)...",
+    "allUpToDateSummary": "All tracked resources are up to date ({{count}}/{{total}})",
+    "updatesAvailableSummary": "Updates available for {{count}} of {{total}} tracked resource(s)",
+    "someUnavailableSummary": "Checked {{checked}}/{{total}} resources ({{unavailable}} unavailable)"
   },
   "sharedQuickSearch": {
     "placeholder": "Search settings...",

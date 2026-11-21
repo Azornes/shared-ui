@@ -209,6 +209,14 @@ export type { UseTabHistoryOptions, UseTabHistoryResult } from './hooks/useTabHi
 export { useToast } from './hooks/useToast.ts';
 export type { UseToastOptions, UseToastResult } from './hooks/useToast.ts';
 
+export { useResourceVersionChecks } from './hooks/useResourceVersionChecks.ts';
+export type {
+  ResourceVersionState,
+  ResourceVersionSummary,
+  UseResourceVersionChecksOptions,
+  UseResourceVersionChecksResult,
+} from './hooks/useResourceVersionChecks.ts';
+
 export { useVirtualList } from './hooks/useVirtualList.ts';
 export type { UseVirtualListOptions, UseVirtualListResult } from './hooks/useVirtualList.ts';
 
@@ -347,6 +355,34 @@ export type {
   ThemeColorPalette,
   ThemePreset,
 } from './utils/themeEngine.ts';
+
+export {
+  DEFAULT_VERSION_CACHE_TTL_MS,
+  DEFAULT_VERSION_FAILURE_RETRY_MS,
+  DEFAULT_VERSION_REQUEST_TIMEOUT_MS,
+  DEFAULT_VERSION_PRIMARY_MAX_ATTEMPTS,
+  formatVersionTag,
+  parseVersionTuple,
+  compareVersionStrings,
+  resolveVersionStatus,
+  extractGitHubRepo,
+  extractVersionFromManifest,
+  buildDefaultVersionSources,
+  isResourceVersionCheckable,
+  createResourceVersionChecker,
+  defaultResourceVersionChecker,
+} from './utils/versionCheck.ts';
+export type {
+  ResourceVersionStatus,
+  VersionManifestFormat,
+  VersionCheckSource,
+  ResourceVersionCheckConfig,
+  ResourceVersionCheckTarget,
+  ResourceVersionCheckResult,
+  VersionFetchLike,
+  ResourceVersionCheckerOptions,
+  ResourceVersionChecker,
+} from './utils/versionCheck.ts';
 
 export { calculateVirtualRange } from './utils/virtualListMath.ts';
 export type { VirtualListRangeInput, VirtualListRange } from './utils/virtualListMath.ts';

@@ -501,19 +501,25 @@ test('shared UI presentational and interactive components render cleanly via SSR
       appVersion="3.1.0"
       author="Azornes"
       license="MIT"
-      onCheckUpdates={() => {}}
+      enableResourceVersionCheck={true}
+      autoCheckOnMount={false}
       links={[
         {
           label: 'Visiglot',
           href: 'https://github.com/Azornes/visiglot',
           version: '3.1.0',
           license: 'MIT',
+          isPrimaryApp: true,
         },
         {
           label: 'shared-ui',
           href: 'https://github.com/Azornes/shared-ui',
           version: '1.8.1',
           license: 'MIT',
+        },
+        {
+          label: 'Issues',
+          href: 'https://github.com/Azornes/visiglot/issues',
         },
       ]}
     />
@@ -522,6 +528,8 @@ test('shared UI presentational and interactive components render cleanly via SSR
   assert.ok(aboutHtml.includes('v3.1.0'));
   assert.ok(aboutHtml.includes('v1.8.1'));
   assert.ok(aboutHtml.includes('Sprawdź aktualizacje'));
+  assert.ok(aboutHtml.includes('about-check-updates-btn'));
+  assert.ok(aboutHtml.includes('about-check-single-btn'));
   assert.ok(aboutHtml.includes('Azornes'));
   assert.ok(aboutHtml.includes('MIT'));
   assert.ok(aboutHtml.includes('shared-ui'));
