@@ -178,6 +178,20 @@ export type {
 export { useGlobalShortcuts } from './hooks/useGlobalShortcuts.ts';
 export type { UseGlobalShortcutsOptions } from './hooks/useGlobalShortcuts.ts';
 
+export {
+  useLazyTabCache,
+  createTabPrefetcher,
+  scheduleIdleTabWarmup,
+} from './hooks/useLazyTabCache.ts';
+export type {
+  TabChunkLoaderMap,
+  TabPrefetcher,
+  IdleWarmupSchedulerHost,
+  ScheduleIdleWarmupOptions,
+  UseLazyTabCacheOptions,
+  UseLazyTabCacheResult,
+} from './hooks/useLazyTabCache.ts';
+
 export { useSidebarDrag } from './hooks/useSidebarDrag.ts';
 export type { UseSidebarDragOptions } from './hooks/useSidebarDrag.ts';
 
@@ -236,6 +250,15 @@ export {
 export type { ImportRetryOptions } from './utils/lazyWithRetry.ts';
 
 export { parseAndClampPixelValue } from './utils/pixelInput.ts';
+
+export {
+  isPrimaryPointerActivation,
+  createPointerClickGuard,
+} from './utils/pointerActivation.ts';
+export type {
+  PointerActivationEventLike,
+  PointerClickGuard,
+} from './utils/pointerActivation.ts';
 
 export {
   POLISH_DIACRITICS_MAP,

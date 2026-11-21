@@ -225,6 +225,8 @@ test('shared UI presentational and interactive components render cleanly via SSR
       ]}
       activeTab="general"
       onSelectTab={() => {}}
+      onPrefetchTab={() => {}}
+      activateOnPointerDown={true}
     >
       <SettingSection title="Basics">
         <SettingRow label="Option" control={<span>On</span>} />
@@ -241,8 +243,10 @@ test('shared UI presentational and interactive components render cleanly via SSR
       brandTitle="Studio"
       brandSubtitle="Workspace"
       defaultSidebarWidth={232}
-      navItems={[{ id: 'home', label: 'Home', icon: <DummyIcon />, badge: '1/2' }]}
+      navItems={[{ id: 'home', label: 'Home', icon: <DummyIcon />, badge: '1/2', onPrefetch: () => {} }]}
       activeNavId="home"
+      onPrefetchNav={() => {}}
+      activateOnPointerDown={true}
     >
       <div>Shell Content</div>
     </AppShell>
@@ -325,6 +329,8 @@ test('shared UI presentational and interactive components render cleanly via SSR
       onOpenLogs={() => {}}
       errorCount={3}
       onOpenSettings={() => {}}
+      onPrefetchSettings={() => {}}
+      activateSettingsOnPointerDown={true}
       isSettingsActive={true}
     />
   );

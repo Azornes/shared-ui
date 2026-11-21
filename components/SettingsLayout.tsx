@@ -2,6 +2,10 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Check, Search, X, RotateCcw, Save } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { HelpTip } from './HelpTip.tsx';
+import {
+  createPointerClickGuard,
+  isPrimaryPointerActivation,
+} from '../utils/pointerActivation.ts';
 
 export interface SettingRowProps {
   label: React.ReactNode;
@@ -80,6 +84,10 @@ export interface SettingsLayoutProps<TTab extends string = string> {
   navGroups: SettingsNavGroup<TTab>[];
   activeTab: TTab;
   onSelectTab: (tabId: TTab) => void;
+  /** Optional callback invoked on hover/focus of a settings sidebar tab to prefetch lazy chunks */
+  onPrefetchTab?: (tabId: TTab) => void;
+  /** Activate settings sidebar tabs immediately on primary mouse/pen pointerdown (default: true) */
+  activateOnPointerDown?: boolean;
   hasUnsavedChanges?: boolean;
   savedSuccess?: boolean;
   onSave?: () => void;
@@ -104,6 +112,8 @@ export function SettingsLayout<TTab extends string = string>({
   navGroups,
   activeTab,
   onSelectTab,
+  onPrefetchTab,
+  activateOnPointerDown = true,
   hasUnsavedChanges = false,
   savedSuccess = false,
   onSave,
@@ -124,6 +134,7 @@ export function SettingsLayout<TTab extends string = string>({
 }: SettingsLayoutProps<TTab>) {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
+  const tabPointerGuardRef = useRef(createPointerClickGuard());
 
   const effectiveTitle = title ?? t('nav.settings', { defaultValue: 'Ustawienia' });
   const effectiveSaveLabel = saveLabel ?? t('settings.saveSettings', { defaultValue: 'Zapisz ustawienia' });
@@ -311,7 +322,24 @@ export function SettingsLayout<TTab extends string = string>({
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => onSelectTab(item.id)}
+                    onMouseEnter={() => onPrefetchTab?.(item.id)}
+                    onFocus={() => onPrefetchTab?.(item.id)}
+                    onPointerDown={(e) => {
+                      if (!activateOnPointerDown || !isPrimaryPointerActivation(e)) {
+                        return;
+                      }
+                      tabPointerGuardRef.current.markActivated(item.id);
+                      onSelectTab(item.id);
+                    }}
+                    onClick={(e) => {
+                      if (
+                        activateOnPointerDown &&
+                        tabPointerGuardRef.current.shouldIgnoreClick(item.id, e.detail)
+                      ) {
+                        return;
+                      }
+                      onSelectTab(item.id);
+                    }}
                     className={`chatgpt-nav-item ${isActive ? 'active' : ''}`}
                     title={item.label}
                   >
