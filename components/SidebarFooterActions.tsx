@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Moon, ScrollText, Settings, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -9,6 +9,10 @@ import {
 } from '../i18n/index.ts';
 import type { UiSettings } from '../types/index.ts';
 import { getLocaleFlagIcon } from '../utils/flagHelpers.tsx';
+import {
+  createPointerClickGuard,
+  isPrimaryPointerActivation,
+} from '../utils/pointerActivation.ts';
 
 export interface SidebarFooterActionsProps {
   /** Current effective theme ('dark' | 'light') */
@@ -33,6 +37,10 @@ export interface SidebarFooterActionsProps {
   errorCount?: number;
   /** Handler for opening the Settings view */
   onOpenSettings?: () => void;
+  /** Optional prefetch callback invoked on hover/focus of the Settings button */
+  onPrefetchSettings?: () => void;
+  /** Activate Settings button immediately on primary mouse/pen pointerdown (default: true) */
+  activateSettingsOnPointerDown?: boolean;
   /** Whether the Settings tab is currently active */
   isSettingsActive?: boolean;
   /** Optional extra items rendered above the standard footer buttons */
@@ -55,11 +63,14 @@ export const SidebarFooterActions: React.FC<SidebarFooterActionsProps> = ({
   onOpenLogs,
   errorCount = 0,
   onOpenSettings,
+  onPrefetchSettings,
+  activateSettingsOnPointerDown = true,
   isSettingsActive = false,
   extraTopSlot,
   extraBottomSlot,
 }) => {
   const { t, i18n } = useTranslation();
+  const settingsPointerGuardRef = useRef(createPointerClickGuard());
   const currentLang = normalizeLocale(i18n.language);
   const currentMeta = getLocaleMetadata(currentLang);
 
@@ -162,7 +173,24 @@ export const SidebarFooterActions: React.FC<SidebarFooterActionsProps> = ({
         <button
           type="button"
           className={`sidebar-nav-item ${isSettingsActive ? 'active' : ''}`}
-          onClick={onOpenSettings}
+          onMouseEnter={onPrefetchSettings}
+          onFocus={onPrefetchSettings}
+          onPointerDown={(e) => {
+            if (!activateSettingsOnPointerDown || !isPrimaryPointerActivation(e)) {
+              return;
+            }
+            settingsPointerGuardRef.current.markActivated('settings');
+            onOpenSettings();
+          }}
+          onClick={(e) => {
+            if (
+              activateSettingsOnPointerDown &&
+              settingsPointerGuardRef.current.shouldIgnoreClick('settings', e.detail)
+            ) {
+              return;
+            }
+            onOpenSettings();
+          }}
           title={isEffectiveCollapsed ? t('nav.settings', { defaultValue: 'Ustawienia' }) : undefined}
         >
           <span className="nav-item-icon">

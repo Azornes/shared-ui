@@ -1,9 +1,13 @@
-import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ChevronsLeft, ChevronsRight, PanelLeftOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { ToastMessage } from '../types/index.ts';
 import { useSidebarDrag } from '../hooks/useSidebarDrag.ts';
 import { computeSmartSidebarBounds } from '../utils/sidebarDrag.ts';
+import {
+  createPointerClickGuard,
+  isPrimaryPointerActivation,
+} from '../utils/pointerActivation.ts';
 import { GlobalTooltip } from './GlobalTooltip.tsx';
 import { ToastContainer } from './ToastContainer.tsx';
 
@@ -16,6 +20,8 @@ export interface SidebarNavItem<TId extends string = string> {
   testId?: string;
   disabled?: boolean;
   onClick?: () => void;
+  /** Optional per-item prefetch callback invoked on hover/focus */
+  onPrefetch?: () => void;
 }
 
 export interface AppShellProps<TId extends string = string> {
@@ -28,6 +34,10 @@ export interface AppShellProps<TId extends string = string> {
   navItems: SidebarNavItem<TId>[];
   activeNavId?: TId;
   onSelectNav?: (id: TId) => void;
+  /** Optional callback invoked when a sidebar item is hovered or focused to prefetch lazy chunks */
+  onPrefetchNav?: (id: TId) => void;
+  /** Activate sidebar navigation items immediately on primary mouse/pen pointerdown (default: true) */
+  activateOnPointerDown?: boolean;
   topBar?: React.ReactNode;
   footerSlot?: React.ReactNode | ((isEffectiveCollapsed: boolean) => React.ReactNode);
   sidebarStoragePrefix?: string;
@@ -136,6 +146,8 @@ export function AppShell<TId extends string = string>({
   navItems,
   activeNavId,
   onSelectNav,
+  onPrefetchNav,
+  activateOnPointerDown = true,
   topBar,
   footerSlot,
   sidebarStoragePrefix = 'app_',
@@ -152,6 +164,7 @@ export function AppShell<TId extends string = string>({
 }: AppShellProps<TId>) {
   const { t } = useTranslation();
   const [measuredContentWidth, setMeasuredContentWidth] = useState<number | null>(null);
+  const navPointerGuardRef = useRef(createPointerClickGuard());
 
   const smartBounds = useMemo(
     () =>
@@ -337,6 +350,19 @@ export function AppShell<TId extends string = string>({
                       : item.label)
                   : item.tooltip;
 
+                const activateItem = () => {
+                  if (item.onClick) {
+                    item.onClick();
+                  } else {
+                    onSelectNav?.(item.id);
+                  }
+                };
+                const triggerPrefetch = () => {
+                  if (item.disabled) return;
+                  item.onPrefetch?.();
+                  onPrefetchNav?.(item.id);
+                };
+
                 return (
                   <button
                     key={item.id}
@@ -344,12 +370,24 @@ export function AppShell<TId extends string = string>({
                     disabled={item.disabled}
                     data-testid={item.testId}
                     className={`sidebar-nav-item ${isActive ? 'active' : ''}`}
-                    onClick={() => {
-                      if (item.onClick) {
-                        item.onClick();
-                      } else {
-                        onSelectNav?.(item.id);
+                    onMouseEnter={triggerPrefetch}
+                    onFocus={triggerPrefetch}
+                    onPointerDown={(e) => {
+                      if (!activateOnPointerDown || item.disabled || !isPrimaryPointerActivation(e)) {
+                        return;
                       }
+                      navPointerGuardRef.current.markActivated(item.id);
+                      activateItem();
+                    }}
+                    onClick={(e) => {
+                      if (item.disabled) return;
+                      if (
+                        activateOnPointerDown &&
+                        navPointerGuardRef.current.shouldIgnoreClick(item.id, e.detail)
+                      ) {
+                        return;
+                      }
+                      activateItem();
                     }}
                     title={tooltipText}
                   >
