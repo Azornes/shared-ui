@@ -347,7 +347,19 @@
     "authorLabel": "Autor",
     "licenseLabel": "Licencja",
     "linksSectionTitle": "Zasoby i linki",
-    "openLink": "Otwórz"
+    "openLink": "Otwórz",
+    "versionChecking": "(najnowsza: sprawdzanie…)",
+    "versionUpToDate": "(najnowsza: {{version}})",
+    "versionUpdateAvailable": "(dostępna: {{version}})",
+    "versionUnavailable": "(najnowsza: niedostępna)",
+    "versionUpToDateTooltip": "Wersja aktualna (najnowsza: {{version}})",
+    "versionUpdateTooltip": "Dostępna jest nowsza wersja ({{version}}) na GitHub",
+    "versionUnavailableTooltip": "Nie udało się pobrać najnowszej wersji (brak sieci, limit API lub prywatne repozytorium)",
+    "checkSingleResourceBtn": "Sprawdź wersję",
+    "checkingResourcesSummary": "Sprawdzanie wersji dla {{count}} zasobów...",
+    "allUpToDateSummary": "Wszystkie zasoby są aktualne ({{count}}/{{total}})",
+    "updatesAvailableSummary": "Dostępna aktualizacja dla {{count}} z {{total}} zasobów",
+    "someUnavailableSummary": "Sprawdzono {{checked}}/{{total}} zasobów ({{unavailable}} niedostępnych)"
   },
   "sharedQuickSearch": {
     "placeholder": "Szukaj w ustawieniach...",

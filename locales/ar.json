@@ -347,7 +347,19 @@
     "authorLabel": "المؤلف",
     "licenseLabel": "الترخيص",
     "linksSectionTitle": "الموارد والروابط",
-    "openLink": "فتح"
+    "openLink": "فتح",
+    "versionChecking": "(الأحدث: جارٍ التحقق…)",
+    "versionUpToDate": "(الأحدث: {{version}})",
+    "versionUpdateAvailable": "(متوفر: {{version}})",
+    "versionUnavailable": "(الأحدث: غير متوفر)",
+    "versionUpToDateTooltip": "محدّث بالكامل (الأحدث: {{version}})",
+    "versionUpdateTooltip": "يتوفر إصدار أحدث ({{version}}) على GitHub",
+    "versionUnavailableTooltip": "تعذر جلب أحدث إصدار (غير متصل أو تجاوز الحد أو مستودع خاص)",
+    "checkSingleResourceBtn": "التحقق من الإصدار",
+    "checkingResourcesSummary": "جارٍ التحقق من إصدارات {{count}} من الموارد...",
+    "allUpToDateSummary": "جميع الموارد محدّثة ({{count}}/{{total}})",
+    "updatesAvailableSummary": "يتوفر تحديث لـ {{count}} من أصل {{total}} من الموارد",
+    "someUnavailableSummary": "تم التحقق من {{checked}}/{{total}} من الموارد ({{unavailable}} غير متوفرة)"
   },
   "sharedQuickSearch": {
     "placeholder": "البحث في الإعدادات...",
