@@ -1,4 +1,11 @@
-import { startTransition, useCallback, useEffect, useRef, useState } from 'react';
+import {
+  startTransition,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 export type TabChunkLoaderMap<TTab extends string> = Partial<Record<TTab, () => Promise<unknown>>>;
 
@@ -6,6 +13,19 @@ export interface TabPrefetcher<TTab extends string> {
   prefetch: (tab: TTab) => Promise<void>;
   hasPrefetched: (tab: TTab) => boolean;
   getPrefetchedCount: () => number;
+}
+
+export interface TabVisitSchedulerHost {
+  setTimeout: (cb: () => void, ms: number) => number;
+  clearTimeout: (id: number) => void;
+}
+
+export interface ScheduleTabVisitOptions<TTab extends string> {
+  tab: TTab;
+  alreadyVisited: boolean;
+  mountDelayMs?: number;
+  onVisit: (tab: TTab) => void;
+  host?: TabVisitSchedulerHost;
 }
 
 export interface IdleWarmupSchedulerHost {
@@ -23,6 +43,73 @@ export interface ScheduleIdleWarmupOptions<TTab extends string> {
   idleTimeoutMs?: number;
   fallbackStepDelayMs?: number;
   host?: IdleWarmupSchedulerHost;
+}
+
+/**
+ * Schedules marking an unvisited tab as visited.
+ * - Already-visited tabs are a no-op (zero dwell delay).
+ * - When `mountDelayMs <= 0`, calls `onVisit(tab)` immediately.
+ * - When `mountDelayMs > 0`, delays `onVisit(tab)` so rapidly clicking past
+ *   unvisited tabs cancels their timer via the returned cleanup function and
+ *   never mounts skipped views.
+ */
+export function scheduleDeferredTabVisit<TTab extends string>({
+  tab,
+  alreadyVisited,
+  mountDelayMs = 0,
+  onVisit,
+  host,
+}: ScheduleTabVisitOptions<TTab>): () => void {
+  if (alreadyVisited) {
+    return () => {};
+  }
+
+  const normalizedDelay =
+    Number.isFinite(mountDelayMs) && mountDelayMs > 0 ? Math.floor(mountDelayMs) : 0;
+
+  if (normalizedDelay === 0) {
+    onVisit(tab);
+    return () => {};
+  }
+
+  const resolvedHost: TabVisitSchedulerHost | null =
+    host ??
+    (typeof window !== 'undefined'
+      ? {
+          setTimeout: (cb, ms) => window.setTimeout(cb, ms),
+          clearTimeout: (id) => window.clearTimeout(id),
+        }
+      : null);
+
+  if (!resolvedHost) {
+    onVisit(tab);
+    return () => {};
+  }
+
+  let cancelled = false;
+  const timerId = resolvedHost.setTimeout(() => {
+    if (!cancelled) {
+      onVisit(tab);
+    }
+  }, normalizedDelay);
+
+  return () => {
+    cancelled = true;
+    resolvedHost.clearTimeout(timerId);
+  };
+}
+
+/**
+ * Resolves which keep-alive tab panel should currently be displayed.
+ * Keeps the last visited tab visible while an unvisited target tab waits for
+ * its dwell/mount transition, preventing blank viewport flashes.
+ */
+export function resolveRenderedTab<TTab extends string>(
+  deferredActiveTab: TTab,
+  lastRenderedVisitedTab: TTab,
+  visitedTabs: ReadonlySet<TTab>
+): TTab {
+  return visitedTabs.has(deferredActiveTab) ? deferredActiveTab : lastRenderedVisitedTab;
 }
 
 /**
@@ -150,6 +237,13 @@ export interface UseLazyTabCacheOptions<TTab extends string> {
   enableIdleWarmup?: boolean;
   /** Optional shared cache Set so prefetched state persists across component remounts */
   prefetchedCache?: Set<TTab>;
+  /**
+   * Optional dwell delay (in ms) before mounting an *unvisited* tab.
+   * When > 0, rapidly clicking past unvisited tabs cancels their mount timers
+   * so intermediate views are never mounted. Already-visited tabs switch
+   * immediately with 0 ms dwell delay. (default: 0)
+   */
+  mountDelayMs?: number;
 }
 
 export interface UseLazyTabCacheResult<TTab extends string> {
@@ -159,11 +253,21 @@ export interface UseLazyTabCacheResult<TTab extends string> {
   hasVisited: (tab: TTab) => boolean;
   /** Idempotent tab chunk prefetcher (safe to pass to `onPrefetchNav` / `onPrefetchTab`) */
   prefetchTab: (tab: TTab) => Promise<void>;
+  /**
+   * Concurrent, interruptible tab ID to drive `KeepAliveTabPanel`'s `active` prop.
+   * Trails `activeTab` via `useDeferredValue` and holds on the last visited tab
+   * while an unvisited target tab waits for `mountDelayMs`, keeping sidebar clicks
+   * responsive and preventing blank viewport flashes.
+   */
+  renderedTab: TTab;
+  /** True while `activeTab` has not yet committed as `renderedTab` */
+  isTabPending: boolean;
 }
 
 /**
- * Manages non-blocking keep-alive tab mounting (`startTransition`) together with
- * on-demand prefetching and sequential idle chunk warm-up.
+ * Manages non-blocking keep-alive tab mounting (`startTransition`), interruptible
+ * deferred tab rendering (`useDeferredValue`), optional pass-through mount dwell,
+ * on-demand prefetching, and sequential idle chunk warm-up.
  */
 export function useLazyTabCache<TTab extends string>({
   activeTab,
@@ -174,10 +278,16 @@ export function useLazyTabCache<TTab extends string>({
   fallbackStepDelayMs = 160,
   enableIdleWarmup = true,
   prefetchedCache,
+  mountDelayMs = 0,
 }: UseLazyTabCacheOptions<TTab>): UseLazyTabCacheResult<TTab> {
   const [visitedTabs, setVisitedTabs] = useState<Set<TTab>>(() => new Set<TTab>([activeTab]));
+  const [lastRenderedVisitedTab, setLastRenderedVisitedTab] = useState<TTab>(activeTab);
   const [internalCache] = useState<Set<TTab>>(() => new Set<TTab>());
   const cacheSet = prefetchedCache ?? internalCache;
+
+  const deferredActiveTab = useDeferredValue(activeTab);
+  const renderedTab = resolveRenderedTab(deferredActiveTab, lastRenderedVisitedTab, visitedTabs);
+  const isTabPending = activeTab !== renderedTab;
 
   const loadersRef = useRef<TabChunkLoaderMap<TTab> | undefined>(loaders);
   const idleOrderRef = useRef<readonly TTab[] | undefined>(idleOrder);
@@ -191,16 +301,10 @@ export function useLazyTabCache<TTab extends string>({
   }, [idleOrder]);
 
   useEffect(() => {
-    if (visitedTabs.has(activeTab)) return;
-    startTransition(() => {
-      setVisitedTabs((prev) => {
-        if (prev.has(activeTab)) return prev;
-        const next = new Set(prev);
-        next.add(activeTab);
-        return next;
-      });
-    });
-  }, [activeTab, visitedTabs]);
+    if (visitedTabs.has(deferredActiveTab) && lastRenderedVisitedTab !== deferredActiveTab) {
+      setLastRenderedVisitedTab(deferredActiveTab);
+    }
+  }, [deferredActiveTab, lastRenderedVisitedTab, visitedTabs]);
 
   const prefetchTab = useCallback(
     (tab: TTab): Promise<void> => {
@@ -217,6 +321,25 @@ export function useLazyTabCache<TTab extends string>({
     },
     [cacheSet]
   );
+
+  useEffect(() => {
+    return scheduleDeferredTabVisit({
+      tab: activeTab,
+      alreadyVisited: visitedTabs.has(activeTab),
+      mountDelayMs,
+      onVisit: (tabToVisit) => {
+        void prefetchTab(tabToVisit);
+        startTransition(() => {
+          setVisitedTabs((prev) => {
+            if (prev.has(tabToVisit)) return prev;
+            const next = new Set(prev);
+            next.add(tabToVisit);
+            return next;
+          });
+        });
+      },
+    });
+  }, [activeTab, mountDelayMs, prefetchTab, visitedTabs]);
 
   const idleOrderKey = idleOrder ? idleOrder.join('\0') : '';
 
@@ -248,5 +371,7 @@ export function useLazyTabCache<TTab extends string>({
     visitedTabs,
     hasVisited,
     prefetchTab,
+    renderedTab,
+    isTabPending,
   };
 }

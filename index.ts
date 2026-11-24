@@ -189,11 +189,15 @@ export type { UseGlobalShortcutsOptions } from './hooks/useGlobalShortcuts.ts';
 export {
   useLazyTabCache,
   createTabPrefetcher,
+  scheduleDeferredTabVisit,
+  resolveRenderedTab,
   scheduleIdleTabWarmup,
 } from './hooks/useLazyTabCache.ts';
 export type {
   TabChunkLoaderMap,
   TabPrefetcher,
+  TabVisitSchedulerHost,
+  ScheduleTabVisitOptions,
   IdleWarmupSchedulerHost,
   ScheduleIdleWarmupOptions,
   UseLazyTabCacheOptions,
@@ -305,8 +309,12 @@ export {
   shouldCommitSidebarToggle,
   shouldToggleSidebarOnPointerUp,
   normalizeDragDelta,
+  buildSidebarMeasurementKey,
 } from './utils/sidebarDrag.ts';
-export type { SidebarDragConfig } from './utils/sidebarDrag.ts';
+export type {
+  SidebarDragConfig,
+  SidebarMeasurementItemLike,
+} from './utils/sidebarDrag.ts';
 
 export { soundEffects } from './utils/soundEffects.ts';
 
