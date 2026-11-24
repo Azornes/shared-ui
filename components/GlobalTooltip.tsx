@@ -11,8 +11,25 @@ const HOVER_DELAY: number = 450; // Comfortable standard delay before tooltip ap
 const WARM_DELAY: number = 150; // Subtle buffer when moving between adjacent tooltipped items
 const WARM_TIMEOUT: number = 250; // Grace period before resetting to HOVER_DELAY
 
+const lazyTooltipResolvers = new WeakMap<HTMLElement, () => string>();
+
+/**
+ * Registers a lazy tooltip content provider for an element (paired with `data-tooltip-lazy="1"`).
+ * Tooltip text / HTML is computed strictly on hover or keyboard focus instead of eagerly on every render.
+ */
+export function registerLazyTooltip(el: HTMLElement, resolver: () => string): () => void {
+  lazyTooltipResolvers.set(el, resolver);
+  return () => {
+    if (lazyTooltipResolvers.get(el) === resolver) {
+      lazyTooltipResolvers.delete(el);
+    }
+  };
+}
+
 export const GlobalTooltip: React.FC = () => {
   const [activeTooltip, setActiveTooltip] = useState<ActiveTooltipState | null>(null);
+  const activeTooltipRef = useRef<ActiveTooltipState | null>(null);
+  activeTooltipRef.current = activeTooltip;
 
   const bubbleRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<HTMLDivElement>(null);
@@ -28,6 +45,10 @@ export const GlobalTooltip: React.FC = () => {
 
   // Helper to extract text and strip title attribute to suppress native OS/browser tooltips
   const sanitizeAndExtractText = (el: HTMLElement): string => {
+    const lazyResolver = lazyTooltipResolvers.get(el);
+    if (lazyResolver) {
+      return lazyResolver().trim();
+    }
     if (el.hasAttribute('title')) {
       const rawTitle = el.getAttribute('title');
       if (rawTitle && rawTitle.trim()) {
@@ -48,7 +69,7 @@ export const GlobalTooltip: React.FC = () => {
     const spaceAbove = mouseY;
     const spaceBelow = window.innerHeight - mouseY;
 
-    const posPref = activeTooltip?.positionPreference;
+    const posPref = activeTooltipRef.current?.positionPreference;
     let placeBelow = false;
 
     if (posPref === 'below') {
@@ -94,7 +115,7 @@ export const GlobalTooltip: React.FC = () => {
       bubble.classList.add('place-above');
       bubble.classList.remove('place-below');
     }
-  }, [activeTooltip]);
+  }, []);
 
   const hideTooltip = useCallback(() => {
     if (timerRef.current) {
@@ -242,7 +263,7 @@ export const GlobalTooltip: React.FC = () => {
 
       mousePosRef.current = { x: e.clientX, y: e.clientY };
 
-      const trigger = target.closest('[data-tooltip], [title]') as HTMLElement | null;
+      const trigger = target.closest('[data-tooltip], [data-tooltip-lazy], [title]') as HTMLElement | null;
       if (!trigger || trigger.hasAttribute('data-no-tooltip')) {
         if (currentTriggerRef.current && !currentTriggerRef.current.contains(target)) {
           hideTooltip();
@@ -292,7 +313,7 @@ export const GlobalTooltip: React.FC = () => {
     };
 
     const handleResize = () => {
-      if (activeTooltip) {
+      if (activeTooltipRef.current) {
         updatePositionAt(mousePosRef.current.x, mousePosRef.current.y);
       }
     };
@@ -306,7 +327,7 @@ export const GlobalTooltip: React.FC = () => {
     const handleFocusIn = (e: FocusEvent) => {
       const target = e.target as Element | null;
       if (!target) return;
-      const trigger = target.closest('[data-tooltip], [title]') as HTMLElement | null;
+      const trigger = target.closest('[data-tooltip], [data-tooltip-lazy], [title]') as HTMLElement | null;
       if (!trigger || trigger.hasAttribute('data-no-tooltip')) return;
 
       const text = sanitizeAndExtractText(trigger);
@@ -350,7 +371,7 @@ export const GlobalTooltip: React.FC = () => {
       if (warmTimerRef.current) clearTimeout(warmTimerRef.current);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [hideTooltip, showTooltip, updatePositionAt, activeTooltip]);
+  }, [hideTooltip, showTooltip, updatePositionAt]);
 
   if (!activeTooltip || typeof document === 'undefined') {
     return null;

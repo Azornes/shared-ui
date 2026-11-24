@@ -98,7 +98,7 @@ export type {
   FontStylePickerDropdownProps,
 } from './components/FontPickerDropdown.tsx';
 
-export { GlobalTooltip, Tooltip } from './components/GlobalTooltip.tsx';
+export { GlobalTooltip, Tooltip, registerLazyTooltip } from './components/GlobalTooltip.tsx';
 
 export { HelpTip } from './components/HelpTip.tsx';
 export type { HelpTipProps } from './components/HelpTip.tsx';
