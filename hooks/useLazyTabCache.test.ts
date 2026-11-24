@@ -2,9 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   createTabPrefetcher,
+  resolveRenderedTab,
+  scheduleDeferredTabVisit,
   scheduleIdleTabWarmup,
   type IdleWarmupSchedulerHost,
+  type TabVisitSchedulerHost,
 } from './useLazyTabCache.ts';
+import { buildSidebarMeasurementKey } from '../utils/sidebarDrag.ts';
 
 test('createTabPrefetcher deduplicates loads and retries after failure', async () => {
   let aCalls = 0;
@@ -153,4 +157,137 @@ test('scheduleIdleTabWarmup falls back to setTimeout when requestIdleCallback is
   await flushNextTimeout(); // 'y'
   assert.deepEqual(loaded, ['x', 'y']);
   assert.equal(timeouts.size, 0);
+});
+
+test('scheduleDeferredTabVisit skips intermediate unvisited tabs during rapid clicking', () => {
+  const scheduled = new Map<number, { cb: () => void; ms: number }>();
+  let nextId = 1;
+
+  const host: TabVisitSchedulerHost = {
+    setTimeout(cb, ms) {
+      const id = nextId++;
+      scheduled.set(id, { cb, ms });
+      return id;
+    },
+    clearTimeout(id) {
+      scheduled.delete(id);
+    },
+  };
+
+  const visited: string[] = [];
+
+  // Rapid clicks: control -> agents -> projects -> history within < 65ms
+  const cancelControl = scheduleDeferredTabVisit({
+    tab: 'control',
+    alreadyVisited: false,
+    mountDelayMs: 65,
+    onVisit: (tab) => visited.push(tab),
+    host,
+  });
+  assert.equal(scheduled.size, 1);
+  cancelControl();
+  assert.equal(scheduled.size, 0);
+
+  const cancelAgents = scheduleDeferredTabVisit({
+    tab: 'agents',
+    alreadyVisited: false,
+    mountDelayMs: 65,
+    onVisit: (tab) => visited.push(tab),
+    host,
+  });
+  cancelAgents();
+
+  const cancelProjects = scheduleDeferredTabVisit({
+    tab: 'projects',
+    alreadyVisited: false,
+    mountDelayMs: 65,
+    onVisit: (tab) => visited.push(tab),
+    host,
+  });
+  cancelProjects();
+
+  scheduleDeferredTabVisit({
+    tab: 'history',
+    alreadyVisited: false,
+    mountDelayMs: 65,
+    onVisit: (tab) => visited.push(tab),
+    host,
+  });
+
+  assert.equal(visited.length, 0);
+  assert.equal(scheduled.size, 1);
+
+  const [timerId, entry] = Array.from(scheduled.entries())[0];
+  assert.equal(entry.ms, 65);
+  scheduled.delete(timerId);
+  entry.cb();
+
+  // Only the final tab that settled was visited/mounted
+  assert.deepEqual(visited, ['history']);
+});
+
+test('scheduleDeferredTabVisit is immediate for mountDelayMs=0 and a no-op for already visited tabs', () => {
+  const scheduled = new Map<number, () => void>();
+  let nextId = 1;
+
+  const host: TabVisitSchedulerHost = {
+    setTimeout(cb) {
+      const id = nextId++;
+      scheduled.set(id, cb);
+      return id;
+    },
+    clearTimeout(id) {
+      scheduled.delete(id);
+    },
+  };
+
+  const visited: string[] = [];
+
+  scheduleDeferredTabVisit({
+    tab: 'dashboard',
+    alreadyVisited: true,
+    mountDelayMs: 65,
+    onVisit: (tab) => visited.push(tab),
+    host,
+  });
+  assert.equal(scheduled.size, 0);
+  assert.deepEqual(visited, []);
+
+  scheduleDeferredTabVisit({
+    tab: 'settings',
+    alreadyVisited: false,
+    mountDelayMs: 0,
+    onVisit: (tab) => visited.push(tab),
+    host,
+  });
+  assert.equal(scheduled.size, 0);
+  assert.deepEqual(visited, ['settings']);
+});
+
+test('resolveRenderedTab holds last visited tab until unvisited target joins visitedTabs', () => {
+  const visited = new Set<'dashboard' | 'projects' | 'history'>(['dashboard']);
+
+  assert.equal(resolveRenderedTab('projects', 'dashboard', visited), 'dashboard');
+
+  visited.add('projects');
+  assert.equal(resolveRenderedTab('projects', 'dashboard', visited), 'projects');
+  assert.equal(resolveRenderedTab('history', 'projects', visited), 'projects');
+});
+
+test('buildSidebarMeasurementKey stays identical across navItems array recreations with same labels and badges', () => {
+  const key1 = buildSidebarMeasurementKey([
+    { id: 'dashboard', label: 'Dashboard', badge: 2 },
+    { id: 'projects', label: 'Projects', badge: null },
+  ]);
+  const key2 = buildSidebarMeasurementKey([
+    { id: 'dashboard', label: 'Dashboard', badge: 2 },
+    { id: 'projects', label: 'Projects', badge: undefined },
+  ]);
+  const key3 = buildSidebarMeasurementKey([
+    { id: 'dashboard', label: 'Dashboard', badge: 3 },
+    { id: 'projects', label: 'Projects', badge: null },
+  ]);
+
+  assert.equal(key1, key2);
+  assert.notEqual(key1, key3);
 });

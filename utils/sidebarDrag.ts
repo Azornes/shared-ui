@@ -144,3 +144,22 @@ export function shouldToggleSidebarOnPointerUp(
 export function normalizeDragDelta(rawDeltaX: number, isRtl: boolean = false): number {
   return isRtl ? -rawDeltaX : rawDeltaX;
 }
+
+export interface SidebarMeasurementItemLike {
+  id: string;
+  label: string;
+  badge?: string | number | null;
+}
+
+/**
+ * Builds a stable string signature from sidebar item text/badges so intrinsic
+ * width measurement only re-runs when rendered sidebar content actually changes,
+ * rather than on every `navItems` array reference update.
+ */
+export function buildSidebarMeasurementKey(
+  navItems: readonly SidebarMeasurementItemLike[]
+): string {
+  return navItems
+    .map((item) => `${item.id}\0${item.label}\0${item.badge ?? ''}`)
+    .join('\n');
+}

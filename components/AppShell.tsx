@@ -3,7 +3,10 @@ import { ChevronsLeft, ChevronsRight, PanelLeftOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { ToastMessage } from '../types/index.ts';
 import { useSidebarDrag } from '../hooks/useSidebarDrag.ts';
-import { computeSmartSidebarBounds } from '../utils/sidebarDrag.ts';
+import {
+  buildSidebarMeasurementKey,
+  computeSmartSidebarBounds,
+} from '../utils/sidebarDrag.ts';
 import {
   createPointerClickGuard,
   isPrimaryPointerActivation,
@@ -206,6 +209,11 @@ export function AppShell<TId extends string = string>({
     onCollapsedChange,
   });
 
+  const navMeasurementKey = useMemo(
+    () => buildSidebarMeasurementKey(navItems),
+    [navItems]
+  );
+
   useLayoutEffect(() => {
     if (!autoSizeSidebar || isCollapsed || isDragging) return;
     const el = sidebarRef.current;
@@ -218,7 +226,7 @@ export function AppShell<TId extends string = string>({
     autoSizeSidebar,
     isCollapsed,
     isDragging,
-    navItems,
+    navMeasurementKey,
     brandTitle,
     brandSubtitle,
     sidebarRef,
@@ -229,7 +237,9 @@ export function AppShell<TId extends string = string>({
     const el = sidebarRef.current;
     if (!el || typeof window === 'undefined') return;
 
-    const remeasure = () => {
+    let rafId: number | null = null;
+    const runMeasure = () => {
+      rafId = null;
       if (isDragging || el.classList.contains('collapsed')) return;
       const nextWidth = measureSidebarIntrinsicWidth(el);
       if (nextWidth !== null) {
@@ -237,17 +247,26 @@ export function AppShell<TId extends string = string>({
       }
     };
 
+    const scheduleRemeasure = () => {
+      if (rafId !== null) return;
+      if (typeof window.requestAnimationFrame === 'function') {
+        rafId = window.requestAnimationFrame(runMeasure);
+      } else {
+        runMeasure();
+      }
+    };
+
     let observer: MutationObserver | undefined;
     let docObserver: MutationObserver | undefined;
     if (typeof MutationObserver !== 'undefined') {
-      observer = new MutationObserver(remeasure);
+      observer = new MutationObserver(scheduleRemeasure);
       observer.observe(el, {
         childList: true,
         subtree: true,
         characterData: true,
       });
 
-      docObserver = new MutationObserver(remeasure);
+      docObserver = new MutationObserver(scheduleRemeasure);
       docObserver.observe(document.documentElement, {
         attributes: true,
         attributeFilter: ['style', 'dir'],
@@ -257,11 +276,14 @@ export function AppShell<TId extends string = string>({
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       void document.fonts.ready.then(() => {
-        if (!controller?.signal.aborted) remeasure();
+        if (!controller?.signal.aborted) scheduleRemeasure();
       });
     }
 
     return () => {
+      if (rafId !== null && typeof window.cancelAnimationFrame === 'function') {
+        window.cancelAnimationFrame(rafId);
+      }
       controller?.abort();
       observer?.disconnect();
       docObserver?.disconnect();
