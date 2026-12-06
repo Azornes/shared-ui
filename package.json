@@ -1,0 +1,49 @@
+{
+  "name": "shared-ui",
+  "version": "1.10.1",
+  "license": "MIT",
+  "author": "Azornes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Azornes/shared-ui.git"
+  },
+  "homepage": "https://github.com/Azornes/shared-ui#readme",
+  "bugs": {
+    "url": "https://github.com/Azornes/shared-ui/issues"
+  },
+  "private": true,
+  "type": "module",
+  "description": "Shared dumb-UI components, themes, and i18n primitives for Tauri 2 + React + Tailwind v4 apps",
+  "scripts": {
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc --noEmit",
+    "verify": "node scripts/verify-shared-ui.mjs",
+    "test:unit": "node --experimental-strip-types --no-warnings --test hooks/useDropdownPopover.test.ts hooks/useLazyTabCache.test.ts utils/clipboard.test.ts utils/deepEqual.test.ts utils/lazyTooltip.test.ts utils/pointerActivation.test.ts utils/quickSearch.test.ts utils/virtualListMath.test.ts utils/shortcutHelper.test.ts utils/globalShortcuts.test.ts utils/diagnosticsReport.test.ts utils/pixelInput.test.ts utils/lazyWithRetry.test.ts utils/download.test.ts utils/tabHistory.test.ts utils/themeEngine.test.ts utils/sidebarDrag.test.ts utils/versionCheck.test.ts utils/pathDrop.test.ts i18n/merge.test.ts",
+    "test:components": "tsx --test components/components.test.tsx",
+    "test": "npm run verify && npm run test:unit"
+  },
+  "peerDependencies": {
+    "@tauri-apps/api": "^2.12.4",
+    "@tauri-apps/plugin-dialog": "^2.8.4",
+    "i18next": "^26.7.2",
+    "lucide-react": "^1.69.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^17.1.13"
+  },
+  "devDependencies": {
+    "@tauri-apps/api": "^2.12.4",
+    "@tauri-apps/plugin-dialog": "^2.8.4",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "i18next": "^26.7.2",
+    "lucide-react": "^1.69.0",
+    "oxlint": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^17.1.13",
+    "tsx": "^4.21.0",
+    "typescript": "~7.0.2"
+  }
+}
