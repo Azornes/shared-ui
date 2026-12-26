@@ -1,0 +1,8 @@
+# Maintainer review requests for shared-ui rules, CI, manifests, and public API.
+
+/.github/            @Azornes
+/AGENT_RULES.md      @Azornes
+/package.json        @Azornes
+/scripts/            @Azornes
+/index.ts            @Azornes
+/locales/            @Azornes
