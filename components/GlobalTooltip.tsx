@@ -28,41 +28,128 @@ const ALLOWED_TOOLTIP_TAGS = new Set([
   'li',
 ]);
 
+const VOID_TOOLTIP_TAGS = new Set(['br', 'hr']);
 const DROP_TOOLTIP_TAGS = new Set(['script', 'style', 'iframe', 'object', 'embed', 'svg', 'math']);
+const TOOLTIP_ENTITY_MAP: Record<string, string> = {
+  '&amp;': '&',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&quot;': '"',
+  '&#39;': "'",
+  '&apos;': "'",
+  '&nbsp;': ' ',
+};
 
-function renderSafeTooltipNodes(nodes: ArrayLike<ChildNode>, keyPrefix: string): React.ReactNode[] {
-  const out: React.ReactNode[] = [];
-  for (let i = 0; i < nodes.length; i += 1) {
-    const node = nodes[i];
-    if (node.nodeType === Node.TEXT_NODE) {
-      if (node.textContent) out.push(node.textContent);
-      continue;
+function decodeTooltipEntities(text: string): string {
+  return text.replace(/&(?:amp|lt|gt|quot|#39|apos|nbsp|#(\d+));/gi, (entity, dec?: string) => {
+    if (dec !== undefined) {
+      const code = Number.parseInt(dec, 10);
+      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : entity;
     }
-    if (node.nodeType !== Node.ELEMENT_NODE) continue;
-    const el = node as Element;
-    const tag = el.tagName.toLowerCase();
-    if (DROP_TOOLTIP_TAGS.has(tag)) continue;
+    return TOOLTIP_ENTITY_MAP[entity.toLowerCase()] ?? entity;
+  });
+}
 
-    const key = `${keyPrefix}-${i}`;
-    if (!ALLOWED_TOOLTIP_TAGS.has(tag)) {
-      out.push(...renderSafeTooltipNodes(el.childNodes, key));
-      continue;
-    }
-    const className = el.getAttribute('class') || undefined;
-    const props = className ? { key, className } : { key };
-    if (tag === 'br' || tag === 'hr') {
-      out.push(React.createElement(tag, props));
-    } else {
-      out.push(React.createElement(tag, props, ...renderSafeTooltipNodes(el.childNodes, key)));
-    }
-  }
-  return out;
+function extractSafeClassAttr(rawAttrs: string): string | undefined {
+  const match = /\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(rawAttrs);
+  const value = (match?.[1] ?? match?.[2] ?? '').trim();
+  return value || undefined;
+}
+
+interface TooltipStackFrame {
+  tag: string | null;
+  key: string;
+  className?: string;
+  children: React.ReactNode[];
 }
 
 function renderSafeTooltipHtml(html: string): React.ReactNode {
-  if (typeof DOMParser === 'undefined') return html;
-  const parsed = new DOMParser().parseFromString(html, 'text/html');
-  return renderSafeTooltipNodes(parsed.body.childNodes, 'tt');
+  const stack: TooltipStackFrame[] = [{ tag: null, key: 'root', children: [] }];
+  let dropTag: string | null = null;
+  let dropDepth = 0;
+  let keyCounter = 0;
+  let i = 0;
+
+  const flushFrame = (frame: TooltipStackFrame): React.ReactNode => {
+    const props = frame.className ? { key: frame.key, className: frame.className } : { key: frame.key };
+    return React.createElement(frame.tag as string, props, ...frame.children);
+  };
+
+  while (i < html.length) {
+    const lt = html.indexOf('<', i);
+    if (lt === -1) {
+      if (dropDepth === 0) {
+        const tail = decodeTooltipEntities(html.slice(i));
+        if (tail) stack[stack.length - 1].children.push(tail);
+      }
+      break;
+    }
+    if (lt > i && dropDepth === 0) {
+      const text = decodeTooltipEntities(html.slice(i, lt));
+      if (text) stack[stack.length - 1].children.push(text);
+    }
+    const gt = html.indexOf('>', lt + 1);
+    if (gt === -1) break;
+
+    const rawTag = html.slice(lt + 1, gt).trim();
+    i = gt + 1;
+    if (!rawTag || rawTag.startsWith('!--') || rawTag.startsWith('!')) continue;
+
+    const isClose = rawTag.startsWith('/');
+    const isSelfClose = !isClose && rawTag.endsWith('/');
+    const body = (isClose ? rawTag.slice(1) : isSelfClose ? rawTag.slice(0, -1) : rawTag).trim();
+    const nameMatch = /^([a-zA-Z][a-zA-Z0-9]*)/.exec(body);
+    if (!nameMatch) continue;
+    const tag = nameMatch[1].toLowerCase();
+    const rawAttrs = body.slice(nameMatch[1].length);
+
+    if (DROP_TOOLTIP_TAGS.has(tag)) {
+      if (isClose && dropTag === tag) {
+        dropDepth = Math.max(0, dropDepth - 1);
+        if (dropDepth === 0) dropTag = null;
+      } else if (!isClose && !isSelfClose) {
+        if (dropTag === null || dropTag === tag) {
+          dropTag = tag;
+          dropDepth += 1;
+        }
+      }
+      continue;
+    }
+    if (dropDepth > 0 || !ALLOWED_TOOLTIP_TAGS.has(tag)) continue;
+
+    if (isClose) {
+      let matchIdx = -1;
+      for (let s = stack.length - 1; s >= 1; s -= 1) {
+        if (stack[s].tag === tag) {
+          matchIdx = s;
+          break;
+        }
+      }
+      if (matchIdx !== -1) {
+        while (stack.length > matchIdx) {
+          const popped = stack.pop() as TooltipStackFrame;
+          stack[stack.length - 1].children.push(flushFrame(popped));
+        }
+      }
+      continue;
+    }
+
+    keyCounter += 1;
+    const key = `tt-${keyCounter}`;
+    const className = extractSafeClassAttr(rawAttrs);
+    if (VOID_TOOLTIP_TAGS.has(tag) || isSelfClose) {
+      const props = className ? { key, className } : { key };
+      stack[stack.length - 1].children.push(React.createElement(tag, props));
+    } else {
+      stack.push({ tag, key, className, children: [] });
+    }
+  }
+
+  while (stack.length > 1) {
+    const popped = stack.pop() as TooltipStackFrame;
+    stack[stack.length - 1].children.push(flushFrame(popped));
+  }
+  return stack[0].children;
 }
 
 export const GlobalTooltip: React.FC = () => {
