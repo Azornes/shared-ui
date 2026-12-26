@@ -1,4 +1,4 @@
-export const SHARED_UI_VERSION = '1.10.1';
+export const SHARED_UI_VERSION = '2.0.0';
 
 export const SHARED_UI_METADATA = {
   name: 'shared-ui',
