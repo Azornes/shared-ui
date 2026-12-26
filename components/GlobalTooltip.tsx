@@ -12,6 +12,59 @@ const HOVER_DELAY: number = 450; // Comfortable standard delay before tooltip ap
 const WARM_DELAY: number = 150; // Subtle buffer when moving between adjacent tooltipped items
 const WARM_TIMEOUT: number = 250; // Grace period before resetting to HOVER_DELAY
 
+const ALLOWED_TOOLTIP_TAGS = new Set([
+  'div',
+  'span',
+  'b',
+  'strong',
+  'em',
+  'i',
+  'code',
+  'small',
+  'p',
+  'br',
+  'hr',
+  'ul',
+  'li',
+]);
+
+const DROP_TOOLTIP_TAGS = new Set(['script', 'style', 'iframe', 'object', 'embed', 'svg', 'math']);
+
+function renderSafeTooltipNodes(nodes: ArrayLike<ChildNode>, keyPrefix: string): React.ReactNode[] {
+  const out: React.ReactNode[] = [];
+  for (let i = 0; i < nodes.length; i += 1) {
+    const node = nodes[i];
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (node.textContent) out.push(node.textContent);
+      continue;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) continue;
+    const el = node as Element;
+    const tag = el.tagName.toLowerCase();
+    if (DROP_TOOLTIP_TAGS.has(tag)) continue;
+
+    const key = `${keyPrefix}-${i}`;
+    if (!ALLOWED_TOOLTIP_TAGS.has(tag)) {
+      out.push(...renderSafeTooltipNodes(el.childNodes, key));
+      continue;
+    }
+    const className = el.getAttribute('class') || undefined;
+    const props = className ? { key, className } : { key };
+    if (tag === 'br' || tag === 'hr') {
+      out.push(React.createElement(tag, props));
+    } else {
+      out.push(React.createElement(tag, props, ...renderSafeTooltipNodes(el.childNodes, key)));
+    }
+  }
+  return out;
+}
+
+function renderSafeTooltipHtml(html: string): React.ReactNode {
+  if (typeof DOMParser === 'undefined') return html;
+  const parsed = new DOMParser().parseFromString(html, 'text/html');
+  return renderSafeTooltipNodes(parsed.body.childNodes, 'tt');
+}
+
 export const GlobalTooltip: React.FC = () => {
   const [activeTooltip, setActiveTooltip] = useState<ActiveTooltipState | null>(null);
   const activeTooltipRef = useRef<ActiveTooltipState | null>(null);
@@ -377,10 +430,9 @@ export const GlobalTooltip: React.FC = () => {
       role="tooltip"
     >
       {isHtml ? (
-        <div
-          className="help-tooltip-portal-content is-rich-html"
-          dangerouslySetInnerHTML={{ __html: activeTooltip.text }}
-        />
+        <div className="help-tooltip-portal-content is-rich-html">
+          {renderSafeTooltipHtml(activeTooltip.text)}
+        </div>
       ) : (
         <div className="help-tooltip-portal-content">{activeTooltip.text}</div>
       )}

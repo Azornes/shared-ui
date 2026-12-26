@@ -348,9 +348,11 @@ export function extractVersionFromManifest(
   }
 
   if (format === 'text' || format === 'auto') {
-    const tokenMatch = text.match(/v?(\d+\.\d+(?:\.\d+)?(?:[-+][0-9A-Za-z.-]+)?)/);
-    if (tokenMatch?.[1]) {
-      return tokenMatch[1].trim();
+    for (const token of text.slice(0, 8192).split(/\s+/)) {
+      const tokenMatch = /^v?(\d{1,10}\.\d{1,10}(?:\.\d{1,10})?(?:[-+][0-9A-Za-z.-]{1,64})?)/.exec(token);
+      if (tokenMatch?.[1]) {
+        return tokenMatch[1].trim();
+      }
     }
   }
 

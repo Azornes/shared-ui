@@ -81,11 +81,19 @@ test('createResourceVersionChecker retries primary raw manifest, falls back on f
   let clock = 10_000;
   const calls: string[] = [];
 
+  const isRawGithub = (u: string) => {
+    try {
+      return new URL(u).hostname === 'raw.githubusercontent.com';
+    } catch {
+      return false;
+    }
+  };
+
   const mockFetch: VersionFetchLike = async (url) => {
     calls.push(url);
-    if (url.includes('raw.githubusercontent.com')) {
+    if (isRawGithub(url)) {
       // Simulate transient 502 on attempt 1, then success on attempt 2
-      const rawCalls = calls.filter((c) => c.includes('raw.githubusercontent.com')).length;
+      const rawCalls = calls.filter(isRawGithub).length;
       if (rawCalls === 1) {
         return { ok: false, status: 502, text: async () => '' };
       }
