@@ -1,0 +1,84 @@
+# Supply-chain scan (scripts/supply-chain.mjs): checks for invisible bidi control
+# characters (Trojan Source), code hidden after long runs of spaces/tabs, dangerous
+# pull_request_target / script-injection workflows, VS Code folderOpen autorun tasks,
+# and suspicious download-and-execute install/build scripts.
+#
+# Security model:
+#   - On pull requests, ALWAYS checks out the base branch and reads the PR head commit
+#     strictly as raw git objects (`--diff <base>...<head>`). Never checks out or runs PR code.
+#   - On push to main, weekly schedule, and manual dispatch, scans tracked files in HEAD.
+name: Supply chain
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "53 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shared-ui-supply-chain-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pull-request:
+    name: Scan pull request commits (read-only)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout base branch (scanner source)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Fetch pull request commit as raw git objects
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --quiet origin "$HEAD_SHA"
+          git cat-file -e "${HEAD_SHA}^{commit}"
+
+      - name: Run supply-chain scanner from base branch
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [[ ! -f scripts/supply-chain.mjs ]]; then
+            echo "::warning::Base branch does not yet have scripts/supply-chain.mjs; skipping until merged."
+            exit 0
+          fi
+          node scripts/supply-chain.mjs --diff "${BASE_SHA}...${HEAD_SHA}"
+
+  repository:
+    name: Scan repository HEAD
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Run supply-chain scanner on tracked files
+        run: node scripts/supply-chain.mjs --all
