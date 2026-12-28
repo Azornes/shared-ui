@@ -23,12 +23,33 @@ export interface ResourceVersionSummary {
   unavailable: number;
 }
 
+export const DEFAULT_VERSION_MAX_FAILURE_RETRIES = 3;
+
+export function computeVersionRetryDelayMs(
+  baseDelayMs: number,
+  attempt: number,
+  maxRetries: number
+): number | null {
+  if (
+    !Number.isFinite(baseDelayMs) ||
+    baseDelayMs <= 0 ||
+    !Number.isFinite(maxRetries) ||
+    maxRetries <= 0 ||
+    attempt < 0 ||
+    attempt >= maxRetries
+  ) {
+    return null;
+  }
+  return baseDelayMs * 2 ** attempt;
+}
+
 export interface UseResourceVersionChecksOptions {
   targets: readonly ResourceVersionCheckTarget[];
   enabled?: boolean;
   autoCheck?: boolean;
   checker?: ResourceVersionChecker;
   failureRetryMs?: number;
+  maxFailureRetries?: number;
 }
 
 export interface UseResourceVersionChecksResult {
@@ -49,6 +70,7 @@ export function useResourceVersionChecks({
   autoCheck = true,
   checker = defaultResourceVersionChecker,
   failureRetryMs = DEFAULT_VERSION_FAILURE_RETRY_MS,
+  maxFailureRetries = DEFAULT_VERSION_MAX_FAILURE_RETRIES,
 }: UseResourceVersionChecksOptions): UseResourceVersionChecksResult {
   const [states, setStates] = useState<Record<string, ResourceVersionState>>({});
   const targetsRef = useRef(targets);
@@ -126,10 +148,14 @@ export function useResourceVersionChecks({
   );
 
   const scheduleRetryIfNeeded = useCallback(
-    function scheduleRetry(failedKeys: readonly string[]) {
+    function scheduleRetry(failedKeys: readonly string[], attempt = 0) {
       const uniqueFailed = Array.from(new Set(failedKeys));
       clearRetryTimer();
-      if (uniqueFailed.length === 0 || !mountedRef.current || failureRetryMs <= 0) return;
+      const delayMs =
+        uniqueFailed.length > 0 && mountedRef.current
+          ? computeVersionRetryDelayMs(failureRetryMs, attempt, maxFailureRetries)
+          : null;
+      if (delayMs === null) return;
 
       retryTimerRef.current = setTimeout(() => {
         retryTimerRef.current = null;
@@ -143,11 +169,11 @@ export function useResourceVersionChecks({
           const stillFailed = nextResults
             .filter((r) => r.status === 'unavailable')
             .map((r) => r.key);
-          scheduleRetry(stillFailed);
+          scheduleRetry(stillFailed, attempt + 1);
         });
-      }, failureRetryMs);
+      }, delayMs);
     },
-    [checkTargetInternal, clearRetryTimer, failureRetryMs]
+    [checkTargetInternal, clearRetryTimer, failureRetryMs, maxFailureRetries]
   );
 
   const checkAll = useCallback(
@@ -159,7 +185,7 @@ export function useResourceVersionChecks({
         currentTargets.map((target) => checkTargetInternal(target, force))
       );
       const failedKeys = results.filter((r) => r.status === 'unavailable').map((r) => r.key);
-      scheduleRetryIfNeeded(failedKeys);
+      scheduleRetryIfNeeded(failedKeys, 0);
       return results;
     },
     [checkTargetInternal, clearRetryTimer, scheduleRetryIfNeeded]
@@ -171,7 +197,7 @@ export function useResourceVersionChecks({
       if (!target) return null;
       const result = await checkTargetInternal(target, force);
       if (result.status === 'unavailable') {
-        scheduleRetryIfNeeded([result.key]);
+        scheduleRetryIfNeeded([result.key], 0);
       }
       return result;
     },
