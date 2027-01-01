@@ -285,7 +285,7 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
     >
       <div
         data-tauri-drag-region="false"
-        className="flex items-center gap-2 pl-3 shrink-0 font-medium h-full min-w-0 max-w-[65%]"
+        className="flex items-center gap-2 ps-3 shrink-0 font-medium h-full min-w-0 max-w-[65%]"
       >
         <button
           type="button"
