@@ -372,6 +372,11 @@ export const AboutSettingsSection: React.FC<AboutSettingsSectionProps> = ({
             })}
             control={
               <div className="inline-flex items-center gap-2 flex-wrap justify-end">
+                {!showVersionBadgeInRow && (
+                  <span className="text-xs font-mono font-semibold text-[var(--fg-heading)]">
+                    <bdi dir="ltr">{formatVersionTag(appVersion)}</bdi>
+                  </span>
+                )}
                 {primaryAppState && renderRemoteStatusBadge(primaryAppState, primaryAppLink)}
                 {showVersionBadgeInRow && (
                   <span

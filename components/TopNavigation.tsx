@@ -412,7 +412,7 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
                 onPointerLeave={handleNavPointerLeave}
                 onContextMenu={(e) => handleNavContextMenu('back', e)}
               >
-                <ArrowLeft size={15} />
+                <ArrowLeft size={15} className="rtl:rotate-180" />
               </button>
 
               {historyMenu === 'back' &&
@@ -445,7 +445,7 @@ export const TopNavigation: React.FC<TopNavigationProps> = ({
                 onPointerLeave={handleNavPointerLeave}
                 onContextMenu={(e) => handleNavContextMenu('forward', e)}
               >
-                <ArrowRight size={15} />
+                <ArrowRight size={15} className="rtl:rotate-180" />
               </button>
 
               {historyMenu === 'forward' &&

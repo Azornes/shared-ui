@@ -296,7 +296,7 @@
     "title": "Diagnose & Protokolle",
     "subtitle": "Echtzeit-Ereignisprotokoll, Systemdiagnose und Wartungswerkzeuge.",
     "logsSectionTitle": "Ereignisprotokoll & Dateien",
-    "logViewerLabel": "Ereignisprotokoll-Viewer",
+    "logViewerLabel": "Ereignisprotokoll",
     "logViewerDesc": "Detaillierte Protokolle zu App-Vorgängen, Fehlern und API-Anfragen anzeigen",
     "openLogViewer": "Protokoll öffnen",
     "logsFolderLabel": "Protokollverzeichnis",
