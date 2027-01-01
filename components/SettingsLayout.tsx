@@ -364,7 +364,7 @@ export function SettingsLayout<TTab extends string = string>({
                         }`}
                         title={typeof item.badge === 'string' ? item.badge : undefined}
                       >
-                        {item.badge}
+                        <bdi dir="ltr">{item.badge}</bdi>
                       </span>
                     )}
                   </button>

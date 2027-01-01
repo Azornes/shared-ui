@@ -71,6 +71,8 @@ export interface AboutSettingsSectionProps {
   extraRows?: React.ReactNode;
   /** Extra SettingSection cards rendered below */
   extraSections?: React.ReactNode;
+  /** Optional flag to hide the duplicate version pill inside the Version row (default: true) */
+  showVersionBadgeInRow?: boolean;
   /** Optional extra className */
   className?: string;
 }
@@ -110,6 +112,7 @@ export const AboutSettingsSection: React.FC<AboutSettingsSectionProps> = ({
   versionChecker,
   extraRows,
   extraSections,
+  showVersionBadgeInRow = true,
   className = '',
 }) => {
   const { t } = useTranslation();
@@ -251,12 +254,12 @@ export const AboutSettingsSection: React.FC<AboutSettingsSectionProps> = ({
           style={{ color: 'var(--c-new)' }}
         >
           <CheckCircle2 size={11} className="shrink-0" />
-          <span>
+          <bdi dir="ltr">
             {t('aboutSection.versionUpToDate', {
               version: latestTag,
               defaultValue: '(najnowsza: {{version}})',
             })}
-          </span>
+          </bdi>
         </span>
       );
     }
@@ -370,12 +373,14 @@ export const AboutSettingsSection: React.FC<AboutSettingsSectionProps> = ({
             control={
               <div className="inline-flex items-center gap-2 flex-wrap justify-end">
                 {primaryAppState && renderRemoteStatusBadge(primaryAppState, primaryAppLink)}
-                <span
-                  className="pill calm text-xs px-2.5 py-1 rounded font-mono font-medium"
-                  style={getVersionPillStyle(primaryAppState?.status)}
-                >
-                  {formatVersionTag(appVersion)}
-                </span>
+                {showVersionBadgeInRow && (
+                  <span
+                    className="pill calm text-xs px-2.5 py-1 rounded font-mono font-medium"
+                    style={getVersionPillStyle(primaryAppState?.status)}
+                  >
+                    {formatVersionTag(appVersion)}
+                  </span>
+                )}
               </div>
             }
           />
