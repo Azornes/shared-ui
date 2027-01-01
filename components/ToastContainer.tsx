@@ -47,7 +47,7 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
       )}
       <span className="select-text break-all flex-1">{toast.message}</span>
       {(toast.type === 'error' || resolvedExtra) && (
-        <div className="flex items-center gap-1.5 ml-2 shrink-0">
+        <div className="flex items-center gap-1.5 ms-2 shrink-0">
           {toast.type === 'error' && (
             <CopyButton
               text={toast.message}
@@ -64,7 +64,7 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
       <button
         type="button"
         onClick={onDismiss}
-        className="p-0.5 rounded text-[var(--fg-dim)] hover:text-[var(--fg)] transition-colors ml-1 cursor-pointer"
+        className="p-0.5 rounded text-[var(--fg-dim)] hover:text-[var(--fg)] transition-colors ms-1 cursor-pointer"
         title={effectiveCloseTitle}
         aria-label={effectiveCloseTitle}
       >

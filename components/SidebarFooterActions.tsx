@@ -105,7 +105,7 @@ export const SidebarFooterActions: React.FC<SidebarFooterActionsProps> = ({
           <span className="nav-item-icon nav-item-flag">
             {getLocaleFlagIcon(currentMeta.code, 18, 'circle')}
           </span>
-          <div className="nav-item-label flex items-center justify-between flex-1 pr-2 min-w-0">
+          <div className="nav-item-label flex items-center justify-between flex-1 pe-2 min-w-0">
             <span className="lang-name-text truncate">{currentMeta.nativeName}</span>
             <span className="lang-code-badge shrink-0">{currentMeta.code.toUpperCase()}</span>
           </div>
@@ -158,7 +158,7 @@ export const SidebarFooterActions: React.FC<SidebarFooterActionsProps> = ({
               )}
             </span>
           </span>
-          <div className="nav-item-label flex items-center justify-between flex-1 pr-2 min-w-0">
+          <div className="nav-item-label flex items-center justify-between flex-1 pe-2 min-w-0">
             <span className="truncate">{t('nav.logs', { defaultValue: 'Dziennik' })}</span>
             {errorCount > 0 && (
               <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/30 shrink-0">
