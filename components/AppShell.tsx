@@ -358,7 +358,7 @@ export function AppShell<TId extends string = string>({
               title={t('nav.collapseSidebar', { defaultValue: 'Zwiń panel boczny' })}
               aria-label={t('nav.collapseSidebar', { defaultValue: 'Zwiń panel boczny' })}
             >
-              <ChevronsLeft size={14} />
+              <ChevronsLeft size={14} className="rtl:rotate-180" />
             </button>
           </div>
 
@@ -453,7 +453,11 @@ export function AppShell<TId extends string = string>({
             <div className="sidebar-resize-handle-bar" />
             {isDragging && (
               <div className={`sidebar-resize-indicator ${collapsePending ? 'pending' : ''}`}>
-                {isCollapsed ? <ChevronsRight size={14} /> : <ChevronsLeft size={14} />}
+                {isCollapsed ? (
+                  <ChevronsRight size={14} className="rtl:rotate-180" />
+                ) : (
+                  <ChevronsLeft size={14} className="rtl:rotate-180" />
+                )}
               </div>
             )}
           </div>

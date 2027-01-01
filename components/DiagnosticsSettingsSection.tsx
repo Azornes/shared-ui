@@ -289,8 +289,9 @@ export const DiagnosticsSettingsSection: React.FC<DiagnosticsSettingsSectionProp
                   onClick={handleResetClick}
                   className="btn-secondary flex items-center gap-1.5 text-xs py-1.5 px-3"
                   style={{
-                    color: 'var(--c-errored)',
-                    borderColor: 'color-mix(in srgb, var(--c-errored) 42%, transparent)',
+                    color: 'color-mix(in srgb, var(--c-errored) 68%, var(--fg-heading))',
+                    borderColor: 'color-mix(in srgb, var(--c-errored) 55%, transparent)',
+                    backgroundColor: 'color-mix(in srgb, var(--c-errored) 10%, transparent)',
                   }}
                 >
                   <RotateCcw size={13} />
