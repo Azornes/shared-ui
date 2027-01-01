@@ -54,7 +54,7 @@
     "restore": "Wiederherstellen",
     "close": "Schließen",
     "logs": "Protokoll",
-    "logsTooltip": "Ereignisprotokoll (Ctrl+Shift+L)"
+    "logsTooltip": "Ereignisprotokoll (Strg+Umschalt+L)"
   },
   "errorBoundary": {
     "title": "Beim Laden der Oberfläche ist ein Fehler aufgetreten",
@@ -76,7 +76,7 @@
     "modifierRequired": "Modifikatortaste erforderlich (Strg, Alt, Umschalt oder Win) oder Funktionstaste (F1-F12)",
     "resetDefault": "Standard-Hotkey wiederherstellen",
     "manualEdit": "Manuell bearbeiten",
-    "noShortcut": "Kein Hotkey festgelegt (Klicken zum Zuweisen)",
+    "noShortcut": "Nicht belegt (Klicken zum Zuweisen)",
     "conflictPolish": "Kombination kollidiert mit polnischem Zeichen '{{char}}' (AltGr+{{key}})",
     "clearShortcut": "Hotkey löschen",
     "manualPlaceholder": "z.B. Control+Alt+Q"
@@ -86,7 +86,7 @@
     "languageTitle": "Programmsprache",
     "languageDesc": "Wählen Sie die Anzeigesprache für die Benutzeroberfläche",
     "layoutDirection": "Layout-Richtung",
-    "directionLtr": "Links nach Rechts (LTR)",
+    "directionLtr": "Links nach rechts (LTR)",
     "directionRtl": "Rechts nach Links (RTL)",
     "appearanceCard": "Erscheinungsbild & Skalierung",
     "themeLabel": "Anwendungsdesign",
@@ -103,7 +103,7 @@
     "clearSearch": "Suche löschen",
     "unsavedChanges": "Ungespeichert",
     "undo": "Rückgängig",
-    "resetDefaults": "Standard wiederherstellen"
+    "resetDefaults": "Standardwerte wiederherstellen"
   },
   "modal": {
     "close": "Schließen"
@@ -296,16 +296,16 @@
     "title": "Diagnose & Protokolle",
     "subtitle": "Echtzeit-Ereignisprotokoll, Systemdiagnose und Wartungswerkzeuge.",
     "logsSectionTitle": "Ereignisprotokoll & Dateien",
-    "logViewerLabel": "Ereignisprotokoll-Viewer (Log Viewer)",
+    "logViewerLabel": "Ereignisprotokoll-Viewer",
     "logViewerDesc": "Detaillierte Protokolle zu App-Vorgängen, Fehlern und API-Anfragen anzeigen",
-    "openLogViewer": "Log Viewer öffnen",
+    "openLogViewer": "Protokoll öffnen",
     "logsFolderLabel": "Protokollverzeichnis",
     "logsFolderDesc": "Ordner mit den dauerhaften Anwendungsprotokollen auf der Festplatte öffnen",
     "openFolder": "Ordner öffnen",
     "maintenanceSectionTitle": "Anwendungswartung",
     "resetFactoryLabel": "Werkseinstellungen wiederherstellen",
     "resetFactoryDesc": "Setzt die Programmkonfiguration auf die Standardwerte zurück",
-    "resetDefaultsBtn": "Standard wiederherstellen",
+    "resetDefaultsBtn": "Standardwerte wiederherstellen",
     "environmentLabel": "Umgebung & Version",
     "environmentDesc": "Laufzeitarchitektur der Desktop-Anwendung",
     "environmentDescWithApp": "Anwendungsarchitektur von {{appName}}",

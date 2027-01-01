@@ -320,7 +320,7 @@ export function SettingsLayout<TTab extends string = string>({
         <div className="flex-1 overflow-y-auto px-2 py-1 space-y-3.5 select-none">
           {filteredNavGroups.map((group) => (
             <div key={group.group} className="space-y-0.5">
-              <div className="text-xs font-semibold text-[var(--fg-dim)]/70 uppercase tracking-wider px-2.5 py-1 select-none">
+              <div className="text-xs font-semibold text-[var(--fg-dim)] uppercase tracking-wider px-2.5 py-1 select-none">
                 {group.group}
               </div>
               {group.items.map((item) => {
