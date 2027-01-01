@@ -1154,7 +1154,7 @@ body.resizing-sidebar .app-global-tooltip {
   content: '';
   position: absolute;
   top: 2px;
-  left: 2px;
+  inset-inline-start: 2px;
   width: 14px;
   height: 14px;
   background-color: #ffffff;
@@ -1167,6 +1167,12 @@ body.resizing-sidebar .app-global-tooltip {
 .switch input[type="checkbox"]:checked + .switch-track::after,
 .switch-control input[type="checkbox"]:checked + .switch-track::after {
   transform: translateX(16px);
+}
+
+[dir="rtl"] .switch-input:checked + .switch-track::after,
+[dir="rtl"] .switch input[type="checkbox"]:checked + .switch-track::after,
+[dir="rtl"] .switch-control input[type="checkbox"]:checked + .switch-track::after {
+  transform: translateX(-16px);
 }
 
 .switch-control:hover .switch-track {
