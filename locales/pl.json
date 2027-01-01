@@ -243,9 +243,10 @@
     "darkTheme": "Motyw ciemny",
     "accent": "Akcent",
     "background": "Tło",
-    "foreground": "Pierwszy plan",
+    "foreground": "Kolor tekstu",
+    "systemFont": "Systemowa",
     "font": "Czcionka",
-    "themeDefaultOption": "Domyślny motywu ({{preset}})",
+    "themeDefaultOption": "Domyślny dla motywu ({{preset}})",
     "customAccentOption": "Niestandardowy",
     "customOption": "Własny",
     "exportThemeTitle": "Pobierz konfigurację motywu jako plik JSON",
@@ -293,7 +294,7 @@
     "sidebarShowLogsLabel": "Przycisk Dziennika zdarzeń (Logi)"
   },
   "diagnosticsSection": {
-    "title": "Diagnostyka i Logi",
+    "title": "Diagnostyka i logi",
     "subtitle": "Dziennik zdarzeń w czasie rzeczywistym, diagnostyka systemu oraz narzędzia konserwacji.",
     "logsSectionTitle": "Dziennik zdarzeń i Logi",
     "logViewerLabel": "Podgląd Dziennika Zdarzeń (Log Viewer)",

@@ -244,6 +244,7 @@
     "accent": "Accent",
     "background": "Background",
     "foreground": "Foreground",
+    "systemFont": "System",
     "font": "Font",
     "themeDefaultOption": "Theme default ({{preset}})",
     "customAccentOption": "Custom",

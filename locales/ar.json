@@ -244,6 +244,7 @@
     "accent": "اللون المميز",
     "background": "الخلفية",
     "foreground": "النص الأمامي",
+    "systemFont": "النظام",
     "font": "الخط",
     "themeDefaultOption": "افتراضي السمة ({{preset}})",
     "customAccentOption": "مخصص",

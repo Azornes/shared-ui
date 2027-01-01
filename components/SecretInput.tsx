@@ -72,11 +72,12 @@ export const SecretInput: React.FC<SecretInputProps> = ({
     <div className={`flex flex-col gap-1.5 w-full ${className}`.trim()}>
       <div className="flex items-center gap-1.5 w-full">
         <div className="relative flex-1 min-w-0 flex items-center">
-          <span className="pointer-events-none absolute left-2.5 text-[var(--fg-dim)] flex items-center">
+          <span className="pointer-events-none absolute start-2.5 text-[var(--fg-dim)] flex items-center">
             {leadingIcon ?? <KeyRound size={14} />}
           </span>
           <input
             type={isVisible ? 'text' : 'password'}
+            dir="auto"
             value={value}
             disabled={disabled}
             autoComplete={autoComplete}
@@ -90,10 +91,10 @@ export const SecretInput: React.FC<SecretInputProps> = ({
               t('secretInput.placeholder', { defaultValue: 'Paste API key...' })
             }
             onChange={(e) => onChange(e.target.value)}
-            className="form-input text-xs w-full font-mono bg-[var(--bg)] border border-[var(--border)] rounded-[var(--radius-control)] !pl-8 !pr-20 text-[var(--fg)] placeholder-[var(--fg-dim)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="form-input text-xs w-full font-mono bg-[var(--bg)] border border-[var(--border)] rounded-[var(--radius-control)] !ps-8 !pe-20 text-start text-[var(--fg)] placeholder-[var(--fg-dim)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           />
 
-          <div className="absolute right-1.5 flex items-center gap-0.5">
+          <div className="absolute end-1.5 flex items-center gap-0.5">
             {allowClear && hasValue && !disabled && (
               <button
                 type="button"

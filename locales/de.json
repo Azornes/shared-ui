@@ -244,6 +244,7 @@
     "accent": "Akzent",
     "background": "Hintergrund",
     "foreground": "Vordergrund",
+    "systemFont": "System",
     "font": "Schriftart",
     "themeDefaultOption": "Design-Standard ({{preset}})",
     "customAccentOption": "Benutzerdefiniert",

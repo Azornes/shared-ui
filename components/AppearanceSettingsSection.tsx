@@ -699,7 +699,7 @@ export function AppearanceSettingsSection<T extends UiSettings = UiSettings>({
                     title={t('appearanceSection.exportLightTitle', {
                       defaultValue: 'Pobierz konfigurację motywu jasnego jako plik JSON',
                     })}
-                    className="p-1.5 text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] rounded-md transition-colors cursor-pointer"
+                    className="p-1.5 border border-[var(--border)] text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] hover:border-[var(--border-strong)] rounded-md transition-colors cursor-pointer"
                   >
                     {themeFeedback?.type === 'export-light' ? (
                       <Check size={14} className="text-emerald-400" />
@@ -713,7 +713,7 @@ export function AppearanceSettingsSection<T extends UiSettings = UiSettings>({
                     title={t('appearanceSection.copyLightTitle', {
                       defaultValue: 'Kopiuj konfigurację motywu jasnego do schowka',
                     })}
-                    className="p-1.5 text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] rounded-md transition-colors cursor-pointer"
+                    className="p-1.5 border border-[var(--border)] text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] hover:border-[var(--border-strong)] rounded-md transition-colors cursor-pointer"
                   >
                     {themeFeedback?.type === 'copy-light' ? (
                       <Check size={14} className="text-emerald-400" />
@@ -803,7 +803,7 @@ export function AppearanceSettingsSection<T extends UiSettings = UiSettings>({
                   value={lightFont}
                   onChange={(val) => commitUi({ ...ui, light_font_family: val })}
                   systemFonts={systemFonts}
-                  topOptions={[{ label: 'System', value: 'system' }]}
+                  topOptions={[{ label: t('appearanceSection.systemFont', { defaultValue: 'System' }), value: 'system' }]}
                   ariaLabel={t('appearanceSection.selectFontAria', {
                     defaultValue: 'Wybierz czcionkę interfejsu',
                   })}
@@ -832,7 +832,7 @@ export function AppearanceSettingsSection<T extends UiSettings = UiSettings>({
                     title={t('appearanceSection.exportDarkTitle', {
                       defaultValue: 'Pobierz konfigurację motywu ciemnego jako plik JSON',
                     })}
-                    className="p-1.5 text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] rounded-md transition-colors cursor-pointer"
+                    className="p-1.5 border border-[var(--border)] text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] hover:border-[var(--border-strong)] rounded-md transition-colors cursor-pointer"
                   >
                     {themeFeedback?.type === 'export-dark' ? (
                       <Check size={14} className="text-emerald-400" />
@@ -846,7 +846,7 @@ export function AppearanceSettingsSection<T extends UiSettings = UiSettings>({
                     title={t('appearanceSection.copyDarkTitle', {
                       defaultValue: 'Kopiuj konfigurację motywu ciemnego do schowka',
                     })}
-                    className="p-1.5 text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] rounded-md transition-colors cursor-pointer"
+                    className="p-1.5 border border-[var(--border)] text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] hover:border-[var(--border-strong)] rounded-md transition-colors cursor-pointer"
                   >
                     {themeFeedback?.type === 'copy-dark' ? (
                       <Check size={14} className="text-emerald-400" />
@@ -936,7 +936,7 @@ export function AppearanceSettingsSection<T extends UiSettings = UiSettings>({
                   value={darkFont}
                   onChange={(val) => commitUi({ ...ui, dark_font_family: val })}
                   systemFonts={systemFonts}
-                  topOptions={[{ label: 'System', value: 'system' }]}
+                  topOptions={[{ label: t('appearanceSection.systemFont', { defaultValue: 'System' }), value: 'system' }]}
                   ariaLabel={t('appearanceSection.selectFontAria', {
                     defaultValue: 'Wybierz czcionkę interfejsu',
                   })}
@@ -964,7 +964,7 @@ export function AppearanceSettingsSection<T extends UiSettings = UiSettings>({
                   title={t('appearanceSection.exportThemeTitle', {
                     defaultValue: 'Pobierz konfigurację motywu jako plik JSON',
                   })}
-                  className="p-1.5 text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] rounded-md transition-colors cursor-pointer"
+                  className="p-1.5 border border-[var(--border)] text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] hover:border-[var(--border-strong)] rounded-md transition-colors cursor-pointer"
                 >
                   {themeFeedback?.type === 'export' ? (
                     <Check size={14} className="text-emerald-400" />
@@ -978,7 +978,7 @@ export function AppearanceSettingsSection<T extends UiSettings = UiSettings>({
                   title={t('appearanceSection.copyThemeTitle', {
                     defaultValue: 'Kopiuj konfigurację motywu do schowka',
                   })}
-                  className="p-1.5 text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] rounded-md transition-colors cursor-pointer"
+                  className="p-1.5 border border-[var(--border)] text-[var(--fg-dim)] hover:text-[var(--fg)] hover:bg-[var(--control-bg)] hover:border-[var(--border-strong)] rounded-md transition-colors cursor-pointer"
                 >
                   {themeFeedback?.type === 'copy' ? (
                     <Check size={14} className="text-emerald-400" />
@@ -1068,7 +1068,7 @@ export function AppearanceSettingsSection<T extends UiSettings = UiSettings>({
                 value={ui.font_family || 'system'}
                 onChange={handleFontFamilyChange}
                 systemFonts={systemFonts}
-                topOptions={[{ label: 'System', value: 'system' }]}
+                topOptions={[{ label: t('appearanceSection.systemFont', { defaultValue: 'System' }), value: 'system' }]}
                 ariaLabel={t('appearanceSection.selectFontAria', {
                   defaultValue: 'Wybierz czcionkę interfejsu',
                 })}

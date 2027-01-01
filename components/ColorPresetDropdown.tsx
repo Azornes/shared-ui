@@ -97,7 +97,7 @@ export const ColorPresetDropdown: React.FC<ColorPresetDropdownProps> = ({
           style={{ backgroundColor: value }}
         />
 
-        <span className="text-xs font-medium max-w-[170px] truncate">
+        <span className="text-xs font-medium max-w-[260px] truncate">
           {displayLabel}
         </span>
 
