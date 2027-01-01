@@ -349,7 +349,6 @@ export function SettingsLayout<TTab extends string = string>({
                       onSelectTab(item.id);
                     }}
                     className={`chatgpt-nav-item ${isActive ? 'active' : ''}`}
-                    title={item.label}
                   >
                     <IconComponent
                       size={16}

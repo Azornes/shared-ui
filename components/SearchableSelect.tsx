@@ -543,8 +543,8 @@ export function SearchableSelect<TInfo = unknown>({
                   </div>
                 )}
                 <div className="flex flex-col min-w-0 flex-1 leading-tight">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-semibold text-[12.5px] text-[var(--fg-heading)] truncate">
+                  <div className="flex items-center flex-wrap gap-x-2 gap-y-0.5 min-w-0">
+                    <span className="font-semibold text-[12.5px] text-[var(--fg-heading)]">
                       {selectedOption.label}
                     </span>
                     {selectedOption.badges && selectedOption.badges.length > 0 ? (
@@ -553,7 +553,7 @@ export function SearchableSelect<TInfo = unknown>({
                           <span
                             key={bIdx}
                             title={b.title}
-                            className={`text-[9.5px] font-mono font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 leading-none ${getBadgeStyle(
+                            className={`text-[9.5px] font-mono font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0 leading-none ${getBadgeStyle(
                               b.type
                             )}`}
                           >
@@ -563,7 +563,7 @@ export function SearchableSelect<TInfo = unknown>({
                       </div>
                     ) : selectedOption.badge ? (
                       <span
-                        className={`text-[9.5px] font-mono font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 leading-none ${getBadgeStyle(
+                        className={`text-[9.5px] font-mono font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0 leading-none ${getBadgeStyle(
                           selectedOption.badgeType
                         )}`}
                       >
@@ -640,22 +640,17 @@ export function SearchableSelect<TInfo = unknown>({
                     {selectedOption.label}
                   </span>
                   {selectedOption.badges && selectedOption.badges.length > 0 ? (
-                    <div className="flex items-center gap-1 shrink-0 flex-wrap">
-                      {selectedOption.badges.map((b, bIdx) => (
-                        <span
-                          key={bIdx}
-                          title={b.title}
-                          className={`text-[9.5px] px-2 py-0.5 rounded-full font-mono font-bold tracking-wider shrink-0 uppercase ${getBadgeStyle(
-                            b.type
-                          )}`}
-                        >
-                          {b.text}
-                        </span>
-                      ))}
-                    </div>
+                    <span
+                      title={selectedOption.badges.map((b) => b.text).join(' · ')}
+                      className={`text-[9.5px] px-1.5 py-0.5 rounded-full font-mono font-bold tracking-wider shrink-0 max-w-[120px] truncate uppercase ${getBadgeStyle(
+                        selectedOption.badges[0].type
+                      )}`}
+                    >
+                      {selectedOption.badges[0].text}
+                    </span>
                   ) : selectedOption.badge ? (
                     <span
-                      className={`text-[9.5px] px-2 py-0.5 rounded-full font-mono font-bold tracking-wider shrink-0 uppercase ${getBadgeStyle(
+                      className={`text-[9.5px] px-1.5 py-0.5 rounded-full font-mono font-bold tracking-wider shrink-0 max-w-[120px] truncate uppercase ${getBadgeStyle(
                         selectedOption.badgeType
                       )}`}
                     >
