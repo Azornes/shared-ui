@@ -409,8 +409,8 @@ test('shared UI presentational and interactive components render cleanly via SSR
     />
   );
   assert.ok(diagnosticsFullHtml.includes('Diagnostyka i Logi'));
-  assert.ok(diagnosticsFullHtml.includes('Otwórz Log Viewer'));
-  assert.ok(diagnosticsFullHtml.includes('Otwórz Folder'));
+  assert.ok(diagnosticsFullHtml.includes('Otwórz dziennik'));
+  assert.ok(diagnosticsFullHtml.includes('Otwórz folder'));
   assert.ok(diagnosticsFullHtml.includes('Kopiuj raport'));
   assert.ok(diagnosticsFullHtml.includes('Przywróć domyślne'));
   assert.ok(diagnosticsFullHtml.includes('StudioApp (Tauri 2 + Rust)'));
@@ -421,7 +421,7 @@ test('shared UI presentational and interactive components render cleanly via SSR
 
   const diagnosticsMinimalHtml = renderWithI18n(<DiagnosticsSettingsSection />);
   assert.ok(diagnosticsMinimalHtml.includes('Diagnostyka i Logi'));
-  assert.ok(!diagnosticsMinimalHtml.includes('Otwórz Log Viewer'));
+  assert.ok(!diagnosticsMinimalHtml.includes('Otwórz dziennik'));
   assert.ok(!diagnosticsMinimalHtml.includes('Przywróć domyślne'));
 
   const confirmHtml = renderWithI18n(

@@ -341,7 +341,6 @@ export const AboutSettingsSection: React.FC<AboutSettingsSectionProps> = ({
                 {formatVersionTag(appVersion)}
               </span>
             )}
-            {primaryAppState && renderRemoteStatusBadge(primaryAppState, primaryAppLink)}
           </div>
           <p className="text-xs text-[var(--fg-dim)] mt-1">
             {subtitle ??

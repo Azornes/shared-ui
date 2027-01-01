@@ -242,7 +242,7 @@ export const HotkeysSettingsSection: React.FC<HotkeysSettingsSectionProps> = ({
                 <button
                   type="button"
                   onClick={handleResetAll}
-                  className="flex items-center justify-center gap-1.5 min-w-[16.5rem] px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--fg-dim)] hover:text-[var(--accent)] hover:border-[var(--accent)] bg-[var(--control-bg)]/40 hover:bg-[var(--accent)]/10 transition-colors cursor-pointer"
+                  className="flex items-center justify-center gap-1.5 min-w-[16.5rem] px-3 py-1.5 rounded-lg border border-[var(--border-strong)] text-xs text-[var(--fg)] hover:text-[var(--accent)] hover:border-[var(--accent)] bg-[var(--control-bg)]/60 hover:bg-[var(--accent)]/10 transition-colors cursor-pointer"
                 >
                   <RotateCcw size={13} className="shrink-0" />
                   <span>

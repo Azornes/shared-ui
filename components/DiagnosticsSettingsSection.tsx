@@ -196,7 +196,7 @@ export const DiagnosticsSettingsSection: React.FC<DiagnosticsSettingsSectionProp
                   <ScrollText size={14} />
                   <span>
                     {t('diagnosticsSection.openLogViewer', {
-                      defaultValue: 'Otwórz Log Viewer',
+                      defaultValue: 'Otwórz dziennik',
                     })}
                   </span>
                 </button>
@@ -222,7 +222,7 @@ export const DiagnosticsSettingsSection: React.FC<DiagnosticsSettingsSectionProp
                   <FolderOpen size={14} />
                   <span>
                     {t('diagnosticsSection.openFolder', {
-                      defaultValue: 'Otwórz Folder',
+                      defaultValue: 'Otwórz folder',
                     })}
                   </span>
                 </button>
@@ -287,7 +287,11 @@ export const DiagnosticsSettingsSection: React.FC<DiagnosticsSettingsSectionProp
                 <button
                   type="button"
                   onClick={handleResetClick}
-                  className="btn-secondary !text-red-400 hover:!border-red-400/50 flex items-center gap-1.5 text-xs py-1.5 px-3"
+                  className="btn-secondary flex items-center gap-1.5 text-xs py-1.5 px-3"
+                  style={{
+                    color: 'var(--c-errored)',
+                    borderColor: 'color-mix(in srgb, var(--c-errored) 42%, transparent)',
+                  }}
                 >
                   <RotateCcw size={13} />
                   <span>
