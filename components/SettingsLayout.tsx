@@ -97,6 +97,8 @@ export interface SettingsLayoutProps<TTab extends string = string> {
   unsavedLabel?: string;
   savedLabel?: string;
   searchPlaceholder?: string;
+  /** Toggle sidebar filter input (default: true). Set false when using contentHeaderSlot quick search. */
+  showSidebarSearch?: boolean;
   uiScale?: number;
   storageKey?: string;
   defaultSidebarWidth?: number;
@@ -125,6 +127,7 @@ export function SettingsLayout<TTab extends string = string>({
   unsavedLabel,
   savedLabel,
   searchPlaceholder,
+  showSidebarSearch = true,
   uiScale = 1,
   storageKey = 'app_settings_sidebar_width',
   defaultSidebarWidth = 280,
@@ -287,29 +290,31 @@ export function SettingsLayout<TTab extends string = string>({
             )}
           </div>
 
-          <div className="relative">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={effectiveSearchPlaceholder}
-              className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-[var(--control-bg)]/60 border border-[var(--border)] rounded-lg text-[var(--fg)] placeholder-[var(--fg-dim)] outline-none focus:border-[var(--accent)] transition-all"
-            />
-            <Search
-              size={14}
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--fg-dim)] pointer-events-none"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--fg-dim)] hover:text-[var(--fg)] p-0.5 cursor-pointer"
-                title={t('settings.clearSearch', { defaultValue: 'Wyczyść wyszukiwanie' })}
-              >
-                <X size={12} />
-              </button>
-            )}
-          </div>
+          {showSidebarSearch && (
+            <div className="relative">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={effectiveSearchPlaceholder}
+                className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-[var(--control-bg)]/60 border border-[var(--border)] rounded-lg text-[var(--fg)] placeholder-[var(--fg-dim)] outline-none focus:border-[var(--accent)] transition-all"
+              />
+              <Search
+                size={14}
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--fg-dim)] pointer-events-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--fg-dim)] hover:text-[var(--fg)] p-0.5 cursor-pointer"
+                  title={t('settings.clearSearch', { defaultValue: 'Wyczyść wyszukiwanie' })}
+                >
+                  <X size={12} />
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="flex-1 overflow-y-auto px-2 py-1 space-y-3.5 select-none">
