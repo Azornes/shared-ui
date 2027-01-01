@@ -557,7 +557,7 @@ export function SearchableSelect<TInfo = unknown>({
                               b.type
                             )}`}
                           >
-                            {b.text}
+                            <bdi dir="ltr">{b.text}</bdi>
                           </span>
                         ))}
                       </div>
@@ -898,7 +898,7 @@ export function SearchableSelect<TInfo = unknown>({
                                           b.type
                                         )}`}
                                       >
-                                        {b.text}
+                                        <bdi dir="ltr">{b.text}</bdi>
                                       </span>
                                     ))}
                                   </div>
