@@ -163,12 +163,14 @@ export function SettingsQuickSearch<TTarget extends string = string>({
             <X size={12} />
           </button>
         ) : shortcutLabel ? (
-          <kbd
-            dir="ltr"
-            className="absolute end-2 px-1.5 py-0.5 text-[9.5px] font-mono rounded bg-[var(--panel)] border border-[var(--border)] text-[var(--fg-dim)] pointer-events-none"
-          >
-            {shortcutLabel}
-          </kbd>
+          <span className="absolute end-2 flex items-center pointer-events-none">
+            <kbd
+              dir="ltr"
+              className="px-1.5 py-0.5 text-[9.5px] font-mono rounded bg-[var(--panel)] border border-[var(--border)] text-[var(--fg-dim)]"
+            >
+              {shortcutLabel}
+            </kbd>
+          </span>
         ) : null}
       </div>
 

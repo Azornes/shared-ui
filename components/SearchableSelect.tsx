@@ -567,7 +567,7 @@ export function SearchableSelect<TInfo = unknown>({
                           selectedOption.badgeType
                         )}`}
                       >
-                        {selectedOption.badge}
+                        <bdi dir="ltr">{selectedOption.badge}</bdi>
                       </span>
                     ) : null}
                   </div>
@@ -646,7 +646,7 @@ export function SearchableSelect<TInfo = unknown>({
                         selectedOption.badges[0].type
                       )}`}
                     >
-                      {selectedOption.badges[0].text}
+                      <bdi dir="ltr">{selectedOption.badges[0].text}</bdi>
                     </span>
                   ) : selectedOption.badge ? (
                     <span
@@ -654,7 +654,7 @@ export function SearchableSelect<TInfo = unknown>({
                         selectedOption.badgeType
                       )}`}
                     >
-                      {selectedOption.badge}
+                      <bdi dir="ltr">{selectedOption.badge}</bdi>
                     </span>
                   ) : null}
                 </div>
