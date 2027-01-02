@@ -503,7 +503,7 @@ export function SearchableSelect<TInfo = unknown>({
                 }\n(${effectiveClickHint})`
               : effectivePlaceholder
           }
-          className={`group w-full flex items-center justify-between gap-3 px-3 py-2 min-h-[50px] rounded-lg border text-left transition-all select-none ${
+          className={`group w-full flex items-center justify-between gap-3 px-3 py-2 min-h-[50px] rounded-lg border text-start transition-all select-none ${
             isOpen
               ? 'border-[var(--accent)]/70 ring-1 ring-[var(--accent)]/25 bg-[var(--bg)] shadow-xs'
               : 'border-[var(--border)] hover:border-[var(--border-strong)] bg-[var(--bg)] hover:bg-[var(--bg)]/80 shadow-xs hover:border-[var(--accent)]/50'
@@ -605,7 +605,7 @@ export function SearchableSelect<TInfo = unknown>({
                 }`
               : effectivePlaceholder
           }
-          className={`group w-full flex items-center justify-between gap-2 px-2.5 min-h-[36px] h-[36px] rounded-lg border text-left transition-all select-none ${
+          className={`group w-full flex items-center justify-between gap-2 px-2.5 min-h-[36px] h-[36px] rounded-lg border text-start transition-all select-none ${
             isOpen
               ? 'border-[var(--accent)]/70 ring-1 ring-[var(--accent)]/25 bg-[var(--bg)] text-[var(--fg-heading)] shadow-xs'
               : 'border-[var(--border)] hover:border-[var(--border-strong)] bg-[var(--bg)] hover:bg-[var(--bg)]/80 text-[var(--fg)]'
