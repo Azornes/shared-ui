@@ -302,8 +302,8 @@ export const HotkeyRecorder: React.FC<HotkeyRecorderProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 min-w-0 text-[var(--fg-dim)] italic text-[11px]">
-                <Keyboard size={13} className="shrink-0 opacity-70" />
+              <div className="flex items-center gap-1.5 min-w-0 text-[var(--fg-dim)] text-[11px]">
+                <Keyboard size={13} className="shrink-0" />
                 <span className="truncate">
                   {t('hotkey.noShortcut', { defaultValue: 'Brak skrótu (kliknij, aby ustawić)' })}
                 </span>
